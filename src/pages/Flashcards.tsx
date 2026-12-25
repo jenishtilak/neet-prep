@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { loadBotanyFlashcards, loadPhysics } from '../lib/data'
 import { MathText } from '../lib/math'
 import { useProgress } from '../lib/progress'
@@ -10,6 +10,8 @@ export function FlashcardsPage() {
   const [subject, setSubject] = useState<'All' | 'Botany' | 'Physics'>('All')
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
+  const deckLengthRef = useRef(0)
+  const flipRef = useRef<() => void>(() => {})
 
   useEffect(() => {
     Promise.all([loadBotanyFlashcards(), loadPhysics()]).then(([botany, physics]) => {
@@ -36,9 +38,59 @@ export function FlashcardsPage() {
     setFlipped(false)
   }, [subject])
 
-  if (!card) return <p className="text-muted">Loading flashcards…</p>
+  const known = card?.id ? state.flashKnown.includes(card.id) : false
 
-  const known = card.id ? state.flashKnown.includes(card.id) : false
+  function flipCard() {
+    if (!flipped) reviewFlash()
+    setFlipped((value) => !value)
+  }
+
+  function go(next: number) {
+    setIndex(next)
+    setFlipped(false)
+  }
+
+  deckLengthRef.current = deck.length
+  flipRef.current = flipCard
+
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      const target = event.target
+      if (target instanceof HTMLElement) {
+        const tag = target.tagName
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable) return
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        setIndex((current) => Math.min(current + 1, Math.max(deckLengthRef.current - 1, 0)))
+        setFlipped(false)
+        return
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        setIndex((current) => Math.max(current - 1, 0))
+        setFlipped(false)
+        return
+      }
+      if (event.key === ' ' || event.key === 'Enter') {
+        const control = target instanceof HTMLElement ? target.closest('button, a') : null
+        if (control) {
+          // Space would otherwise scroll, and preventDefault also cancels the button click.
+          if (event.key === ' ') {
+            event.preventDefault()
+            if (control instanceof HTMLElement) control.click()
+          }
+          return
+        }
+        if (event.key === ' ') event.preventDefault()
+        flipRef.current()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
+  if (!card) return <p className="text-muted">Loading flashcards…</p>
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
@@ -63,12 +115,7 @@ export function FlashcardsPage() {
         ))}
       </div>
       <button
-        onClick={() => {
-          setFlipped((value) => {
-            if (!value) reviewFlash()
-            return !value
-          })
-        }}
+        onClick={flipCard}
         className="min-h-64 w-full rounded-[2rem] border border-line bg-card p-8 text-left shadow-sm"
       >
         <p className="text-xs uppercase tracking-wide text-muted">
@@ -82,10 +129,7 @@ export function FlashcardsPage() {
       <div className="flex flex-wrap justify-between gap-2">
         <button
           disabled={index === 0}
-          onClick={() => {
-            setIndex(index - 1)
-            setFlipped(false)
-          }}
+          onClick={() => go(index - 1)}
           className="rounded-full border border-line px-4 py-2 disabled:opacity-40"
         >
           Previous
@@ -98,15 +142,13 @@ export function FlashcardsPage() {
         </button>
         <button
           disabled={index >= deck.length - 1}
-          onClick={() => {
-            setIndex(index + 1)
-            setFlipped(false)
-          }}
+          onClick={() => go(index + 1)}
           className="rounded-full bg-leaf px-4 py-2 text-paper disabled:opacity-40"
         >
           Next
         </button>
       </div>
+      <p className="hidden text-center text-sm text-muted md:block">← / → Navigate · Space Flip</p>
     </div>
   )
 }
