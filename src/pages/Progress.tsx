@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { staticOnly } from '../lib/assets'
 import { loadBotany, loadPhysics } from '../lib/data'
 import { dateKey } from '../lib/dates'
 import { useProgress } from '../lib/progress'
@@ -30,7 +31,11 @@ export function ProgressPage() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-serif text-4xl">Your progress</h1>
-          <p className="mt-2 text-muted">Scores, mistakes, streaks and bookmarks sync to your signed-in account.</p>
+          <p className="mt-2 text-muted">
+            {staticOnly
+              ? 'Scores, mistakes, streaks and bookmarks stay on this device.'
+              : 'Scores, mistakes, streaks and bookmarks sync to your signed-in account.'}
+          </p>
         </div>
         <button
           onClick={() => {

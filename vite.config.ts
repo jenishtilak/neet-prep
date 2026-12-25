@@ -52,6 +52,9 @@ function progressApi(): Plugin {
   }
 }
 
+const pagesBase = process.env.VITE_BASE_PATH || (process.env.GITHUB_PAGES === 'true' ? '/neet-prep/' : '/')
+
 export default defineConfig({
+  base: pagesBase.endsWith('/') ? pagesBase : `${pagesBase}/`,
   plugins: [react(), tailwindcss(), progressApi()],
 })

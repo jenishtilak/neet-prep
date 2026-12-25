@@ -14,6 +14,7 @@ import {
   toggleBookmark,
   toggleFlashKnown,
 } from './storage'
+import { staticOnly } from './assets'
 import type { Choice, MockResult, ProgressState, SprintState } from './types'
 
 type SyncStatus = 'loading' | 'saved' | 'saving' | 'offline'
@@ -56,9 +57,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false
+    if (staticOnly) {
+      ready.current = true
+      setSyncStatus('offline')
+      return
+    }
     fetch('/api/progress')
       .then(async (response) => {
-        if (!response.ok) throw new Error('sync failed')
+        const type = response.headers.get('content-type') ?? ''
+        if (!response.ok || !type.includes('application/json')) throw new Error('sync unavailable')
         return response.json() as Promise<{
           state: Partial<ProgressState> | null
           viewerName?: string
@@ -109,7 +116,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const sync = (next: ProgressState) => {
-    if (!ready.current) return
+    if (!ready.current || staticOnly) return
     setSyncStatus('saving')
     if (timer.current) window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => {
@@ -118,7 +125,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ state: next }),
       })
-        .then((response) => setSyncStatus(response.ok ? 'saved' : 'offline'))
+        .then((response) => {
+          const type = response.headers.get('content-type') ?? ''
+          setSyncStatus(response.ok && type.includes('application/json') ? 'saved' : 'offline')
+        })
         .catch(() => setSyncStatus('offline'))
     }, 400)
   }
@@ -150,12 +160,19 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         const next = resetProgress()
         latest.current = next
         setState(next)
+        if (staticOnly) {
+          setSyncStatus('offline')
+          return
+        }
         void fetch('/api/progress', {
           method: 'PUT',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ state: next }),
         })
-          .then((response) => setSyncStatus(response.ok ? 'saved' : 'offline'))
+          .then((response) => {
+            const type = response.headers.get('content-type') ?? ''
+            setSyncStatus(response.ok && type.includes('application/json') ? 'saved' : 'offline')
+          })
           .catch(() => setSyncStatus('offline'))
       },
     }

@@ -55,7 +55,7 @@ export function Layout() {
                   : syncStatus === 'saving'
                     ? 'Saving…'
                     : syncStatus === 'offline'
-                      ? 'Offline cache'
+                      ? 'Saved on this device'
                       : 'Loading progress…'}
               </span>
             </span>
