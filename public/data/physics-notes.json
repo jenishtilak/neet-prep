@@ -1,0 +1,912 @@
+{
+  "subject": "Physics",
+  "source": "Handwritten NEET class notes",
+  "chapters": [
+    {
+      "id": "charges-fields",
+      "title": "Electric Charges and Fields",
+      "unit": "Electrostatics",
+      "pages": 15,
+      "summary": "Charge is quantised and conserved. Coulomb’s law, electric field, dipoles and Gauss’s law are developed from the handwritten class notes, including worked numericals on charge, field of continuous distributions and flux.",
+      "sections": [
+        {
+          "heading": "Charge and its properties",
+          "body": "Electrostatics is the study of charges at rest. Charge is a fundamental scalar property. The SI unit is the coulomb: $1\\,\\mathrm{C}$ is the charge flowing when $1\\,\\mathrm{A}$ flows for $1\\,\\mathrm{s}$. Charge is quantised, $q=\\pm ne$, with $e=1.6\\times10^{-19}\\,\\mathrm{C}$. Like charges repel and unlike charges attract. Charge of an isolated system is conserved. Charging methods in the notes are friction, conduction, induction and radiation. In charging by conduction of identical conductors, charge is shared equally."
+        },
+        {
+          "heading": "Coulomb’s law",
+          "body": "The force between two point charges is $F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1 q_2}{r^2}$, with $\\dfrac{1}{4\\pi\\varepsilon_0}=9\\times10^9\\,\\mathrm{N\\,m^2\\,C^{-2}}$. In a medium, $\\varepsilon$ replaces $\\varepsilon_0$. The notes write the vector form $\\vec F_{21}=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1 q_2}{r^2}\\hat r_{12}$ and use superposition for more than two charges."
+        },
+        {
+          "heading": "Electric field and continuous charge",
+          "body": "Electric field is force per unit positive test charge, $\\vec E=\\vec F/q_0$. For a point charge, $E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^2}$. Linear, surface and volume densities are $\\lambda=dq/dl$, $\\sigma=dq/dA$ and $\\rho=dq/dV$. The notes derive axial and equatorial fields of finite line charges, arcs, semicircular and circular rings, and a uniformly charged thin ring. At the centre of a uniformly charged ring the field is zero; on the axis it is $E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{Qx}{(R^2+x^2)^{3/2}}$."
+        },
+        {
+          "heading": "Dipole and Gauss’s law",
+          "body": "An electric dipole has moment $\\vec p=q\\cdot 2\\vec a$ from the negative to the positive charge. Axial field is $E=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2p}{r^3}$ and equatorial field is half of that, opposite to $\\vec p$, for $r\\gg a$. Torque in a uniform field is $\\vec\\tau=\\vec p\\times\\vec E$. Electric flux is $\\Phi_E=\\int\\vec E\\cdot d\\vec A$. Gauss’s law: flux through any closed surface equals $q_{\\mathrm{enc}}/\\varepsilon_0$. The notes apply it to a line charge, infinite sheet, spherical shell and solid sphere, and solve flux problems for cubes, hemispheres and coaxial surfaces."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Quantisation",
+          "latex": "q=\\pm ne",
+          "note": "n = 1, 2, 3, …"
+        },
+        {
+          "name": "Coulomb’s law",
+          "latex": "F=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r^2}",
+          "note": "Point charges in vacuum"
+        },
+        {
+          "name": "Point-charge field",
+          "latex": "E=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r^2}",
+          "note": "Direction away from +q"
+        },
+        {
+          "name": "Dipole moment",
+          "latex": "p=q\\cdot 2a",
+          "note": "SI unit C m"
+        },
+        {
+          "name": "Axial dipole field",
+          "latex": "E_{\\mathrm{axial}}=\\frac{1}{4\\pi\\varepsilon_0}\\frac{2p}{r^3}",
+          "note": "r ≫ a"
+        },
+        {
+          "name": "Equatorial dipole field",
+          "latex": "E_{\\mathrm{eq}}=\\frac{1}{4\\pi\\varepsilon_0}\\frac{p}{r^3}",
+          "note": "Opposite to p"
+        },
+        {
+          "name": "Dipole torque",
+          "latex": "\\tau=pE\\sin\\theta",
+          "note": "Uniform field"
+        },
+        {
+          "name": "Gauss’s law",
+          "latex": "\\oint\\vec E\\cdot d\\vec A=\\frac{q_{\\mathrm{enc}}}{\\varepsilon_0}",
+          "note": "Any closed surface"
+        },
+        {
+          "name": "Infinite line charge",
+          "latex": "E=\\frac{\\lambda}{2\\pi\\varepsilon_0 r}",
+          "note": "Radial"
+        },
+        {
+          "name": "Infinite sheet",
+          "latex": "E=\\frac{\\sigma}{2\\varepsilon_0}",
+          "note": "Independent of distance"
+        },
+        {
+          "name": "Conducting sheet",
+          "latex": "E=\\frac{\\sigma}{\\varepsilon_0}",
+          "note": "Just outside the conductor"
+        }
+      ],
+      "traps": [
+        "Flux through a closed surface depends only on enclosed charge, not on charges outside.",
+        "Field at the centre of a uniformly charged ring is zero, but potential is not.",
+        "Coulomb’s law in the notes uses the scalar magnitude; direction comes from the sign of the charges."
+      ],
+      "flashcards": [
+        {
+          "front": "SI unit of charge and the value of e",
+          "back": "coulomb; e = 1.6 × 10⁻¹⁹ C"
+        },
+        {
+          "front": "Gauss’s law",
+          "back": "∮ E · dA = q_enclosed / ε₀"
+        },
+        {
+          "front": "Field due to an infinite plane sheet",
+          "back": "E = σ / 2ε₀, independent of distance"
+        },
+        {
+          "front": "Torque on a dipole in a uniform field",
+          "back": "τ = pE sinθ; zero when p is parallel or antiparallel to E"
+        }
+      ],
+      "pageImages": [
+        "/notes/charges-fields/01.webp",
+        "/notes/charges-fields/02.webp",
+        "/notes/charges-fields/03.webp",
+        "/notes/charges-fields/04.webp",
+        "/notes/charges-fields/05.webp",
+        "/notes/charges-fields/06.webp",
+        "/notes/charges-fields/07.webp",
+        "/notes/charges-fields/08.webp",
+        "/notes/charges-fields/09.webp",
+        "/notes/charges-fields/10.webp",
+        "/notes/charges-fields/11.webp",
+        "/notes/charges-fields/12.webp",
+        "/notes/charges-fields/13.webp",
+        "/notes/charges-fields/14.webp",
+        "/notes/charges-fields/15.webp"
+      ]
+    },
+    {
+      "id": "electrostatic-potential",
+      "title": "Electrostatic Potential and Capacitance",
+      "unit": "Electrostatics",
+      "pages": 11,
+      "summary": "The potential pack opens with flux through a cube and electrostatic potential energy, then derives potential of continuous charge distributions, equipotential surfaces and the relation between field and potential.",
+      "sections": [
+        {
+          "heading": "Flux and potential energy",
+          "body": "The first handwritten page continues Gauss-law flux problems: flux through a face of a cube is $q/6\\varepsilon_0$ when the charge is at the centre, and the notes work cases with the charge on a face, edge or corner. Electrostatic potential energy is the work done by an external agent, without acceleration, in assembling the charge system. For two charges, $U=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1 q_2}{r}$. Potential energy can be negative for unlike charges."
+        },
+        {
+          "heading": "Potential",
+          "body": "Potential at a point is work per unit positive charge in bringing a test charge from infinity: $V=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r}$ for a point charge. Potential is a scalar, so contributions add algebraically. The notes derive potential due to a continuous distribution, a charged ring, a disc, a semicircular arc and an electric dipole. On the perpendicular bisector of a dipole, $V=0$. Equipotential surfaces are surfaces of constant potential; the field is perpendicular to them and no work is done in moving a charge on one."
+        },
+        {
+          "heading": "Field from potential",
+          "body": "The electric field is the negative gradient of potential: $E_x=-\\partial V/\\partial x$. For a uniform field, $V=Ed$ along the field. Potential difference $V_A-V_B=-\\int_B^A\\vec E\\cdot d\\vec l$. Inside a conductor, potential is constant and equal to the surface potential."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Point potential",
+          "latex": "V=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r}",
+          "note": "Zero at infinity"
+        },
+        {
+          "name": "Two-charge energy",
+          "latex": "U=\\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r}",
+          "note": "Sign follows the charges"
+        },
+        {
+          "name": "Dipole potential",
+          "latex": "V=\\frac{1}{4\\pi\\varepsilon_0}\\frac{p\\cos\\theta}{r^2}",
+          "note": "Zero on the equatorial line"
+        },
+        {
+          "name": "Ring axis potential",
+          "latex": "V=\\frac{1}{4\\pi\\varepsilon_0}\\frac{Q}{\\sqrt{R^2+x^2}}",
+          "note": "Centre: Q / 4πε₀R"
+        },
+        {
+          "name": "Field and potential",
+          "latex": "E=-\\frac{dV}{dr}",
+          "note": "Field points toward decreasing V"
+        },
+        {
+          "name": "Uniform field",
+          "latex": "\\Delta V=Ed",
+          "note": "d along the field"
+        }
+      ],
+      "traps": [
+        "Potential can be zero where the field is not zero, as at the centre of a dipole’s equatorial plane only for potential; the equatorial field is not zero.",
+        "Potential is a scalar: do not add field vectors when the question asks for potential.",
+        "Work by the electrostatic field on a closed path is zero because the field is conservative."
+      ],
+      "flashcards": [
+        {
+          "front": "Potential due to a point charge",
+          "back": "V = q / 4πε₀r"
+        },
+        {
+          "front": "Relation between E and V",
+          "back": "E = −dV/dr"
+        },
+        {
+          "front": "Potential on the equatorial line of a dipole",
+          "back": "Zero"
+        },
+        {
+          "front": "Work to move a charge on an equipotential",
+          "back": "Zero"
+        }
+      ],
+      "pageImages": [
+        "/notes/electrostatic-potential/01.webp",
+        "/notes/electrostatic-potential/02.webp",
+        "/notes/electrostatic-potential/03.webp",
+        "/notes/electrostatic-potential/04.webp",
+        "/notes/electrostatic-potential/05.webp",
+        "/notes/electrostatic-potential/06.webp",
+        "/notes/electrostatic-potential/07.webp",
+        "/notes/electrostatic-potential/08.webp",
+        "/notes/electrostatic-potential/09.webp",
+        "/notes/electrostatic-potential/10.webp",
+        "/notes/electrostatic-potential/11.webp"
+      ]
+    },
+    {
+      "id": "capacitance",
+      "title": "Capacitance",
+      "unit": "Electrostatics",
+      "pages": 7,
+      "summary": "Capacitance of isolated spheres and spherical capacitors, dielectrics, energy, series and parallel combinations, sharing of charge, and charging and discharging of a capacitor through a resistor.",
+      "sections": [
+        {
+          "heading": "Capacitance",
+          "body": "A capacitor stores charge. Capacitance $C=Q/V$ is independent of $Q$ and $V$ and depends on geometry and the medium. The notes derive $C=4\\pi\\varepsilon_0 R$ for an isolated sphere and $C=4\\pi\\varepsilon_0\\dfrac{ab}{b-a}$ for a concentric spherical capacitor. A parallel-plate capacitor has $C=\\varepsilon_0 A/d$. With a dielectric filling the gap, $C=K\\varepsilon_0 A/d$."
+        },
+        {
+          "heading": "Dielectric slabs and energy",
+          "body": "The notes track what stays constant when a dielectric is inserted with the battery connected or disconnected: charge, potential, field, capacitance and energy. Energy stored is $U=\\dfrac{1}{2}CV^2=\\dfrac{Q^2}{2C}=\\dfrac{1}{2}QV$. Energy density is $\\dfrac{1}{2}\\varepsilon_0 E^2$."
+        },
+        {
+          "heading": "Combinations and RC circuits",
+          "body": "Series: $1/C_s=1/C_1+1/C_2+\\cdots$, charge is the same. Parallel: $C_p=C_1+C_2+\\cdots$, potential is the same. When two capacitors share charge, common potential is $V=(C_1 V_1+C_2 V_2)/(C_1+C_2)$ and heat lost is $\\dfrac{1}{2}\\dfrac{C_1 C_2}{C_1+C_2}(V_1-V_2)^2$. Charging: $q=q_0(1-e^{-t/RC})$. Discharging: $q=q_0 e^{-t/RC}$. Time constant $\\tau=RC$. After one time constant, a charging capacitor reaches about $0.63 q_0$."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Definition",
+          "latex": "C=Q/V",
+          "note": "Farad"
+        },
+        {
+          "name": "Isolated sphere",
+          "latex": "C=4\\pi\\varepsilon_0 R",
+          "note": "Vacuum"
+        },
+        {
+          "name": "Spherical capacitor",
+          "latex": "C=4\\pi\\varepsilon_0\\frac{ab}{b-a}",
+          "note": "Inner a, outer b"
+        },
+        {
+          "name": "Parallel plate",
+          "latex": "C=\\frac{K\\varepsilon_0 A}{d}",
+          "note": "K = 1 in vacuum"
+        },
+        {
+          "name": "Energy",
+          "latex": "U=\\frac{1}{2}CV^2=\\frac{Q^2}{2C}",
+          "note": "Stored energy"
+        },
+        {
+          "name": "Series",
+          "latex": "\\frac{1}{C_s}=\\frac{1}{C_1}+\\frac{1}{C_2}",
+          "note": "Same charge"
+        },
+        {
+          "name": "Parallel",
+          "latex": "C_p=C_1+C_2",
+          "note": "Same potential"
+        },
+        {
+          "name": "Time constant",
+          "latex": "\\tau=RC",
+          "note": "Charging and discharging"
+        }
+      ],
+      "traps": [
+        "If the battery stays connected, potential is constant and charge increases when a dielectric is inserted.",
+        "If the capacitor is disconnected, charge is constant and potential falls when K increases.",
+        "In series, the smaller capacitor takes the larger potential difference."
+      ],
+      "flashcards": [
+        {
+          "front": "Capacitance of an isolated spherical conductor",
+          "back": "C = 4πε₀R"
+        },
+        {
+          "front": "Energy stored in a capacitor",
+          "back": "U = ½CV² = Q²/2C = ½QV"
+        },
+        {
+          "front": "RC time constant",
+          "back": "τ = RC; after t = τ a discharging capacitor holds Q₀/e"
+        },
+        {
+          "front": "Capacitors in series",
+          "back": "1/C = 1/C₁ + 1/C₂; charge is the same"
+        }
+      ],
+      "pageImages": [
+        "/notes/capacitance/01.webp",
+        "/notes/capacitance/02.webp",
+        "/notes/capacitance/03.webp",
+        "/notes/capacitance/04.webp",
+        "/notes/capacitance/05.webp",
+        "/notes/capacitance/06.webp",
+        "/notes/capacitance/07.webp"
+      ]
+    },
+    {
+      "id": "current-electricity",
+      "title": "Current Electricity",
+      "unit": "Current Electricity",
+      "pages": 12,
+      "summary": "Current, drift, Ohm’s law, resistivity, cells, Kirchhoff’s laws, meter bridge, and conversion of a galvanometer into an ammeter or voltmeter, with the numericals from the handwritten notes.",
+      "sections": [
+        {
+          "heading": "Current and drift",
+          "body": "Current is the rate of flow of charge, $I=dq/dt$. The notes distinguish direct, variable and alternating current. Conventional current is opposite to electron flow. For n electrons per unit volume and drift speed $v_d$, $I=neAv_d$. Current density $j=I/A=nev_d$. Mobility $\\mu=v_d/E$."
+        },
+        {
+          "heading": "Resistance and cells",
+          "body": "Ohm’s law: $V=IR$ when temperature is constant. Resistivity $\\rho=RA/l$. Resistance rises with temperature for metals. A cell of emf $\\varepsilon$ and internal resistance $r$ gives terminal voltage $V=\\varepsilon-Ir$ while discharging and $V=\\varepsilon+Ir$ while charging. Cells in series and parallel are covered with the condition for maximum current."
+        },
+        {
+          "heading": "Networks and instruments",
+          "body": "Kirchhoff’s junction law is conservation of charge; the loop law is conservation of energy. The notes solve series-parallel networks and balanced Wheatstone bridges. Meter bridge: $P/Q=l/(100-l)$. A galvanometer becomes an ammeter with a low shunt $S=I_g G/(I-I_g)$, and a voltmeter with a high series resistance $R=V/I_g-G$. An ideal ammeter has zero resistance; an ideal voltmeter has infinite resistance."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Current",
+          "latex": "I=\\frac{dq}{dt}=neAv_d",
+          "note": "Drift form"
+        },
+        {
+          "name": "Ohm’s law",
+          "latex": "V=IR",
+          "note": "Ohmic conductor"
+        },
+        {
+          "name": "Resistivity",
+          "latex": "R=\\rho\\frac{l}{A}",
+          "note": "ρ depends on material and temperature"
+        },
+        {
+          "name": "Terminal voltage",
+          "latex": "V=\\varepsilon-Ir",
+          "note": "Discharging cell"
+        },
+        {
+          "name": "Series resistors",
+          "latex": "R_s=R_1+R_2+R_3",
+          "note": "Same current"
+        },
+        {
+          "name": "Parallel resistors",
+          "latex": "\\frac{1}{R_p}=\\frac{1}{R_1}+\\frac{1}{R_2}",
+          "note": "Same potential"
+        },
+        {
+          "name": "Meter bridge",
+          "latex": "\\frac{P}{Q}=\\frac{l}{100-l}",
+          "note": "Balanced bridge"
+        },
+        {
+          "name": "Ammeter shunt",
+          "latex": "S=\\frac{I_g G}{I-I_g}",
+          "note": "Parallel to galvanometer"
+        },
+        {
+          "name": "Voltmeter resistance",
+          "latex": "R=\\frac{V}{I_g}-G",
+          "note": "Series with galvanometer"
+        }
+      ],
+      "traps": [
+        "A real voltmeter draws a little current, so its reading is less than the true potential difference.",
+        "Internal resistance makes terminal voltage smaller than emf while the cell is discharging.",
+        "In a balanced Wheatstone bridge, no current flows through the galvanometer."
+      ],
+      "flashcards": [
+        {
+          "front": "Drift-current relation",
+          "back": "I = neA v_d"
+        },
+        {
+          "front": "Terminal voltage of a discharging cell",
+          "back": "V = ε − Ir"
+        },
+        {
+          "front": "Meter-bridge balance",
+          "back": "P/Q = l / (100 − l)"
+        },
+        {
+          "front": "Ideal ammeter and voltmeter",
+          "back": "Ammeter: zero resistance. Voltmeter: infinite resistance."
+        }
+      ],
+      "pageImages": [
+        "/notes/current-electricity/01.webp",
+        "/notes/current-electricity/02.webp",
+        "/notes/current-electricity/03.webp",
+        "/notes/current-electricity/04.webp",
+        "/notes/current-electricity/05.webp",
+        "/notes/current-electricity/06.webp",
+        "/notes/current-electricity/07.webp",
+        "/notes/current-electricity/08.webp",
+        "/notes/current-electricity/09.webp",
+        "/notes/current-electricity/10.webp",
+        "/notes/current-electricity/11.webp",
+        "/notes/current-electricity/12.webp"
+      ]
+    },
+    {
+      "id": "moving-charges",
+      "title": "Moving Charges and Magnetism",
+      "unit": "Magnetic Effects of Current",
+      "pages": 15,
+      "summary": "Magnetic force on a moving charge, circular and helical paths, radius ratios for proton, deuteron and alpha particles, and motion in a limited magnetic-field region.",
+      "sections": [
+        {
+          "heading": "Force on a moving charge",
+          "body": "A charge q moving with velocity v in magnetic field B feels $\\vec F=q(\\vec v\\times\\vec B)$, so $F=qvB\\sin\\theta$. The force is perpendicular to both v and B, so magnetic force does no work and does not change speed. If v is parallel to B, the force is zero."
+        },
+        {
+          "heading": "Circular and helical motion",
+          "body": "When v is perpendicular to B, the path is a circle of radius $r=mv/qB$. Time period $T=2\\pi m/qB$ is independent of speed. Frequency $f=qB/2\\pi m$. If there is a parallel component, the path is a helix with pitch $p=v_\\parallel T$."
+        },
+        {
+          "heading": "Radius ratios and limited fields",
+          "body": "The notes compare proton, deuteron and alpha particles. For the same momentum, $r\\propto 1/q$, so $r_p:r_d:r_\\alpha=2:2:1$. For the same kinetic energy, $r=\\sqrt{2mK}/qB$. When a charge enters a limited field of width l, the notes find the deviation, the chord length $l=2r\\sin\\theta$ and the time spent inside the field. Reversing q or B reverses the sense of rotation."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Magnetic force",
+          "latex": "\\vec F=q(\\vec v\\times\\vec B)",
+          "note": "F = qvB sinθ"
+        },
+        {
+          "name": "Cyclotron radius",
+          "latex": "r=\\frac{mv}{qB}",
+          "note": "v perpendicular to B"
+        },
+        {
+          "name": "Time period",
+          "latex": "T=\\frac{2\\pi m}{qB}",
+          "note": "Independent of speed"
+        },
+        {
+          "name": "Frequency",
+          "latex": "f=\\frac{qB}{2\\pi m}",
+          "note": "Cyclotron frequency"
+        },
+        {
+          "name": "Helical pitch",
+          "latex": "p=v_\\parallel T",
+          "note": "Parallel velocity component"
+        },
+        {
+          "name": "Same kinetic energy",
+          "latex": "r=\\frac{\\sqrt{2mK}}{qB}",
+          "note": "Useful for p, d, α comparison"
+        }
+      ],
+      "traps": [
+        "Magnetic force never changes the kinetic energy of a charged particle.",
+        "Time period in a uniform magnetic field does not depend on speed or radius.",
+        "A neutron, being neutral, is not deflected by a magnetic field."
+      ],
+      "flashcards": [
+        {
+          "front": "Force on a charge moving in a magnetic field",
+          "back": "F = q(v × B); magnitude qvB sinθ"
+        },
+        {
+          "front": "Radius of the circular path",
+          "back": "r = mv / qB"
+        },
+        {
+          "front": "Does magnetic force change speed?",
+          "back": "No. Force is perpendicular to velocity, so work is zero."
+        },
+        {
+          "front": "Radius ratio of p, d and α with the same momentum",
+          "back": "2 : 2 : 1"
+        }
+      ],
+      "pageImages": [
+        "/notes/moving-charges/01.webp",
+        "/notes/moving-charges/02.webp",
+        "/notes/moving-charges/03.webp",
+        "/notes/moving-charges/04.webp",
+        "/notes/moving-charges/05.webp",
+        "/notes/moving-charges/06.webp",
+        "/notes/moving-charges/07.webp",
+        "/notes/moving-charges/08.webp",
+        "/notes/moving-charges/09.webp",
+        "/notes/moving-charges/10.webp",
+        "/notes/moving-charges/11.webp",
+        "/notes/moving-charges/12.webp",
+        "/notes/moving-charges/13.webp",
+        "/notes/moving-charges/14.webp",
+        "/notes/moving-charges/15.webp"
+      ]
+    },
+    {
+      "id": "magnetic-effects",
+      "title": "Magnetism and Magnetic Effects of Current",
+      "unit": "Magnetic Effects of Current",
+      "pages": 14,
+      "summary": "Biot–Savart law, field of loops and solenoids, magnetic moment, Ampere’s law, and galvanometer conversions that close the handwritten pack.",
+      "sections": [
+        {
+          "heading": "Sources of magnetic field",
+          "body": "A magnetic field is produced by a moving charge, a current-carrying conductor or a bar magnet. The notes tabulate deflection of charges in uniform magnetic fields and the right-hand rule for force direction. SI unit of B is tesla; $1\\,\\mathrm{T}=1\\,\\mathrm{N\\,A^{-1}\\,m^{-1}}$."
+        },
+        {
+          "heading": "Biot–Savart and loops",
+          "body": "Biot–Savart law: $dB=\\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,dl\\sin\\theta}{r^2}$. Field at the centre of a circular loop is $B=\\mu_0 I/2R$. On the axis, $B=\\dfrac{\\mu_0}{4\\pi}\\dfrac{2\\pi IR^2}{(R^2+x^2)^{3/2}}$. A current loop has magnetic moment $M=NIA$. For a planar loop, M is perpendicular to the plane. Orbital magnetic moment of an electron is $M=evr/2$, and the smallest value is the Bohr magneton."
+        },
+        {
+          "heading": "Ampere’s law and instruments",
+          "body": "Ampere’s circuital law: $\\oint\\vec B\\cdot d\\vec l=\\mu_0 I_{\\mathrm{enc}}$. It gives $B=\\mu_0 I/2\\pi r$ for a long straight wire and $B=\\mu_0 n I$ inside a long solenoid. The last pages convert a galvanometer to an ammeter or voltmeter and state how range and resistance change."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Biot–Savart law",
+          "latex": "dB=\\frac{\\mu_0}{4\\pi}\\frac{I\\,dl\\sin\\theta}{r^2}",
+          "note": "Direction by right-hand rule"
+        },
+        {
+          "name": "Straight wire",
+          "latex": "B=\\frac{\\mu_0 I}{2\\pi r}",
+          "note": "Long wire"
+        },
+        {
+          "name": "Centre of a loop",
+          "latex": "B=\\frac{\\mu_0 I}{2R}",
+          "note": "Single turn"
+        },
+        {
+          "name": "Axis of a loop",
+          "latex": "B=\\frac{\\mu_0}{4\\pi}\\frac{2\\pi I R^2}{(R^2+x^2)^{3/2}}",
+          "note": "Reduces to centre field at x = 0"
+        },
+        {
+          "name": "Solenoid",
+          "latex": "B=\\mu_0 n I",
+          "note": "Inside a long solenoid"
+        },
+        {
+          "name": "Magnetic moment",
+          "latex": "M=NIA",
+          "note": "Current loop"
+        },
+        {
+          "name": "Ampere’s law",
+          "latex": "\\oint\\vec B\\cdot d\\vec l=\\mu_0 I_{\\mathrm{enc}}",
+          "note": "Steady currents"
+        },
+        {
+          "name": "Torque on a loop",
+          "latex": "\\tau=NIAB\\sin\\theta",
+          "note": "Uniform field"
+        }
+      ],
+      "traps": [
+        "Field on the axis of a loop is not equal to the field at the centre unless x = 0.",
+        "A galvanometer is converted to an ammeter by a shunt, not by a series resistance.",
+        "Inside a long solenoid the field is nearly uniform and equal to μ₀nI."
+      ],
+      "flashcards": [
+        {
+          "front": "Field at the centre of a circular current loop",
+          "back": "B = μ₀I / 2R"
+        },
+        {
+          "front": "Field inside a long solenoid",
+          "back": "B = μ₀ n I"
+        },
+        {
+          "front": "Magnetic moment of a current loop",
+          "back": "M = NIA"
+        },
+        {
+          "front": "Ampere’s circuital law",
+          "back": "∮ B · dl = μ₀ I_enclosed"
+        }
+      ],
+      "pageImages": [
+        "/notes/magnetic-effects/01.webp",
+        "/notes/magnetic-effects/02.webp",
+        "/notes/magnetic-effects/03.webp",
+        "/notes/magnetic-effects/04.webp",
+        "/notes/magnetic-effects/05.webp",
+        "/notes/magnetic-effects/06.webp",
+        "/notes/magnetic-effects/07.webp",
+        "/notes/magnetic-effects/08.webp",
+        "/notes/magnetic-effects/09.webp",
+        "/notes/magnetic-effects/10.webp",
+        "/notes/magnetic-effects/11.webp",
+        "/notes/magnetic-effects/12.webp",
+        "/notes/magnetic-effects/13.webp",
+        "/notes/magnetic-effects/14.webp"
+      ]
+    },
+    {
+      "id": "emi",
+      "title": "Electromagnetic Induction",
+      "unit": "Electromagnetic Induction",
+      "pages": 10,
+      "summary": "Magnetic flux, Faraday’s and Lenz’s laws, motional emf, induced electric field, and mutual inductance calculations from the handwritten sheets.",
+      "sections": [
+        {
+          "heading": "Flux and Faraday’s law",
+          "body": "Magnetic flux $\\Phi_B=\\vec B\\cdot\\vec A=BA\\cos\\theta$. SI unit is weber. Faraday’s law: induced emf equals the rate of change of flux, $\\varepsilon=-d\\Phi_B/dt$. For N turns, $\\varepsilon=-N d\\Phi_B/dt$. Lenz’s law fixes the direction: the induced current opposes the change that produces it. Induced charge is $\\Delta q=\\Delta\\Phi/R$, independent of time."
+        },
+        {
+          "heading": "Motional emf",
+          "body": "A rod of length l moving at speed v perpendicular to B has emf $\\varepsilon=Blv$. The notes solve sliding rods, rotating rods with $\\varepsilon=\\dfrac{1}{2}B\\omega l^2$, and conducting wheels. Power and current in the circuit follow from $I=\\varepsilon/R$."
+        },
+        {
+          "heading": "Induced field and inductance",
+          "body": "A changing magnetic flux produces an induced electric field that is non-conservative: $\\oint\\vec E\\cdot d\\vec l=-d\\Phi_B/dt$. Mutual inductance M is defined by $\\Phi_{21}=M I_1$ and $\\varepsilon_2=-M dI_1/dt$. For two coaxial coils the notes obtain $M=\\mu_0 N_1 N_2 A/l$ in the standard long-solenoid geometry, and treat cases where the coils are perpendicular so that M = 0."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Magnetic flux",
+          "latex": "\\Phi_B=BA\\cos\\theta",
+          "note": "Weber"
+        },
+        {
+          "name": "Faraday’s law",
+          "latex": "\\varepsilon=-N\\frac{d\\Phi_B}{dt}",
+          "note": "Lenz sign"
+        },
+        {
+          "name": "Induced charge",
+          "latex": "\\Delta q=\\frac{N\\Delta\\Phi}{R}",
+          "note": "Independent of time"
+        },
+        {
+          "name": "Motional emf",
+          "latex": "\\varepsilon=Blv",
+          "note": "v, B and l mutually perpendicular"
+        },
+        {
+          "name": "Rotating rod",
+          "latex": "\\varepsilon=\\frac{1}{2}B\\omega l^2",
+          "note": "Rod pivoted at one end"
+        },
+        {
+          "name": "Mutual inductance",
+          "latex": "\\varepsilon_2=-M\\frac{dI_1}{dt}",
+          "note": "Henry"
+        },
+        {
+          "name": "Self inductance",
+          "latex": "\\varepsilon=-L\\frac{dI}{dt}",
+          "note": "Opposes change of current"
+        }
+      ],
+      "traps": [
+        "Induced charge depends on the change in flux and on resistance, not on how fast the flux changes.",
+        "Lenz’s law is a consequence of conservation of energy.",
+        "If two coils are mutually perpendicular, mutual inductance can be zero even if both carry current."
+      ],
+      "flashcards": [
+        {
+          "front": "Faraday’s law",
+          "back": "ε = −N dΦ/dt"
+        },
+        {
+          "front": "Motional emf of a sliding rod",
+          "back": "ε = Blv"
+        },
+        {
+          "front": "Induced charge",
+          "back": "Δq = N ΔΦ / R"
+        },
+        {
+          "front": "Mutual inductance relation",
+          "back": "ε₂ = −M dI₁/dt"
+        }
+      ],
+      "pageImages": [
+        "/notes/emi/01.webp",
+        "/notes/emi/02.webp",
+        "/notes/emi/03.webp",
+        "/notes/emi/04.webp",
+        "/notes/emi/05.webp",
+        "/notes/emi/06.webp",
+        "/notes/emi/07.webp",
+        "/notes/emi/08.webp",
+        "/notes/emi/09.webp",
+        "/notes/emi/10.webp"
+      ]
+    },
+    {
+      "id": "alternating-current",
+      "title": "Alternating Current",
+      "unit": "Alternating Current",
+      "pages": 7,
+      "summary": "AC waveforms, average and rms values, phasors, reactance, LCR impedance, resonance, power and transformers, taken from the handwritten AC notes.",
+      "sections": [
+        {
+          "heading": "AC quantities",
+          "body": "Alternating current reverses direction periodically. A sinusoidal emf is $e=e_0\\sin\\omega t$, produced by rotating a coil in a magnetic field: $e_0=NBA\\omega$. The notes also sketch square, sawtooth, half-wave, full-wave and mixed waveforms. Average value of a symmetric sine wave over a full cycle is zero. Over a half cycle, $I_{av}=2I_0/\\pi$. RMS value is $I_{rms}=I_0/\\sqrt{2}$ and $V_{rms}=V_0/\\sqrt{2}$."
+        },
+        {
+          "heading": "Reactance and LCR circuits",
+          "body": "Pure resistor: current and voltage are in phase. Pure inductor: $X_L=\\omega L$, current lags voltage by $\\pi/2$. Pure capacitor: $X_C=1/\\omega C$, current leads voltage by $\\pi/2$. For a series LCR circuit, $Z=\\sqrt{R^2+(X_L-X_C)^2}$ and $\\tan\\phi=(X_L-X_C)/R$. Resonance occurs when $X_L=X_C$, so $\\omega_0=1/\\sqrt{LC}$ and Z is minimum and equal to R."
+        },
+        {
+          "heading": "Power and transformer",
+          "body": "Average power is $P=V_{rms}I_{rms}\\cos\\phi$. Power factor $\\cos\\phi=R/Z$ is 1 at resonance and 0 for a pure L or C circuit. A transformer uses mutual induction: $V_s/V_p=N_s/N_p=I_p/I_s$ for an ideal transformer. Step-up: $K>1$; step-down: $K<1$."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Peak emf",
+          "latex": "e_0=NBA\\omega",
+          "note": "AC generator"
+        },
+        {
+          "name": "RMS current",
+          "latex": "I_{rms}=\\frac{I_0}{\\sqrt{2}}",
+          "note": "Sinusoidal AC"
+        },
+        {
+          "name": "Half-cycle average",
+          "latex": "I_{av}=\\frac{2I_0}{\\pi}",
+          "note": "Full-cycle average is zero"
+        },
+        {
+          "name": "Inductive reactance",
+          "latex": "X_L=\\omega L=2\\pi f L",
+          "note": "Current lags by π/2"
+        },
+        {
+          "name": "Capacitive reactance",
+          "latex": "X_C=\\frac{1}{\\omega C}",
+          "note": "Current leads by π/2"
+        },
+        {
+          "name": "LCR impedance",
+          "latex": "Z=\\sqrt{R^2+(X_L-X_C)^2}",
+          "note": "Series circuit"
+        },
+        {
+          "name": "Resonance",
+          "latex": "\\omega_0=\\frac{1}{\\sqrt{LC}}",
+          "note": "Z minimum = R"
+        },
+        {
+          "name": "Average power",
+          "latex": "P=V_{rms}I_{rms}\\cos\\phi",
+          "note": "cosφ = R/Z"
+        },
+        {
+          "name": "Ideal transformer",
+          "latex": "\\frac{V_s}{V_p}=\\frac{N_s}{N_p}",
+          "note": "Power is conserved"
+        }
+      ],
+      "traps": [
+        "Household AC is quoted as the rms value, 220 V, not the peak value.",
+        "A pure inductor or capacitor consumes no average power.",
+        "At resonance the impedance is minimum, so current is maximum."
+      ],
+      "flashcards": [
+        {
+          "front": "RMS value of sinusoidal current",
+          "back": "I_rms = I₀ / √2"
+        },
+        {
+          "front": "Resonant frequency of a series LCR circuit",
+          "back": "ω₀ = 1 / √(LC)"
+        },
+        {
+          "front": "Average power in an AC circuit",
+          "back": "P = V_rms I_rms cosφ"
+        },
+        {
+          "front": "Phase in a pure capacitor",
+          "back": "Current leads voltage by π/2"
+        }
+      ],
+      "pageImages": [
+        "/notes/alternating-current/01.webp",
+        "/notes/alternating-current/02.webp",
+        "/notes/alternating-current/03.webp",
+        "/notes/alternating-current/04.webp",
+        "/notes/alternating-current/05.webp",
+        "/notes/alternating-current/06.webp",
+        "/notes/alternating-current/07.webp"
+      ]
+    },
+    {
+      "id": "gravitation",
+      "title": "Gravitation",
+      "unit": "Gravitation",
+      "pages": 9,
+      "summary": "Kepler’s laws, Newton’s law of gravitation, variation of g, gravitational field and potential of shells and spheres, satellites, escape speed and orbital energy.",
+      "sections": [
+        {
+          "heading": "Kepler’s laws and Newton’s law",
+          "body": "Kepler’s first law: planets move in ellipses with the Sun at one focus. Second law: the radius vector sweeps equal areas in equal times, so areal velocity is constant and angular momentum is conserved. Third law: $T^2\\propto a^3$. Newton’s law: $F=G m_1 m_2/r^2$, with $G=6.67\\times10^{-11}\\,\\mathrm{N\\,m^2\\,kg^{-2}}$. The notes write the vector form and the force on a mass due to several others by superposition."
+        },
+        {
+          "heading": "Acceleration due to gravity",
+          "body": "$g=GM/R^2$ at the surface. Above the surface, $g(h)=g(1-2h/R)$ for $h\\ll R$. Below the surface, $g(d)=g(1-d/R)$. g is maximum at the poles and minimum at the equator because of the Earth’s rotation and shape. The notes derive gravitational field of rings, discs, spherical shells and solid spheres, including a solid sphere with a cavity."
+        },
+        {
+          "heading": "Potential, satellites and orbits",
+          "body": "Gravitational potential of a point mass is $V=-GM/r$, zero at infinity. Potential energy $U=-GMm/r$. Escape speed $v_e=\\sqrt{2GM/R}=\\sqrt{2gR}$. Orbital speed $v_o=\\sqrt{GM/r}$. For a circular orbit, kinetic energy is $GMm/2r$, potential energy is $-GMm/r$ and total energy is $-GMm/2r$. A geostationary satellite has period 24 h, height about 36000 km, and orbits in the equatorial plane. A polar satellite has the same period as the Earth but moves in a polar orbit."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Newton’s law",
+          "latex": "F=G\\frac{m_1 m_2}{r^2}",
+          "note": "G = 6.67 × 10⁻¹¹"
+        },
+        {
+          "name": "Kepler’s third law",
+          "latex": "T^2\\propto a^3",
+          "note": "a = semi-major axis"
+        },
+        {
+          "name": "Surface gravity",
+          "latex": "g=\\frac{GM}{R^2}",
+          "note": "Earth ≈ 9.8 m s⁻²"
+        },
+        {
+          "name": "Gravity at height h",
+          "latex": "g_h=g\\left(1-\\frac{2h}{R}\\right)",
+          "note": "h ≪ R"
+        },
+        {
+          "name": "Gravity at depth d",
+          "latex": "g_d=g\\left(1-\\frac{d}{R}\\right)",
+          "note": "Uniform density"
+        },
+        {
+          "name": "Potential",
+          "latex": "V=-\\frac{GM}{r}",
+          "note": "Zero at infinity"
+        },
+        {
+          "name": "Escape speed",
+          "latex": "v_e=\\sqrt{\\frac{2GM}{R}}",
+          "note": "About 11.2 km/s for Earth"
+        },
+        {
+          "name": "Orbital speed",
+          "latex": "v_o=\\sqrt{\\frac{GM}{r}}",
+          "note": "Circular orbit"
+        },
+        {
+          "name": "Total orbital energy",
+          "latex": "E=-\\frac{GMm}{2r}",
+          "note": "Bound orbit"
+        },
+        {
+          "name": "Time period of satellite",
+          "latex": "T=2\\pi\\sqrt{\\frac{r^3}{GM}}",
+          "note": "Kepler form"
+        }
+      ],
+      "traps": [
+        "Gravitational potential and potential energy are negative because the force is attractive and zero is chosen at infinity.",
+        "Escape speed is √2 times the orbital speed near the surface.",
+        "Inside a uniform spherical shell the gravitational field is zero, but potential is constant and not zero."
+      ],
+      "flashcards": [
+        {
+          "front": "Kepler’s second law",
+          "back": "Areal velocity is constant; angular momentum is conserved"
+        },
+        {
+          "front": "Escape speed from Earth",
+          "back": "v = √(2gR) ≈ 11.2 km/s"
+        },
+        {
+          "front": "Total energy of a satellite in circular orbit",
+          "back": "E = −GMm / 2r"
+        },
+        {
+          "front": "g at depth d",
+          "back": "g_d = g(1 − d/R)"
+        }
+      ],
+      "pageImages": [
+        "/notes/gravitation/01.webp",
+        "/notes/gravitation/02.webp",
+        "/notes/gravitation/03.webp",
+        "/notes/gravitation/04.webp",
+        "/notes/gravitation/05.webp",
+        "/notes/gravitation/06.webp",
+        "/notes/gravitation/07.webp",
+        "/notes/gravitation/08.webp",
+        "/notes/gravitation/09.webp"
+      ]
+    }
+  ]
+}
