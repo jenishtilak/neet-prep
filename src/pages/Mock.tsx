@@ -8,7 +8,7 @@ type Phase = 'setup' | 'running' | 'review'
 
 export function MockPage() {
   const [params] = useSearchParams()
-  const { saveMock } = useProgress()
+  const { saveMock, attempt } = useProgress()
   const [chapters, setChapters] = useState<{ id: string; title: string; questions: BotanyQuestion[] }[]>([])
   const [selected, setSelected] = useState<string[]>([])
   const [count, setCount] = useState(45)
@@ -88,6 +88,18 @@ export function MockPage() {
   useEffect(() => {
     if (phase !== 'review' || !result || savedReview.current) return
     savedReview.current = true
+    const chapterOf = new Map(chapters.flatMap((chapter) => chapter.questions.map((question) => [question.id, chapter.id])))
+    const elapsed = Date.now() - startedAt
+    const perQuestion = paper.length ? Math.round(elapsed / paper.length) : 0
+    for (const question of paper) {
+      const chosen = answers[question.id]
+      if (!chosen) continue
+      attempt(question.id, chosen, chosen === question.answer, {
+        chapterId: chapterOf.get(question.id),
+        timeMs: perQuestion,
+        source: 'mock',
+      })
+    }
     saveMock({
       id: `mock-${startedAt}`,
       at: Date.now(),
@@ -97,7 +109,7 @@ export function MockPage() {
       incorrect: result.incorrect,
       unattempted: result.unattempted,
       total: paper.length,
-      durationSec: Math.round((Date.now() - startedAt) / 1000),
+      durationSec: Math.round(elapsed / 1000),
     })
   }, [phase, result, paper.length, saveMock, startedAt])
 

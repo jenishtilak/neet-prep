@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { botanyClassLabel, loadBotany, loadPhysics } from '../lib/data'
+import { dateKey } from '../lib/dates'
+import { chapterHeatmap, streakStats, weakestChapters } from '../lib/stats'
 import { useProgress } from '../lib/progress'
 import type { BotanyBank, PhysicsBank } from '../lib/types'
 
@@ -45,6 +47,9 @@ export function HomePage() {
           <Link to="/physics" className="rounded-full border border-leaf px-5 py-2.5 text-leaf">
             Open Physics notes
           </Link>
+          <Link to="/sprint" className="rounded-full bg-saffron px-5 py-2.5 text-paper">
+            Today’s 20 questions
+          </Link>
           <Link to="/mock" className="rounded-full border border-line bg-paper px-5 py-2.5">
             Take a mock test
           </Link>
@@ -57,6 +62,8 @@ export function HomePage() {
         <Stat label="Questions attempted" value={String(attempted)} hint={`${correct} correct so far`} />
         <Stat label="Bookmarks" value={String(state.bookmarks.length)} hint="Saved for revision" />
       </section>
+
+      <TodayStrip />
 
       <section>
         <div className="mb-3 flex items-end justify-between">
@@ -117,6 +124,63 @@ export function HomePage() {
         </div>
       </section>
     </div>
+  )
+}
+
+function TodayStrip() {
+  const { state } = useProgress()
+  const [weak, setWeak] = useState<{ id: string; title: string; accuracy: number }[]>([])
+  const today = state.daily[dateKey()]
+  const streak = streakStats(state)
+  const due = Object.values(state.mistakes).filter((mistake) => !mistake.cleared && mistake.nextReviewAt <= Date.now()).length
+  const solved = today?.questions ?? 0
+  const pct = Math.min(100, Math.round((solved / state.goal) * 100))
+
+  useEffect(() => {
+    loadBotany().then((bank) => {
+      setWeak(weakestChapters(chapterHeatmap(bank, state)).map((row) => ({ id: row.id, title: row.title, accuracy: row.accuracy })))
+    })
+  }, [state])
+
+  return (
+    <section className="grid gap-3 lg:grid-cols-[1.2fr_1fr]">
+      <div className="rounded-3xl border border-line bg-card p-5">
+        <p className="text-sm text-muted">Today’s goal</p>
+        <p className="mt-1 font-serif text-3xl">
+          {solved} / {state.goal} questions
+        </p>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-paper">
+          <div className="h-full bg-leaf" style={{ width: `${pct}%` }} />
+        </div>
+        <p className="mt-3 text-sm text-muted">
+          Streak {streak.current} day{streak.current === 1 ? '' : 's'} · best {streak.longest} · {due} due for review
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Link to="/sprint" className="rounded-full bg-leaf px-4 py-2 text-sm text-paper">
+            Start sprint
+          </Link>
+          <Link to="/mistakes" className="rounded-full border border-line px-4 py-2 text-sm">
+            Mistake notebook
+          </Link>
+        </div>
+      </div>
+      <div className="rounded-3xl border border-line bg-card p-5">
+        <p className="text-sm text-muted">Weakest chapters</p>
+        {weak.length === 0 && <p className="mt-2 text-sm text-muted">Answer a few questions to see weak chapters.</p>}
+        <div className="mt-3 space-y-2">
+          {weak.map((chapter) => (
+            <div key={chapter.id} className="flex items-center justify-between gap-2 text-sm">
+              <span>
+                {chapter.title} · {chapter.accuracy}%
+              </span>
+              <Link to={`/practice/${chapter.id}`} className="text-leaf">
+                Practice this chapter
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 

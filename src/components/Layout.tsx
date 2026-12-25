@@ -5,15 +5,20 @@ import {
   ClipboardList,
   Layers,
   LineChart,
+  NotebookPen,
   Search,
   Sparkles,
+  Timer,
 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { useProgress } from '../lib/progress'
 
 const links = [
   { to: '/', label: 'Home', icon: Sparkles },
   { to: '/botany', label: 'Botany', icon: BookOpen },
   { to: '/physics', label: 'Physics', icon: Layers },
+  { to: '/sprint', label: 'Sprint', icon: Timer },
+  { to: '/mistakes', label: 'Mistakes', icon: NotebookPen },
   { to: '/mock', label: 'Mock test', icon: ClipboardList },
   { to: '/flashcards', label: 'Flashcards', icon: Layers },
   { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
@@ -23,6 +28,7 @@ const links = [
 export function Layout() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
+  const { syncStatus, simulated } = useProgress()
 
   function onSearch(event: FormEvent) {
     event.preventDefault()
@@ -34,14 +40,24 @@ export function Layout() {
   return (
     <div className="min-h-svh">
       <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-2 md:flex-row md:items-center md:justify-between md:gap-3 md:py-3">
           <NavLink to="/" className="flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-2xl bg-leaf text-lg font-serif text-paper">
               N
             </span>
             <span>
               <span className="block font-serif text-xl leading-none">NEET Prep</span>
-              <span className="text-xs text-muted">Botany MCQs and Physics notes</span>
+              <span className="text-xs text-muted">
+                {syncStatus === 'saved'
+                  ? simulated
+                    ? 'Saved for the local preview viewer'
+                    : 'Saved to your account'
+                  : syncStatus === 'saving'
+                    ? 'Saving…'
+                    : syncStatus === 'offline'
+                      ? 'Offline cache'
+                      : 'Loading progress…'}
+              </span>
             </span>
           </NavLink>
           <form onSubmit={onSearch} className="flex min-w-0 flex-1 items-center gap-2 md:max-w-sm">
@@ -60,7 +76,7 @@ export function Layout() {
             </div>
           </form>
         </div>
-        <nav className="mx-auto flex max-w-6xl flex-wrap gap-1 px-3 pb-3">
+        <nav className="mx-auto flex max-w-6xl flex-wrap gap-1 px-3 pb-2">
           {links.map((link) => {
             const Icon = link.icon
             return (
@@ -69,7 +85,7 @@ export function Layout() {
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm ${
+                  `flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs sm:gap-1.5 sm:px-3 sm:py-1.5 sm:text-sm ${
                     isActive ? 'bg-leaf text-paper' : 'text-ink hover:bg-card'
                   }`
                 }

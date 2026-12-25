@@ -62,6 +62,38 @@ export type Attempt = {
   chosen: Choice
   correct: boolean
   at: number
+  chapterId?: string
+  timeMs?: number
+  source?: 'practice' | 'mock' | 'sprint' | 'review'
+}
+
+export type Mistake = {
+  questionId: string
+  chapterId: string
+  firstWrongAt: number
+  lastWrongAt: number
+  nextReviewAt: number
+  intervalDays: 1 | 3 | 7
+  stage: 0 | 1 | 2
+  cleared: boolean
+}
+
+export type DayActivity = {
+  questions: number
+  minutes: number
+  notes: number
+  flashcards: number
+}
+
+export type SprintState = {
+  date: string
+  questionIds: string[]
+  answers: Record<string, Choice>
+  completed: boolean
+  score: number
+  correct: number
+  incorrect: number
+  unattempted: number
 }
 
 export type MockResult = {
@@ -82,4 +114,8 @@ export type ProgressState = {
   notesRead: Record<string, number[]>
   flashKnown: string[]
   mockHistory: MockResult[]
+  mistakes: Record<string, Mistake>
+  daily: Record<string, DayActivity>
+  goal: number
+  sprint: SprintState | null
 }

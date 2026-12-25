@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { loadBotany, loadPhysics } from '../lib/data'
+import { dateKey } from '../lib/dates'
 import { useProgress } from '../lib/progress'
+import { chapterHeatmap, lastThirtyDays, streakStats, weakestChapters } from '../lib/stats'
 import type { BotanyBank, PhysicsBank } from '../lib/types'
 
 export function ProgressPage() {
@@ -27,7 +30,7 @@ export function ProgressPage() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-serif text-4xl">Your progress</h1>
-          <p className="mt-2 text-muted">Scores, bookmarks and chapter work stay on this device.</p>
+          <p className="mt-2 text-muted">Scores, mistakes, streaks and bookmarks sync to your signed-in account.</p>
         </div>
         <button
           onClick={() => {
@@ -44,6 +47,8 @@ export function ProgressPage() {
         <Stat label="Note pages opened" value={`${pagesRead} / 100`} />
         <Stat label="Flashcards known" value={String(state.flashKnown.length)} />
       </div>
+      <StudyTracker />
+      <Heatmap bank={botany} />
       <section className="rounded-3xl border border-line bg-card p-5">
         <h2 className="font-serif text-2xl">Botany chapters</h2>
         <div className="mt-4 space-y-3">
@@ -98,6 +103,92 @@ export function ProgressPage() {
         </div>
       </section>
     </div>
+  )
+}
+
+function StudyTracker() {
+  const { state, setDailyGoal } = useProgress()
+  const today = state.daily[dateKey()] ?? { questions: 0, minutes: 0, notes: 0, flashcards: 0 }
+  const streak = streakStats(state)
+  const pct = Math.min(100, Math.round((today.questions / state.goal) * 100))
+  return (
+    <section className="rounded-3xl border border-line bg-card p-5">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="font-serif text-2xl">Daily study tracker</h2>
+          <p className="mt-1 text-sm text-muted">
+            Streak {streak.current} · longest {streak.longest} · {today.minutes} min today · {today.notes} note pages ·{' '}
+            {today.flashcards} flashcards
+          </p>
+        </div>
+        <label className="text-sm">
+          Daily goal
+          <input
+            type="number"
+            min={1}
+            max={200}
+            value={state.goal}
+            onChange={(event) => setDailyGoal(Number(event.target.value))}
+            className="mt-1 block w-24 rounded-xl border border-line bg-paper px-3 py-2"
+          />
+        </label>
+      </div>
+      <div className="mt-4 flex items-center gap-4">
+        <div
+          className="grid h-20 w-20 place-items-center rounded-full"
+          style={{ background: `conic-gradient(#1b5e45 ${pct}%, #f4efe4 0)` }}
+        >
+          <div className="grid h-14 w-14 place-items-center rounded-full bg-card text-sm font-semibold">{pct}%</div>
+        </div>
+        <p className="text-sm text-muted">
+          {today.questions} of {state.goal} questions today
+        </p>
+      </div>
+      <div className="mt-4 grid grid-cols-10 gap-1.5 sm:grid-cols-[repeat(15,minmax(0,1fr))]">
+        {lastThirtyDays().map((key) => {
+          const count = state.daily[key]?.questions ?? 0
+          const tone = count === 0 ? 'bg-paper' : count >= state.goal ? 'bg-leaf' : 'bg-saffron/70'
+          return <div key={key} title={`${key}: ${count} questions`} className={`h-6 rounded ${tone}`} />
+        })}
+      </div>
+      <p className="mt-2 text-xs text-muted">Last 30 days. Green means the daily question goal was met.</p>
+    </section>
+  )
+}
+
+function Heatmap({ bank }: { bank: BotanyBank }) {
+  const { state } = useProgress()
+  const rows = chapterHeatmap(bank, state)
+  const weak = new Set(weakestChapters(rows).map((row) => row.id))
+  return (
+    <section className="rounded-3xl border border-line bg-card p-5">
+      <h2 className="font-serif text-2xl">Weak-chapter heatmap</h2>
+      <p className="mt-1 text-sm text-muted">Accuracy, attempts, average time and negative marks lost.</p>
+      <div className="mt-4 space-y-3">
+        {rows.map((row) => (
+          <div key={row.id} className={`rounded-2xl p-3 ${weak.has(row.id) ? 'bg-clay/10' : 'bg-paper'}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-medium">{row.title}</p>
+              {weak.has(row.id) && (
+                <Link to={`/practice/${row.id}`} className="text-sm text-leaf">
+                  Practice this chapter
+                </Link>
+              )}
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-card">
+              <div
+                className={`h-full ${row.accuracy < 50 ? 'bg-clay' : row.accuracy < 75 ? 'bg-saffron' : 'bg-leaf'}`}
+                style={{ width: `${row.attempted ? row.accuracy : 0}%` }}
+              />
+            </div>
+            <p className="mt-2 text-xs text-muted">
+              {row.attempted} attempted · {row.accuracy}% accuracy · {row.avgTimeSec || '—'} s average · {row.negative}{' '}
+              negative mark{row.negative === 1 ? '' : 's'}
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
   )
 }
 

@@ -10,6 +10,9 @@ import { FlashcardsPage } from './pages/Flashcards'
 import { BookmarksPage } from './pages/Bookmarks'
 import { ProgressPage } from './pages/Progress'
 import { SearchPage } from './pages/Search'
+import { MistakesPage } from './pages/Mistakes'
+import { ReviewPage } from './pages/Review'
+import { SprintPage } from './pages/Sprint'
 
 export default function App() {
   return (
@@ -25,6 +28,9 @@ export default function App() {
         <Route path="/bookmarks" element={<BookmarksPage />} />
         <Route path="/progress" element={<ProgressPage />} />
         <Route path="/search" element={<SearchPage />} />
+        <Route path="/mistakes" element={<MistakesPage />} />
+        <Route path="/review" element={<ReviewPage />} />
+        <Route path="/sprint" element={<SprintPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

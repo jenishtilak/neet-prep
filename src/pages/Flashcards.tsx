@@ -5,7 +5,7 @@ import { useProgress } from '../lib/progress'
 import type { Flashcard } from '../lib/types'
 
 export function FlashcardsPage() {
-  const { state, knowFlash } = useProgress()
+  const { state, knowFlash, reviewFlash } = useProgress()
   const [cards, setCards] = useState<Flashcard[]>([])
   const [subject, setSubject] = useState<'All' | 'Botany' | 'Physics'>('All')
   const [index, setIndex] = useState(0)
@@ -63,7 +63,12 @@ export function FlashcardsPage() {
         ))}
       </div>
       <button
-        onClick={() => setFlipped((value) => !value)}
+        onClick={() => {
+          setFlipped((value) => {
+            if (!value) reviewFlash()
+            return !value
+          })
+        }}
         className="min-h-64 w-full rounded-[2rem] border border-line bg-card p-8 text-left shadow-sm"
       >
         <p className="text-xs uppercase tracking-wide text-muted">

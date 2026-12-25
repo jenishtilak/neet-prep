@@ -1,23 +1,41 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   addMockResult,
+  addStudyMinute,
   loadProgress,
   markNotePage,
+  normalizeProgress,
+  noteFlashcard,
   recordAttempt,
   resetProgress,
   saveProgress,
+  saveSprint,
+  setGoal,
   toggleBookmark,
   toggleFlashKnown,
 } from './storage'
-import type { Choice, MockResult, ProgressState } from './types'
+import type { Choice, MockResult, ProgressState, SprintState } from './types'
+
+type SyncStatus = 'loading' | 'saved' | 'saving' | 'offline'
 
 type ProgressApi = {
   state: ProgressState
+  syncStatus: SyncStatus
+  viewerName: string
+  simulated: boolean
   bookmark: (id: string) => void
-  attempt: (id: string, chosen: Choice, correct: boolean) => void
+  attempt: (
+    id: string,
+    chosen: Choice,
+    correct: boolean,
+    meta?: { chapterId?: string; timeMs?: number; source?: 'practice' | 'mock' | 'sprint' | 'review' },
+  ) => void
   readPage: (chapterId: string, page: number) => void
   knowFlash: (id: string) => void
+  reviewFlash: () => void
   saveMock: (result: MockResult) => void
+  setDailyGoal: (goal: number) => void
+  storeSprint: (sprint: SprintState) => void
   reset: () => void
 }
 
@@ -25,22 +43,123 @@ const ProgressContext = createContext<ProgressApi | null>(null)
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<ProgressState>(() => loadProgress())
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('loading')
+  const [viewerName, setViewerName] = useState('')
+  const [simulated, setSimulated] = useState(false)
+  const ready = useRef(false)
+  const timer = useRef<number | null>(null)
+  const latest = useRef(state)
+
+  useEffect(() => {
+    latest.current = state
+  }, [state])
+
+  useEffect(() => {
+    let cancelled = false
+    fetch('/api/progress')
+      .then(async (response) => {
+        if (!response.ok) throw new Error('sync failed')
+        return response.json() as Promise<{
+          state: Partial<ProgressState> | null
+          viewerName?: string
+          simulated?: boolean
+        }>
+      })
+      .then((payload) => {
+        if (cancelled) return
+        setViewerName(payload.viewerName ?? '')
+        setSimulated(Boolean(payload.simulated))
+        if (payload.state) {
+          const remote = normalizeProgress(payload.state)
+          saveProgress(remote)
+          setState(remote)
+        } else {
+          const local = loadProgress()
+          void fetch('/api/progress', {
+            method: 'PUT',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ state: local }),
+          })
+        }
+        ready.current = true
+        setSyncStatus('saved')
+      })
+      .catch(() => {
+        if (cancelled) return
+        ready.current = true
+        setSyncStatus('offline')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    const tick = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return
+      setState((current) => {
+        const next = addStudyMinute(current)
+        latest.current = next
+        saveProgress(next)
+        sync(next)
+        return next
+      })
+    }, 60_000)
+    return () => window.clearInterval(tick)
+  }, [])
+
+  const sync = (next: ProgressState) => {
+    if (!ready.current) return
+    setSyncStatus('saving')
+    if (timer.current) window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => {
+      void fetch('/api/progress', {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ state: next }),
+      })
+        .then((response) => setSyncStatus(response.ok ? 'saved' : 'offline'))
+        .catch(() => setSyncStatus('offline'))
+    }, 400)
+  }
 
   const api = useMemo<ProgressApi>(() => {
-    const commit = (next: ProgressState) => {
-      saveProgress(next)
-      setState(next)
+    const commit = (update: (current: ProgressState) => ProgressState) => {
+      setState((current) => {
+        const next = update(current)
+        latest.current = next
+        saveProgress(next)
+        sync(next)
+        return next
+      })
     }
     return {
       state,
-      bookmark: (id) => commit(toggleBookmark(state, id)),
-      attempt: (id, chosen, correct) => commit(recordAttempt(state, id, chosen, correct)),
-      readPage: (chapterId, page) => commit(markNotePage(state, chapterId, page)),
-      knowFlash: (id) => commit(toggleFlashKnown(state, id)),
-      saveMock: (result) => commit(addMockResult(state, result)),
-      reset: () => setState(resetProgress()),
+      syncStatus,
+      viewerName,
+      simulated,
+      bookmark: (id) => commit((current) => toggleBookmark(current, id)),
+      attempt: (id, chosen, correct, meta) => commit((current) => recordAttempt(current, id, chosen, correct, meta)),
+      readPage: (chapterId, page) => commit((current) => markNotePage(current, chapterId, page)),
+      knowFlash: (id) => commit((current) => toggleFlashKnown(current, id)),
+      reviewFlash: () => commit((current) => noteFlashcard(current)),
+      saveMock: (result) => commit((current) => addMockResult(current, result)),
+      setDailyGoal: (goal) => commit((current) => setGoal(current, goal)),
+      storeSprint: (sprint) => commit((current) => saveSprint(current, sprint)),
+      reset: () => {
+        const next = resetProgress()
+        latest.current = next
+        setState(next)
+        void fetch('/api/progress', {
+          method: 'PUT',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ state: next }),
+        })
+          .then((response) => setSyncStatus(response.ok ? 'saved' : 'offline'))
+          .catch(() => setSyncStatus('offline'))
+      },
     }
-  }, [state])
+  }, [state, syncStatus, viewerName, simulated])
 
   return <ProgressContext.Provider value={api}>{children}</ProgressContext.Provider>
 }

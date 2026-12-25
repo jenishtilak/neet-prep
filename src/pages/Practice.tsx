@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Bookmark, BookmarkCheck } from 'lucide-react'
 import { LETTERS, loadBotany } from '../lib/data'
@@ -16,6 +16,7 @@ export function PracticePage() {
   const [index, setIndex] = useState(0)
   const [chosen, setChosen] = useState<Choice | null>(null)
   const [revealed, setRevealed] = useState(false)
+  const shownAt = useRef(Date.now())
 
   useEffect(() => {
     loadBotany().then((bank) => {
@@ -78,13 +79,18 @@ export function PracticePage() {
     if (revealed) return
     setChosen(letter)
     setRevealed(true)
-    attempt(question.id, letter, letter === question.answer)
+    attempt(question.id, letter, letter === question.answer, {
+      chapterId: chapter?.id,
+      timeMs: Date.now() - shownAt.current,
+      source: 'practice',
+    })
   }
 
   function go(next: number) {
     setIndex(next)
     setChosen(null)
     setRevealed(false)
+    shownAt.current = Date.now()
   }
 
   return (
