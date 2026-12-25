@@ -1,2 +1,22 @@
-# neet-prep
-NEET Preparation Education App
+# NEET Prep
+
+A study desk for NEET preparation built from the attached Botany question bank and Physics handwritten notes.
+
+## What is included
+
+- Botany: 876 NCERT line-by-line MCQs across 7 chapters, with diagram crops where the source paper uses a figure.
+- Physics: 9 handwritten note packs (100 pages) with structured notes, formula sheets, flashcards and a page-by-page viewer of the original scans.
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```

@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --color-ink: #1c2a24;
+  --color-muted: #5c6b63;
+  --color-paper: #f4efe4;
+  --color-card: #fffdf8;
+  --color-line: #e4dccb;
+  --color-leaf: #1b5e45;
+  --color-leaf-dark: #134433;
+  --color-saffron: #c46b2c;
+  --color-clay: #8a3b2a;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(27, 94, 69, 0.08), transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, rgba(196, 107, 44, 0.08), transparent 50%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+.math-block {
+  overflow-x: auto;
+  padding: 0.35rem 0;
+}

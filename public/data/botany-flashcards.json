@@ -1,0 +1,494 @@
+{
+  "cards": [
+    {
+      "id": "sexual-reproduction-1",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Microsporogenesis",
+      "back": "Formation of microspores (pollen) from a pollen mother cell by meiosis."
+    },
+    {
+      "id": "sexual-reproduction-2",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Pollination",
+      "back": "Transfer of pollen grains from anther to stigma."
+    },
+    {
+      "id": "sexual-reproduction-3",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Autogamy",
+      "back": "Transfer of pollen to the stigma of the same flower."
+    },
+    {
+      "id": "sexual-reproduction-4",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Geitonogamy",
+      "back": "Transfer of pollen to another flower of the same plant; genetically self-pollination."
+    },
+    {
+      "id": "sexual-reproduction-5",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Xenogamy",
+      "back": "Transfer of pollen to a flower on a different plant; brings genetic variation."
+    },
+    {
+      "id": "sexual-reproduction-6",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Triple fusion",
+      "back": "Fusion of one male gamete with two polar nuclei, forming the primary endosperm nucleus."
+    },
+    {
+      "id": "sexual-reproduction-7",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Coleoptile",
+      "back": "Protective sheath covering the plumule in a monocot embryo."
+    },
+    {
+      "id": "sexual-reproduction-8",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Coleorhiza",
+      "back": "Protective sheath covering the radicle and root cap in a monocot embryo."
+    },
+    {
+      "id": "sexual-reproduction-9",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Perisperm",
+      "back": "Persistent residual nucellus in the seed, as in black pepper and beet."
+    },
+    {
+      "id": "sexual-reproduction-10",
+      "subject": "Botany",
+      "chapterId": "sexual-reproduction",
+      "front": "Apomixis",
+      "back": "Asexual reproduction that mimics sexual reproduction and produces seeds without fertilisation."
+    },
+    {
+      "id": "inheritance-variation-1",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "Alleles",
+      "back": "Alternative forms of a gene occupying the same locus on homologous chromosomes."
+    },
+    {
+      "id": "inheritance-variation-2",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "Law of segregation",
+      "back": "The two alleles of a gene separate during gamete formation and each gamete receives one allele."
+    },
+    {
+      "id": "inheritance-variation-3",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "Law of independent assortment",
+      "back": "Alleles of different genes assort independently when the genes are on different chromosomes."
+    },
+    {
+      "id": "inheritance-variation-4",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "Test cross",
+      "back": "Cross of an individual with a homozygous recessive parent to find the unknown genotype."
+    },
+    {
+      "id": "inheritance-variation-5",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "Incomplete dominance",
+      "back": "Heterozygote phenotype is intermediate, as in flower colour of Mirabilis jalapa."
+    },
+    {
+      "id": "inheritance-variation-6",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "Codominance",
+      "back": "Both alleles are fully expressed in the heterozygote, as in ABO blood groups."
+    },
+    {
+      "id": "inheritance-variation-7",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "XO type",
+      "back": "Sex determination in some insects: females XX, males XO."
+    },
+    {
+      "id": "inheritance-variation-8",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "XY type",
+      "back": "Males are heterogametic XY; females are homogametic XX. Found in humans and Drosophila."
+    },
+    {
+      "id": "inheritance-variation-9",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "Linkage",
+      "back": "Genes on the same chromosome tend to be inherited together."
+    },
+    {
+      "id": "inheritance-variation-10",
+      "subject": "Botany",
+      "chapterId": "inheritance-variation",
+      "front": "Pedigree analysis",
+      "back": "Study of the inheritance of a trait in a family over generations."
+    },
+    {
+      "id": "molecular-basis-1",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Griffith experiment",
+      "back": "Heat-killed S bacteria transformed live R bacteria into virulent S form."
+    },
+    {
+      "id": "molecular-basis-2",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Avery, MacLeod and McCarty",
+      "back": "Showed that DNA, not protein or RNA, is the transforming principle."
+    },
+    {
+      "id": "molecular-basis-3",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Hershey and Chase",
+      "back": "Used 32P and 35S labelled T2 phage to prove DNA is the genetic material."
+    },
+    {
+      "id": "molecular-basis-4",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Chargaff’s rule",
+      "back": "In double-stranded DNA, A = T and G = C."
+    },
+    {
+      "id": "molecular-basis-5",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "DNA replication",
+      "back": "Semi-conservative; each daughter DNA has one parental and one new strand."
+    },
+    {
+      "id": "molecular-basis-6",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Transcription unit",
+      "back": "A stretch of DNA with a promoter, the structural gene and a terminator."
+    },
+    {
+      "id": "molecular-basis-7",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Genetic code",
+      "back": "Triplet, degenerate, unambiguous, comma-less and nearly universal."
+    },
+    {
+      "id": "molecular-basis-8",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Start codon",
+      "back": "AUG codes for methionine and initiates translation."
+    },
+    {
+      "id": "molecular-basis-9",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Stop codons",
+      "back": "UAA, UAG and UGA do not code for any amino acid."
+    },
+    {
+      "id": "molecular-basis-10",
+      "subject": "Botany",
+      "chapterId": "molecular-basis",
+      "front": "Lac operon",
+      "back": "Inducible operon; lactose inactivates the repressor and switches the operon on."
+    },
+    {
+      "id": "microbes-welfare-1",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Lactobacillus",
+      "back": "Lactic acid bacteria that convert milk into curd."
+    },
+    {
+      "id": "microbes-welfare-2",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Saccharomyces cerevisiae",
+      "back": "Baker’s yeast used in bread, beer and other fermented drinks."
+    },
+    {
+      "id": "microbes-welfare-3",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Penicillium notatum",
+      "back": "Source of the antibiotic penicillin, discovered by Alexander Fleming."
+    },
+    {
+      "id": "microbes-welfare-4",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Cyclosporin A",
+      "back": "Immunosuppressive agent produced by Trichoderma polysporum."
+    },
+    {
+      "id": "microbes-welfare-5",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Statins",
+      "back": "Blood-cholesterol lowering agents produced by Monascus purpureus."
+    },
+    {
+      "id": "microbes-welfare-6",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Streptokinase",
+      "back": "Clot-dissolving enzyme produced by Streptococcus and used as a clot buster."
+    },
+    {
+      "id": "microbes-welfare-7",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Biogas",
+      "back": "Mixture of methane, CO2 and H2 produced by methanogens such as Methanobacterium."
+    },
+    {
+      "id": "microbes-welfare-8",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Bacillus thuringiensis",
+      "back": "Produces Bt toxin used as a biocontrol agent against insect pests."
+    },
+    {
+      "id": "microbes-welfare-9",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Trichoderma",
+      "back": "Free-living fungus used as a biocontrol agent against plant pathogens."
+    },
+    {
+      "id": "microbes-welfare-10",
+      "subject": "Botany",
+      "chapterId": "microbes-welfare",
+      "front": "Mycorrhiza",
+      "back": "Symbiotic association of a fungus with plant roots; Glomus is a common example."
+    },
+    {
+      "id": "organisms-populations-1",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Habitat",
+      "back": "The place where an organism lives."
+    },
+    {
+      "id": "organisms-populations-2",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Population",
+      "back": "A group of individuals of the same species living in a defined area."
+    },
+    {
+      "id": "organisms-populations-3",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Birth rate",
+      "back": "Number of births per individual of a population during a unit time."
+    },
+    {
+      "id": "organisms-populations-4",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Carrying capacity",
+      "back": "Maximum population size that an environment can sustain, written K."
+    },
+    {
+      "id": "organisms-populations-5",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Exponential growth",
+      "back": "dN/dt = rN; J-shaped curve when resources are unlimited."
+    },
+    {
+      "id": "organisms-populations-6",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Logistic growth",
+      "back": "dN/dt = rN(K−N)/K; S-shaped curve limited by carrying capacity."
+    },
+    {
+      "id": "organisms-populations-7",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Mutualism",
+      "back": "Both interacting species benefit, as in fig and wasp."
+    },
+    {
+      "id": "organisms-populations-8",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Commensalism",
+      "back": "One species benefits and the other is neither helped nor harmed."
+    },
+    {
+      "id": "organisms-populations-9",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Parasitism",
+      "back": "One species benefits at the expense of the host."
+    },
+    {
+      "id": "organisms-populations-10",
+      "subject": "Botany",
+      "chapterId": "organisms-populations",
+      "front": "Competition",
+      "back": "Both species are harmed when they use the same limited resource."
+    },
+    {
+      "id": "ecosystem-1",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "Ecosystem",
+      "back": "A functional unit of nature where living organisms interact with the physical environment."
+    },
+    {
+      "id": "ecosystem-2",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "Productivity",
+      "back": "Rate of biomass production; GPP minus respiration gives NPP."
+    },
+    {
+      "id": "ecosystem-3",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "GPP",
+      "back": "Gross primary productivity: rate of production of organic matter during photosynthesis."
+    },
+    {
+      "id": "ecosystem-4",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "NPP",
+      "back": "Net primary productivity: GPP minus respiratory losses; available to heterotrophs."
+    },
+    {
+      "id": "ecosystem-5",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "Decomposition",
+      "back": "Breakdown of detritus into simpler inorganic substances by decomposers."
+    },
+    {
+      "id": "ecosystem-6",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "Food chain",
+      "back": "Linear sequence of organisms through which energy flows."
+    },
+    {
+      "id": "ecosystem-7",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "Ecological pyramid",
+      "back": "Graphic representation of number, biomass or energy at successive trophic levels."
+    },
+    {
+      "id": "ecosystem-8",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "Pyramid of energy",
+      "back": "Always upright because energy decreases at each trophic level."
+    },
+    {
+      "id": "ecosystem-9",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "Nutrient cycling",
+      "back": "Movement of nutrient elements through the biotic and abiotic components."
+    },
+    {
+      "id": "ecosystem-10",
+      "subject": "Botany",
+      "chapterId": "ecosystem",
+      "front": "Pioneer species",
+      "back": "First colonisers in ecological succession, such as lichens on bare rock."
+    },
+    {
+      "id": "biodiversity-1",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "Biodiversity",
+      "back": "Variety of life at genetic, species and ecosystem levels."
+    },
+    {
+      "id": "biodiversity-2",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "Species richness",
+      "back": "Number of species per unit area."
+    },
+    {
+      "id": "biodiversity-3",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "Latitudinal gradient",
+      "back": "Species diversity generally decreases from the equator toward the poles."
+    },
+    {
+      "id": "biodiversity-4",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "Species-area relationship",
+      "back": "log S = log C + Z log A; on a log-log plot the slope Z is usually 0.1 to 0.2."
+    },
+    {
+      "id": "biodiversity-5",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "Rivet popper hypothesis",
+      "back": "Paul Ehrlich: losing species is like losing rivets from an aeroplane wing."
+    },
+    {
+      "id": "biodiversity-6",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "In situ conservation",
+      "back": "Protecting species in their natural habitat, as in national parks and sanctuaries."
+    },
+    {
+      "id": "biodiversity-7",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "Ex situ conservation",
+      "back": "Protecting species outside natural habitats, as in zoos, seed banks and botanical gardens."
+    },
+    {
+      "id": "biodiversity-8",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "Hotspots",
+      "back": "Regions with very high species richness and a high degree of endemism."
+    },
+    {
+      "id": "biodiversity-9",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "Sacred groves",
+      "back": "Forest patches protected by communities for religious reasons; a form of in situ conservation."
+    },
+    {
+      "id": "biodiversity-10",
+      "subject": "Botany",
+      "chapterId": "biodiversity",
+      "front": "IUCN Red List",
+      "back": "Documents the conservation status of species facing extinction risk."
+    }
+  ]
+}
