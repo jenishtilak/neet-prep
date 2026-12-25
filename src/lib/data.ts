@@ -30,3 +30,21 @@ export function loadBotanyFlashcards() {
 }
 
 export const LETTERS = ['A', 'B', 'C', 'D'] as const
+
+const CLASS_11 = new Set([
+  'living-world',
+  'biological-classification',
+  'plant-kingdom',
+  'morphology-flowering',
+  'anatomy-flowering',
+  'cell-unit-life',
+  'cell-cycle',
+  'photosynthesis',
+  'respiration-plants',
+  'plant-growth',
+])
+
+export function botanyClassLabel(chapterId: string, number: number) {
+  const klass = CLASS_11.has(chapterId) ? 'Class 11' : 'Class 12'
+  return `${klass} · Chapter ${number}`
+}

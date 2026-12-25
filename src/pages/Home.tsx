@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { loadBotany, loadPhysics } from '../lib/data'
+import { botanyClassLabel, loadBotany, loadPhysics } from '../lib/data'
 import { useProgress } from '../lib/progress'
 import type { BotanyBank, PhysicsBank } from '../lib/types'
 
@@ -35,7 +35,7 @@ export function HomePage() {
           Practise every Botany MCQ and revise every Physics note page.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          {questionCount} Botany questions from the NCERT line-by-line bank, plus {pageCount} handwritten
+          {questionCount} Botany questions from the NCERT line-by-line banks, plus {pageCount} handwritten
           Physics pages across {physics.chapters.length} chapters, with formulas, flashcards and timed mocks.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -75,7 +75,9 @@ export function HomePage() {
                 to={`/practice/${chapter.id}`}
                 className="rounded-3xl border border-line bg-card p-5 hover:border-leaf"
               >
-                <p className="text-xs uppercase tracking-wide text-muted">Chapter {chapter.number}</p>
+                <p className="text-xs uppercase tracking-wide text-muted">
+                  {botanyClassLabel(chapter.id, chapter.number)}
+                </p>
                 <h3 className="mt-1 font-serif text-xl">{chapter.title}</h3>
                 <p className="mt-2 text-sm text-muted">{chapter.questions.length} questions</p>
                 <div className="mt-3 h-2 overflow-hidden rounded-full bg-paper">

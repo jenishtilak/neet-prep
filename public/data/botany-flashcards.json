@@ -1,6 +1,363 @@
 {
   "cards": [
     {
+      "id": "living-world-1",
+      "subject": "Botany",
+      "chapterId": "living-world",
+      "front": "Growth in living organisms",
+      "back": "Living organisms grow from inside by cell division; non-living things grow by accumulation on the surface."
+    },
+    {
+      "id": "living-world-2",
+      "subject": "Botany",
+      "chapterId": "living-world",
+      "front": "Metabolism",
+      "back": "The sum of all chemical reactions in a living body. Isolated metabolic reactions in a test tube are neither living nor non-living."
+    },
+    {
+      "id": "living-world-3",
+      "subject": "Botany",
+      "chapterId": "living-world",
+      "front": "Binomial nomenclature",
+      "back": "Each organism has a two-part scientific name: genus and species, written in Latin and italicised."
+    },
+    {
+      "id": "living-world-4",
+      "subject": "Botany",
+      "chapterId": "living-world",
+      "front": "Taxonomic hierarchy",
+      "back": "Species, genus, family, order, class, phylum or division, and kingdom."
+    },
+    {
+      "id": "living-world-5",
+      "subject": "Botany",
+      "chapterId": "living-world",
+      "front": "Herbarium",
+      "back": "A storehouse of dried, pressed and preserved plant specimens mounted on sheets."
+    },
+    {
+      "id": "biological-classification-1",
+      "subject": "Botany",
+      "chapterId": "biological-classification",
+      "front": "Five kingdom system",
+      "back": "Whittaker classified organisms into Monera, Protista, Fungi, Plantae and Animalia."
+    },
+    {
+      "id": "biological-classification-2",
+      "subject": "Botany",
+      "chapterId": "biological-classification",
+      "front": "Archaebacteria",
+      "back": "Ancient bacteria living in extreme habitats: methanogens, halophiles and thermoacidophiles."
+    },
+    {
+      "id": "biological-classification-3",
+      "subject": "Botany",
+      "chapterId": "biological-classification",
+      "front": "Dikaryophase",
+      "back": "A stage in ascomycetes and basidiomycetes with two haploid nuclei per cell, written n + n."
+    },
+    {
+      "id": "biological-classification-4",
+      "subject": "Botany",
+      "chapterId": "biological-classification",
+      "front": "Lichen",
+      "back": "A symbiotic association of a fungus (mycobiont) and an alga (phycobiont)."
+    },
+    {
+      "id": "biological-classification-5",
+      "subject": "Botany",
+      "chapterId": "biological-classification",
+      "front": "Viroid",
+      "back": "An infectious RNA particle smaller than a virus, discovered by T.O. Diener."
+    },
+    {
+      "id": "plant-kingdom-1",
+      "subject": "Botany",
+      "chapterId": "plant-kingdom",
+      "front": "Algae",
+      "back": "Chlorophyll-bearing, simple, thalloid, autotrophic organisms; reserve food is usually starch."
+    },
+    {
+      "id": "plant-kingdom-2",
+      "subject": "Botany",
+      "chapterId": "plant-kingdom",
+      "front": "Bryophytes",
+      "back": "Amphibians of the plant kingdom; the gametophyte is the dominant independent phase."
+    },
+    {
+      "id": "plant-kingdom-3",
+      "subject": "Botany",
+      "chapterId": "plant-kingdom",
+      "front": "Pteridophytes",
+      "back": "First terrestrial plants with vascular tissue; the sporophyte is the dominant phase."
+    },
+    {
+      "id": "plant-kingdom-4",
+      "subject": "Botany",
+      "chapterId": "plant-kingdom",
+      "front": "Gymnosperms",
+      "back": "Naked-seed plants; ovules are not enclosed by an ovary wall."
+    },
+    {
+      "id": "plant-kingdom-5",
+      "subject": "Botany",
+      "chapterId": "plant-kingdom",
+      "front": "Double fertilisation",
+      "back": "Syngamy plus triple fusion, unique to angiosperms."
+    },
+    {
+      "id": "morphology-flowering-1",
+      "subject": "Botany",
+      "chapterId": "morphology-flowering",
+      "front": "Tap root",
+      "back": "The primary root that grows directly from the radicle, typical of dicots."
+    },
+    {
+      "id": "morphology-flowering-2",
+      "subject": "Botany",
+      "chapterId": "morphology-flowering",
+      "front": "Phyllotaxy",
+      "back": "The pattern of leaf arrangement: alternate, opposite or whorled."
+    },
+    {
+      "id": "morphology-flowering-3",
+      "subject": "Botany",
+      "chapterId": "morphology-flowering",
+      "front": "Racemose inflorescence",
+      "back": "The main axis continues to grow and flowers arise in acropetal order."
+    },
+    {
+      "id": "morphology-flowering-4",
+      "subject": "Botany",
+      "chapterId": "morphology-flowering",
+      "front": "Hypogynous flower",
+      "back": "The ovary is superior and other floral parts sit below it, as in mustard."
+    },
+    {
+      "id": "morphology-flowering-5",
+      "subject": "Botany",
+      "chapterId": "morphology-flowering",
+      "front": "Axile placentation",
+      "back": "Ovules are attached to a central axis in a multilocular ovary, as in china rose and tomato."
+    },
+    {
+      "id": "anatomy-flowering-1",
+      "subject": "Botany",
+      "chapterId": "anatomy-flowering",
+      "front": "Meristem",
+      "back": "Tissue whose cells keep the ability to divide."
+    },
+    {
+      "id": "anatomy-flowering-2",
+      "subject": "Botany",
+      "chapterId": "anatomy-flowering",
+      "front": "Collenchyma",
+      "back": "Living mechanical tissue with cellulose thickening at the corners."
+    },
+    {
+      "id": "anatomy-flowering-3",
+      "subject": "Botany",
+      "chapterId": "anatomy-flowering",
+      "front": "Endarch xylem",
+      "back": "Protoxylem lies toward the centre; typical of stems."
+    },
+    {
+      "id": "anatomy-flowering-4",
+      "subject": "Botany",
+      "chapterId": "anatomy-flowering",
+      "front": "Exarch xylem",
+      "back": "Protoxylem lies toward the periphery; typical of roots."
+    },
+    {
+      "id": "anatomy-flowering-5",
+      "subject": "Botany",
+      "chapterId": "anatomy-flowering",
+      "front": "Casparian strips",
+      "back": "Suberin bands in the endodermis that control water movement into the stele."
+    },
+    {
+      "id": "cell-unit-life-1",
+      "subject": "Botany",
+      "chapterId": "cell-unit-life",
+      "front": "Cell theory",
+      "back": "Schleiden and Schwann proposed it; Virchow added that new cells arise from pre-existing cells."
+    },
+    {
+      "id": "cell-unit-life-2",
+      "subject": "Botany",
+      "chapterId": "cell-unit-life",
+      "front": "Fluid mosaic model",
+      "back": "Singer and Nicolson: proteins float in a lipid bilayer and can move laterally."
+    },
+    {
+      "id": "cell-unit-life-3",
+      "subject": "Botany",
+      "chapterId": "cell-unit-life",
+      "front": "Mitochondria",
+      "back": "Double-membrane organelles that make ATP; the inner membrane forms cristae."
+    },
+    {
+      "id": "cell-unit-life-4",
+      "subject": "Botany",
+      "chapterId": "cell-unit-life",
+      "front": "Ribosome",
+      "back": "The site of protein synthesis; 70S in prokaryotes and 80S in eukaryotic cytoplasm."
+    },
+    {
+      "id": "cell-unit-life-5",
+      "subject": "Botany",
+      "chapterId": "cell-unit-life",
+      "front": "Centromere",
+      "back": "The primary constriction that holds sister chromatids together."
+    },
+    {
+      "id": "cell-cycle-1",
+      "subject": "Botany",
+      "chapterId": "cell-cycle",
+      "front": "S phase",
+      "back": "DNA is replicated, so DNA content doubles while chromosome number stays the same."
+    },
+    {
+      "id": "cell-cycle-2",
+      "subject": "Botany",
+      "chapterId": "cell-cycle",
+      "front": "G0 phase",
+      "back": "Quiescent stage in which cells leave the cycle but remain metabolically active."
+    },
+    {
+      "id": "cell-cycle-3",
+      "subject": "Botany",
+      "chapterId": "cell-cycle",
+      "front": "Crossing over",
+      "back": "Exchange of segments between non-sister chromatids of homologous chromosomes at pachytene."
+    },
+    {
+      "id": "cell-cycle-4",
+      "subject": "Botany",
+      "chapterId": "cell-cycle",
+      "front": "Metaphase plate",
+      "back": "Chromosomes align at the equator, attached to spindle fibres at the kinetochore."
+    },
+    {
+      "id": "cell-cycle-5",
+      "subject": "Botany",
+      "chapterId": "cell-cycle",
+      "front": "Significance of meiosis",
+      "back": "It halves the chromosome number and increases genetic variation, which is important for evolution."
+    },
+    {
+      "id": "photosynthesis-1",
+      "subject": "Botany",
+      "chapterId": "photosynthesis",
+      "front": "Light reaction",
+      "back": "Occurs in the thylakoid membrane and produces ATP and NADPH."
+    },
+    {
+      "id": "photosynthesis-2",
+      "subject": "Botany",
+      "chapterId": "photosynthesis",
+      "front": "Calvin cycle",
+      "back": "The dark reaction in the stroma that fixes CO2 into carbohydrate."
+    },
+    {
+      "id": "photosynthesis-3",
+      "subject": "Botany",
+      "chapterId": "photosynthesis",
+      "front": "RuBisCO",
+      "back": "The enzyme that carboxylates RuBP; it can also oxygenate RuBP in photorespiration."
+    },
+    {
+      "id": "photosynthesis-4",
+      "subject": "Botany",
+      "chapterId": "photosynthesis",
+      "front": "C4 plants",
+      "back": "Kranz anatomy; primary CO2 fixation is in mesophyll cells and the Calvin cycle runs in bundle-sheath cells."
+    },
+    {
+      "id": "photosynthesis-5",
+      "subject": "Botany",
+      "chapterId": "photosynthesis",
+      "front": "Photorespiration",
+      "back": "A wasteful pathway in C3 plants when RuBisCO binds O2 instead of CO2."
+    },
+    {
+      "id": "respiration-plants-1",
+      "subject": "Botany",
+      "chapterId": "respiration-plants",
+      "front": "Glycolysis",
+      "back": "Breakdown of glucose to pyruvate in the cytoplasm; also called EMP pathway."
+    },
+    {
+      "id": "respiration-plants-2",
+      "subject": "Botany",
+      "chapterId": "respiration-plants",
+      "front": "Fermentation",
+      "back": "Anaerobic breakdown of pyruvate to lactic acid or ethanol and CO2."
+    },
+    {
+      "id": "respiration-plants-3",
+      "subject": "Botany",
+      "chapterId": "respiration-plants",
+      "front": "Krebs cycle",
+      "back": "Occurs in the mitochondrial matrix and releases CO2."
+    },
+    {
+      "id": "respiration-plants-4",
+      "subject": "Botany",
+      "chapterId": "respiration-plants",
+      "front": "ETS",
+      "back": "Electron transport on the inner mitochondrial membrane that creates the proton gradient for ATP synthesis."
+    },
+    {
+      "id": "respiration-plants-5",
+      "subject": "Botany",
+      "chapterId": "respiration-plants",
+      "front": "RQ",
+      "back": "Respiratory quotient: volume of CO2 released divided by volume of O2 consumed."
+    },
+    {
+      "id": "plant-growth-1",
+      "subject": "Botany",
+      "chapterId": "plant-growth",
+      "front": "Open growth",
+      "back": "Plants keep growing throughout life because meristems remain active."
+    },
+    {
+      "id": "plant-growth-2",
+      "subject": "Botany",
+      "chapterId": "plant-growth",
+      "front": "Auxin",
+      "back": "Promotes apical dominance, cell elongation and parthenocarpy; IAA is the natural auxin."
+    },
+    {
+      "id": "plant-growth-3",
+      "subject": "Botany",
+      "chapterId": "plant-growth",
+      "front": "Gibberellin",
+      "back": "Promotes stem elongation and bolting in rosette plants."
+    },
+    {
+      "id": "plant-growth-4",
+      "subject": "Botany",
+      "chapterId": "plant-growth",
+      "front": "Cytokinin",
+      "back": "Promotes cell division and delays leaf senescence."
+    },
+    {
+      "id": "plant-growth-5",
+      "subject": "Botany",
+      "chapterId": "plant-growth",
+      "front": "Abscisic acid",
+      "back": "The stress hormone; it promotes dormancy and closes stomata."
+    },
+    {
+      "id": "plant-growth-6",
+      "subject": "Botany",
+      "chapterId": "plant-growth",
+      "front": "Ethylene",
+      "back": "A gaseous hormone that promotes fruit ripening."
+    },
+    {
       "id": "sexual-reproduction-1",
       "subject": "Botany",
       "chapterId": "sexual-reproduction",

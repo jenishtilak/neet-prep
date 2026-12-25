@@ -4,7 +4,7 @@ A study desk for NEET preparation built from the attached Botany question bank a
 
 ## What is included
 
-- Botany: 876 NCERT line-by-line MCQs across 7 chapters, with diagram crops where the source paper uses a figure.
+- Botany: 2162 NCERT line-by-line MCQs across 17 chapters, with diagram crops where the source paper uses a figure.
 - Physics: 9 handwritten note packs (100 pages) with structured notes, formula sheets, flashcards and a page-by-page viewer of the original scans.
 
 ## Run locally

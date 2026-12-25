@@ -52,6 +52,10 @@ export function PracticePage() {
     setRevealed(false)
   }, [filter])
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [chapterId, index])
+
   if (!chapter) return <p className="text-muted">Loading chapter…</p>
   if (!question) {
     return (
