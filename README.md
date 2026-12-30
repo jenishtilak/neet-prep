@@ -28,4 +28,4 @@ npm run preview
 npm run build:neet
 ```
 
-This build uses the `/neet/` base path and the same Study Buddy passcode check. A correct Study Buddy passcode does not open NEET Prep unless that sign-in is the granted NEET user. Other signed-in users see a no-access message. NEET progress is stored in the `neetProgress` Firestore collection, separate from Study Buddy's `sessions` data. Add the matches in `firestore.neet.rules` to the existing rules. Do not replace the Study Buddy rules.
+This build uses the `/neet/` base path and a passcode sign-in against NEET's own Firebase project. It does not use Study Buddy's Firebase project, passcodes, or data. Publish `firestore.neet.rules` in the NEET Firebase project only.

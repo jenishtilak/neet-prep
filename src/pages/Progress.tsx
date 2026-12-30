@@ -38,7 +38,7 @@ export function ProgressPage() {
           <h1 className="font-serif text-4xl">Your progress</h1>
           <p className="mt-2 text-muted">
             {studyBuddyAuth
-              ? 'Scores, mistakes, streaks and bookmarks sync to this Study Buddy sign-in when Firestore allows the NEET collection. A copy stays on this device.'
+              ? 'Scores, mistakes, streaks and bookmarks sync to this NEET sign-in. A copy stays on this device.'
               : staticOnly
                 ? 'Scores, mistakes, streaks and bookmarks stay on this device.'
                 : 'Scores, mistakes, streaks and bookmarks sync to your signed-in account.'}
