@@ -331,17 +331,18 @@ function NeetAdminBar({ onSignOut }: { onSignOut: () => void }) {
           value={passcode}
           onChange={(event) => setPasscode(event.target.value)}
           autoComplete="off"
+          inputMode="numeric"
           placeholder="Leave blank to keep the current passcode"
-          className="mt-2 w-full rounded-2xl border border-line bg-paper px-4 py-3"
+          className="neet-tap mt-2 w-full rounded-2xl border border-line bg-paper px-4 py-3"
         />
-        <label className="mt-4 flex items-center gap-2 text-sm">
+        <label className="mt-4 flex min-h-11 items-center gap-2 text-sm">
           <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />
           Access enabled
         </label>
         <button type="submit" disabled={saving} className="mt-4 w-full rounded-full bg-leaf px-4 py-3 text-paper disabled:opacity-60">
           {saving ? 'Saving…' : 'Save access'}
         </button>
-        <button type="button" onClick={onSignOut} className="mt-3 w-full rounded-full border border-line px-4 py-2">
+        <button type="button" onClick={onSignOut} className="neet-tap mt-3 w-full rounded-full border border-line px-4 py-2">
           Sign out
         </button>
       </form>

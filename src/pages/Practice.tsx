@@ -58,7 +58,7 @@ export function PracticePage() {
     window.scrollTo(0, 0)
   }, [chapterId, index])
 
-  const swipe = useSwipe(
+  const swipeRef = useSwipe(
     () => {
       if (index < visible.length - 1) go(index + 1)
     },
@@ -85,7 +85,7 @@ export function PracticePage() {
           Back to Botany
         </Link>
         <p>No questions match this filter.</p>
-        <button className="rounded-full border border-line px-4 py-2" onClick={() => setFilter('all')}>
+        <button className="neet-tap rounded-full border border-line px-4 py-2" onClick={() => setFilter('all')}>
           Show all questions
         </button>
       </div>
@@ -119,14 +119,14 @@ export function PracticePage() {
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <Link to="/botany" className="text-sm text-leaf">
+            <Link to="/botany" className="neet-tap inline-flex items-center text-sm text-leaf">
               Botany
             </Link>
             <h1 className="font-serif text-3xl">{chapter.title}</h1>
           </div>
           <button
             onClick={() => bookmark(question.id)}
-            className="flex items-center gap-2 rounded-full border border-line bg-card px-3 py-2 text-sm"
+            className="neet-tap flex items-center gap-2 rounded-full border border-line bg-card px-3 py-2 text-sm"
           >
             {bookmarked ? <BookmarkCheck className="h-4 w-4 text-saffron" /> : <Bookmark className="h-4 w-4" />}
             {bookmarked ? 'Bookmarked' : 'Bookmark'}
@@ -138,7 +138,7 @@ export function PracticePage() {
             <button
               key={item}
               onClick={() => setFilter(item)}
-              className={`rounded-full px-3 py-1.5 text-sm capitalize ${
+              className={`neet-tap rounded-full px-3 py-1.5 text-sm capitalize ${
                 filter === item ? 'bg-leaf text-paper' : 'border border-line bg-card'
               }`}
             >
@@ -150,7 +150,7 @@ export function PracticePage() {
         <div className="h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
           <div className="h-full bg-leaf transition-[width]" style={{ width: `${((index + 1) / visible.length) * 100}%` }} />
         </div>
-        <article className="neet-slide rounded-[1.6rem] border border-line bg-card p-5 md:p-7" {...swipe}>
+        <article ref={swipeRef} className="neet-slide neet-swipe rounded-[1.6rem] border border-line bg-card p-5 md:p-7">
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
             <span>
               Question {question.number} · {index + 1} of {visible.length}

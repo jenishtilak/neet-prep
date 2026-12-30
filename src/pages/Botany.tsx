@@ -43,13 +43,13 @@ export function BotanyPage() {
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link
                   to={`/practice/${chapter.id}`}
-                  className="rounded-full bg-leaf px-4 py-2 text-sm text-paper"
+                  className="neet-tap inline-flex items-center rounded-full bg-leaf px-4 py-2 text-sm text-paper"
                 >
                   Practise chapter
                 </Link>
                 <Link
                   to={`/mock?chapter=${chapter.id}`}
-                  className="rounded-full border border-line px-4 py-2 text-sm"
+                  className="neet-tap inline-flex items-center rounded-full border border-line px-4 py-2 text-sm"
                 >
                   Chapter mock
                 </Link>

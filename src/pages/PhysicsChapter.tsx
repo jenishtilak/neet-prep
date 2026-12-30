@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react'
 import { loadEcology, loadPhysics } from '../lib/data'
@@ -18,6 +18,8 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
   const [page, setPage] = useState(1)
   const [zoom, setZoom] = useState(1)
   const [query, setQuery] = useState('')
+  const pinch = useRef<{ distance: number; zoom: number } | null>(null)
+  const noteFrame = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
     const load = ecology ? loadEcology : loadPhysics
@@ -46,16 +48,26 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
   }, [chapter, query])
 
   const pageCount = chapter?.pages ?? 0
-  const swipe = useSwipe(
+  const swipeRef = useSwipe<HTMLDivElement>(
     () => setPage((current) => Math.min(current + 1, Math.max(pageCount, 1))),
     () => setPage((current) => Math.max(current - 1, 1)),
-    tab === 'pages' && pageCount > 0,
+    tab === 'pages' && pageCount > 0 && zoom === 1,
   )
   useArrowKeys(
     () => setPage((current) => Math.max(current - 1, 1)),
     () => setPage((current) => Math.min(current + 1, Math.max(pageCount, 1))),
     tab === 'pages' && pageCount > 0,
   )
+
+  useEffect(() => {
+    const node = noteFrame.current
+    if (!node || tab !== 'pages') return
+    const onMove = (event: TouchEvent) => {
+      if (event.touches.length === 2 && event.cancelable) event.preventDefault()
+    }
+    node.addEventListener('touchmove', onMove, { passive: false })
+    return () => node.removeEventListener('touchmove', onMove)
+  }, [tab, page, chapter])
 
   if (!chapter) return <p className="text-muted">Loading notes…</p>
 
@@ -64,7 +76,7 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
   return (
     <div className="space-y-5">
       <div>
-        <Link to={ecology ? '/ecology' : '/physics'} className="text-sm text-leaf">
+        <Link to={ecology ? '/ecology' : '/physics'} className="neet-tap inline-flex items-center text-sm text-leaf">
           {ecology ? 'Ecology' : 'Physics'}
         </Link>
         <h1 className="font-serif text-4xl">{chapter.title}</h1>
@@ -82,7 +94,7 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={`rounded-full px-4 py-2 text-sm ${tab === id ? 'bg-leaf text-paper' : 'border border-line bg-card'}`}
+            className={`neet-tap rounded-full px-4 py-2 text-sm ${tab === id ? 'bg-leaf text-paper' : 'border border-line bg-card'}`}
           >
             {label}
           </button>
@@ -95,7 +107,7 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search this chapter"
-            className="w-full rounded-full border border-line bg-card px-4 py-2"
+            className="neet-tap w-full rounded-full border border-line bg-card px-4 py-2"
           />
           {sections.map((section) => (
             <article key={section.heading} className="rounded-3xl border border-line bg-card p-5">
@@ -169,7 +181,30 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
               </button>
             </div>
           </div>
-          <div className="neet-slide overflow-auto rounded-3xl border border-line bg-[#efe6d4] p-3" style={{ touchAction: 'pinch-zoom' }} {...swipe}>
+          <div
+            ref={(node) => {
+              swipeRef(node)
+              noteFrame.current = node
+            }}
+            className="neet-slide neet-note-frame overflow-auto rounded-3xl border border-line bg-[#efe6d4] p-3"
+            style={{ touchAction: zoom > 1 ? 'pan-x pan-y' : 'pan-y' }}
+            onTouchStart={(event) => {
+              if (event.touches.length !== 2) return
+              const [first, second] = [event.touches[0], event.touches[1]]
+              const distance = Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY)
+              pinch.current = { distance, zoom }
+            }}
+            onTouchMove={(event) => {
+              if (event.touches.length !== 2 || !pinch.current) return
+              const [first, second] = [event.touches[0], event.touches[1]]
+              const distance = Math.hypot(first.clientX - second.clientX, first.clientY - second.clientY)
+              const next = Math.min(2.4, Math.max(0.7, pinch.current.zoom * (distance / pinch.current.distance)))
+              setZoom(Number(next.toFixed(2)))
+            }}
+            onTouchEnd={() => {
+              pinch.current = null
+            }}
+          >
             <img
               src={image}
               alt={`${chapter.title} note page ${page}`}
@@ -183,11 +218,16 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
               <button
                 key={src}
                 onClick={() => setPage(index + 1)}
-                className={`shrink-0 overflow-hidden rounded-xl border ${
+                className={`min-h-11 shrink-0 overflow-hidden rounded-xl border ${
                   page === index + 1 ? 'border-leaf' : 'border-line'
                 }`}
+                aria-label={`Open page ${index + 1}`}
               >
-                <img src={src} alt="" loading="lazy" className="h-20 w-14 object-cover object-top" />
+                {Math.abs(index + 1 - page) <= 2 ? (
+                  <img src={src} alt="" loading="lazy" className="h-20 w-14 object-cover object-top" />
+                ) : (
+                  <span className="grid h-20 w-14 place-items-center text-xs text-muted">{index + 1}</span>
+                )}
               </button>
             ))}
           </div>

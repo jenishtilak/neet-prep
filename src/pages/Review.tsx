@@ -35,9 +35,8 @@ export function ReviewPage() {
 
   const question = questions[index]
   const remaining = useMemo(() => questions.length, [questions.length])
-  const swipe = useSwipe(
+  const swipeRef = useSwipe(
     () => {
-      if (!chosen) return
       setIndex((current) => current + 1)
       setChosen(null)
       started.current = Date.now()
@@ -54,7 +53,6 @@ export function ReviewPage() {
       setChosen(null)
     },
     () => {
-      if (!chosen) return
       setIndex((current) => current + 1)
       setChosen(null)
       started.current = Date.now()
@@ -67,7 +65,7 @@ export function ReviewPage() {
       <div className="space-y-3">
         <h1 className="font-serif text-4xl">{mode === 'due' ? 'Due for review' : 'Retry mistakes'}</h1>
         <p className="text-muted">Nothing is waiting in this list right now.</p>
-        <Link to="/mistakes" className="text-leaf">
+        <Link to="/mistakes" className="neet-tap inline-flex items-center text-leaf">
           Back to the notebook
         </Link>
       </div>
@@ -78,7 +76,7 @@ export function ReviewPage() {
     return (
       <div className="space-y-3">
         <h1 className="font-serif text-4xl">Review complete</h1>
-        <Link to="/mistakes" className="text-leaf">
+        <Link to="/mistakes" className="neet-tap inline-flex items-center text-leaf">
           Back to the notebook
         </Link>
       </div>
@@ -104,7 +102,7 @@ export function ReviewPage() {
       <div className="h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
         <div className="h-full bg-leaf" style={{ width: `${((index + 1) / remaining) * 100}%` }} />
       </div>
-      <article className="neet-slide rounded-[1.6rem] border border-line bg-card p-5" {...swipe}>
+      <article ref={swipeRef} className="neet-slide neet-swipe rounded-[1.6rem] border border-line bg-card p-5">
         <p className="text-lg">{question.stem}</p>
         {question.figure && (
           <img src={question.figure} alt="" loading="lazy" className="mt-4 max-h-80 w-full rounded-2xl border border-line object-contain" />

@@ -48,7 +48,7 @@ export function ProgressPage() {
           onClick={() => {
             if (window.confirm('Reset all saved progress on this device?')) reset()
           }}
-          className="rounded-full border border-line px-4 py-2 text-sm"
+          className="neet-tap rounded-full border border-line px-4 py-2 text-sm"
         >
           Reset progress
         </button>
@@ -109,7 +109,7 @@ export function ProgressPage() {
             const read = state.notesRead[chapter.id]?.length ?? 0
             return (
               <div key={chapter.id} className="flex justify-between text-sm">
-                <Link to={`/ecology/${chapter.id}`} className="text-leaf">
+                <Link to={`/ecology/${chapter.id}`} className="neet-tap inline-flex items-center text-leaf">
                   {chapter.title}
                 </Link>
                 <span className="text-muted">
@@ -159,7 +159,7 @@ function StudyTracker() {
             max={200}
             value={state.goal}
             onChange={(event) => setDailyGoal(Number(event.target.value))}
-            className="mt-1 block w-24 rounded-xl border border-line bg-paper px-3 py-2"
+            className="neet-tap mt-1 block w-24 rounded-xl border border-line bg-paper px-3 py-2"
           />
         </label>
       </div>
@@ -200,7 +200,7 @@ function Heatmap({ bank }: { bank: BotanyBank }) {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-medium">{row.title}</p>
               {weak.has(row.id) && (
-                <Link to={`/practice/${row.id}`} className="text-sm text-leaf">
+                <Link to={`/practice/${row.id}`} className="neet-tap inline-flex items-center text-sm text-leaf">
                   Practice this chapter
                 </Link>
               )}
