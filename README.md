@@ -29,3 +29,5 @@ npm run build:neet
 ```
 
 This build uses the `/neet/` base path and a phone-plus-passcode sign-in against the separate `neet-prep-joshi` Firebase project. Enable Anonymous Auth, then publish `firestore.rules` in that project only.
+
+`npm run build:neet` splits the Botany question bank by chapter, code-splits JavaScript, and fails if any output file is 150,000 bytes or larger. A library file that is still one module after code-splitting is stored as smaller parts. A small service worker joins those parts again when the browser requests the original script. The Cloudflare upload path used for joshistudies.in stores larger files as empty.
