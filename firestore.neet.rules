@@ -1,0 +1,16 @@
+rules_version = '2';
+
+// Add these matches to the existing Study Buddy rules.
+// Do not replace the sessions or lessons rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /neetAccess/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /neetProgress/{studentId} {
+      allow read, write: if studentId == get(/databases/$(database)/documents/neetAccess/allowed).data.progressId;
+    }
+  }
+}

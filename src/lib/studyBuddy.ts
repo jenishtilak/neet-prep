@@ -29,6 +29,7 @@ export type StudyBuddySession = {
   dataId: string
   admin: boolean
   name: string
+  allowed: boolean
 }
 
 const app = initializeApp(firebaseConfig)
@@ -77,7 +78,7 @@ export function readStudyBuddySession(): StudyBuddySession | null {
     if (!raw) return null
     const parsed = JSON.parse(raw) as StudyBuddySession
     if (!parsed?.dataId) return null
-    return parsed
+    return { ...parsed, allowed: parsed.allowed === true }
   } catch {
     return null
   }
@@ -97,27 +98,38 @@ export async function signInWithStudyBuddyPasscode(raw: string): Promise<StudyBu
   if (!window.crypto?.subtle) throw new Error('Open this page over https to sign in.')
   const hash = await passHash(code)
   if (hash === STUDENT_PASS_HASH) {
-    return { dataId: code, admin: false, name: 'Joshin' }
+    return { dataId: code, admin: false, name: 'Joshin', allowed: false }
   }
   if (hash === ADMIN_PASS_HASH) {
     const dataId = await unsealStudentId(code)
-    return { dataId, admin: true, name: 'Admin' }
+    return { dataId, admin: true, name: 'Admin', allowed: false }
   }
 
-  // Extra NEET users, if the rules later allow this collection.
-  // The document id is the passcode hash, so the phone number is never stored here.
+  // Only an enabled NEET access record may open the app.
+  // The document id is the passcode hash, so no phone number is stored in the app.
   try {
     const snap = await getDoc(doc(db, 'neetAccess', hash))
     if (snap.exists()) {
       const data = snap.data() as { dataId?: string; name?: string; enabled?: boolean }
-      if (data.enabled !== false && data.dataId) {
-        return { dataId: data.dataId, admin: false, name: data.name || 'Student' }
+      if (data.enabled === true && data.dataId) {
+        return { dataId: data.dataId, admin: false, name: data.name || 'Student', allowed: true }
       }
     }
   } catch {
-    // Collection is closed until an additive rule is published.
+    // Collection stays closed until the additive rule is published.
   }
   return null
+}
+
+export async function sessionStillAllowed(session: StudyBuddySession) {
+  if (!session.allowed) return false
+  try {
+    const snap = await getDoc(doc(db, 'neetAccess', 'allowed'))
+    if (!snap.exists()) return false
+    return snap.data().progressId === session.dataId
+  } catch {
+    return false
+  }
 }
 
 export class NeetProgressDenied extends Error {

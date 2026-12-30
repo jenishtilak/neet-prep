@@ -3,6 +3,7 @@ import {
   clearStudyBuddySession,
   readStudyBuddySession,
   saveStudyBuddySession,
+  sessionStillAllowed,
   signInWithStudyBuddyPasscode,
   type StudyBuddySession,
 } from '../lib/studyBuddy'
@@ -18,6 +19,7 @@ export function StudyBuddyGate({ children }: { children: ReactNode }) {
   const [passcode, setPasscode] = useState('')
   const [error, setError] = useState('')
   const [checking, setChecking] = useState(false)
+  const [denied, setDenied] = useState(false)
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault()
@@ -30,14 +32,45 @@ export function StudyBuddyGate({ children }: { children: ReactNode }) {
         setPasscode('')
         return
       }
-      setProgressOwner(next.dataId)
-      saveStudyBuddySession(next)
-      setSession(next)
+      const allowed = next.allowed && (await sessionStillAllowed(next))
+      const decided = { ...next, allowed }
+      saveStudyBuddySession(decided)
+      if (!allowed) {
+        setDenied(true)
+        setSession(decided)
+        return
+      }
+      setProgressOwner(decided.dataId)
+      setSession(decided)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not check the passcode.')
     } finally {
       setChecking(false)
     }
+  }
+
+  if (denied || (session && !session.allowed)) {
+    return (
+      <main className="mx-auto flex min-h-svh max-w-md flex-col justify-center px-4">
+        <section className="rounded-[2rem] border border-line bg-card p-6 shadow-sm">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-saffron">Joshi Studies</p>
+          <h1 className="mt-2 font-serif text-4xl">No access</h1>
+          <p className="mt-3 text-muted">You do not have access to NEET Prep.</p>
+          <button
+            type="button"
+            onClick={() => {
+              clearStudyBuddySession()
+              setProgressOwner('')
+              setDenied(false)
+              setSession(null)
+            }}
+            className="mt-4 rounded-full bg-leaf px-4 py-2 text-paper"
+          >
+            Back to sign in
+          </button>
+        </section>
+      </main>
+    )
   }
 
   if (!session) {
