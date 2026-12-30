@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { staticOnly } from '../lib/assets'
+import { staticOnly, studyBuddyAuth } from '../lib/assets'
 import { loadBotany, loadEcology, loadPhysics } from '../lib/data'
 import { dateKey } from '../lib/dates'
 import { useProgress } from '../lib/progress'
@@ -37,9 +37,11 @@ export function ProgressPage() {
         <div>
           <h1 className="font-serif text-4xl">Your progress</h1>
           <p className="mt-2 text-muted">
-            {staticOnly
-              ? 'Scores, mistakes, streaks and bookmarks stay on this device.'
-              : 'Scores, mistakes, streaks and bookmarks sync to your signed-in account.'}
+            {studyBuddyAuth
+              ? 'Scores, mistakes, streaks and bookmarks sync to this Study Buddy sign-in when Firestore allows the NEET collection. A copy stays on this device.'
+              : staticOnly
+                ? 'Scores, mistakes, streaks and bookmarks stay on this device.'
+                : 'Scores, mistakes, streaks and bookmarks sync to your signed-in account.'}
           </p>
         </div>
         <button

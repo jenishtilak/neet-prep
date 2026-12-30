@@ -21,3 +21,11 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Joshi Studies
+
+```bash
+npm run build:neet
+```
+
+This build uses the `/neet/` base path and the same Study Buddy passcode check. NEET progress is stored in the `neetProgress` Firestore collection, separate from Study Buddy's `sessions` data.

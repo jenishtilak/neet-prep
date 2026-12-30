@@ -5,3 +5,4 @@ export function assetUrl(path: string) {
 }
 
 export const staticOnly = import.meta.env.VITE_STATIC_ONLY === 'true'
+export const studyBuddyAuth = import.meta.env.VITE_STUDY_BUDDY_AUTH === 'true'
