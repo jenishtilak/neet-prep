@@ -17,6 +17,7 @@ const links = [
   { to: '/', label: 'Home', icon: Sparkles },
   { to: '/botany', label: 'Botany', icon: BookOpen },
   { to: '/physics', label: 'Physics', icon: Layers },
+  { to: '/ecology', label: 'Ecology', icon: BookOpen },
   { to: '/sprint', label: 'Sprint', icon: Timer },
   { to: '/mistakes', label: 'Mistakes', icon: NotebookPen },
   { to: '/mock', label: 'Mock test', icon: ClipboardList },

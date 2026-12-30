@@ -171,6 +171,7 @@ export function PracticePage() {
                 {question.options[LETTERS.indexOf(question.answer)]}
                 {question.pageRef ? ` · NCERT page ${question.pageRef}` : ''}
               </p>
+              {question.explanation && <p className="mt-2">{question.explanation}</p>}
             </div>
           )}
           {!revealed && previous && (

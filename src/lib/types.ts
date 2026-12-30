@@ -9,6 +9,7 @@ export type BotanyQuestion = {
   pageRef?: string
   difficulty?: string
   figure?: string
+  explanation?: string
 }
 
 export type BotanyChapter = {

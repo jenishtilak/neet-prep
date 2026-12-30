@@ -1,0 +1,178 @@
+{
+  "subject": "Ecology",
+  "source": "Handwritten Population Growth notes and Population Interactions study notes",
+  "chapters": [
+    {
+      "id": "population-growth",
+      "title": "Population Growth",
+      "unit": "Class 12 · Organisms and Populations",
+      "pages": 7,
+      "summary": "Handwritten notes on population density, the four processes that change it, exponential and logistic growth, and life-history variation. The source PDF has a blank eighth page, which is not included.",
+      "sections": [
+        {
+          "heading": "Population size is not static",
+          "body": "The size of a population of any species is not static and keeps changing with time. Growth depends on food availability, predation pressure and adverse weather. For a given habitat and a given period, density fluctuates because of four basic processes: natality and immigration increase density, while mortality and emigration decrease it."
+        },
+        {
+          "heading": "Four population processes",
+          "body": "Natality is the number of births during a given period that are added to the initial population. Mortality is the number of deaths in the population during a given period. Immigration is the number of individuals of the same species that come into the habitat from elsewhere during the time period under consideration. Emigration is the number of individuals of the population who left the habitat and went elsewhere during that period."
+        },
+        {
+          "heading": "Density equation",
+          "body": "If N is the population density at time t, then its density at time t + 1 is $N_{t+1} = N_t + [(B + I) - (D + E)]$. Population density increases when $B + I > D + E$. Under normal conditions, births and deaths are the most important factors influencing population density. When a new habitat is being colonised, immigration may contribute more significantly to population growth than birth rates."
+        },
+        {
+          "heading": "Exponential growth",
+          "body": "Resources such as food and space are essential for unimpeded population growth. Ideally, when resources in the habitat are unlimited, each species can realise its full innate potential to grow in number, as observed by Darwin. In such a condition the population grows in an exponential or geometric fashion. If N is population size, b is the per capita birth rate and d is the per capita death rate, then $dN/dt = (b - d)N$. The quantity $r = b - d$ is the intrinsic rate of natural increase. It is used to assess the impact of a biotic or abiotic factor on population growth. Examples: flour beetle $r = 0.12$, human population in 1981 $r = 0.0205$, Norway rat $r = 0.015$."
+        },
+        {
+          "heading": "Integral form and the J-shaped curve",
+          "body": "The equation $dN/dt = rN$ describes exponential or geometric growth. A plot of N against time gives a J-shaped curve. The integral form is $N_t = N_0 e^{rt}$, where $N_t$ is population density after time t, $N_0$ is population density at time zero, r is the intrinsic rate of natural increase, and e is the base of natural logarithms (2.71828). Any species growing exponentially under unlimited resources can reach enormous population densities in a short time. Darwin showed that even a slow-growing animal such as an elephant could reach enormous numbers in the absence of checks."
+        },
+        {
+          "heading": "Logistic growth",
+          "body": "In nature, no population has unlimited resources to permit exponential growth, so individuals compete for limited resources and the fittest survive and reproduce. Governments also introduce restraints to limit population growth. Carrying capacity (K) is the maximum number of individuals a habitat can support; beyond it no further growth is possible. A population in a habitat with limited resources shows a lag phase, then acceleration and deceleration, and finally an asymptote when N = K. A plot of N against time is a sigmoid curve. This is Verhulst-Pearl logistic growth: $dN/dt = rN\\left(\\frac{K-N}{K}\\right)$. Because resources are finite and become limiting sooner or later, the logistic model is more realistic."
+        },
+        {
+          "heading": "Life history variation",
+          "body": "Populations evolve changes to maximise reproductive fitness. Darwinian fitness is a high r value. Under a particular set of selection pressures, organisms evolve the most efficient reproductive strategy. Some organisms breed only once in a lifetime, such as Pacific salmon and bamboo. Others breed many times, such as most birds and mammals. Some produce a large number of small-sized offspring, such as oysters and pelagic fishes. Others produce a small number of large-sized offspring, such as birds and mammals. Life-history traits of organisms have evolved in relation to the constraints of the biotic and abiotic components of the habitat."
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Population density change",
+          "latex": "N_{t+1} = N_t + [(B + I) - (D + E)]",
+          "note": "B natality, I immigration, D mortality, E emigration."
+        },
+        {
+          "name": "Exponential growth",
+          "latex": "\\frac{dN}{dt} = rN",
+          "note": "r is the intrinsic rate of natural increase, b − d."
+        },
+        {
+          "name": "Integral form",
+          "latex": "N_t = N_0 e^{rt}",
+          "note": "e is the base of natural logarithms, 2.71828."
+        },
+        {
+          "name": "Logistic growth",
+          "latex": "\\frac{dN}{dt} = rN\\left(\\frac{K-N}{K}\\right)",
+          "note": "K is carrying capacity. The curve is sigmoid."
+        },
+        {
+          "name": "Intrinsic rate examples",
+          "latex": "r_{\\text{flour beetle}} = 0.12,\\quad r_{\\text{human, 1981}} = 0.0205,\\quad r_{\\text{Norway rat}} = 0.015",
+          "note": "Values given in the handwritten notes."
+        }
+      ],
+      "traps": [
+        "Immigration increases density; emigration decreases it. Do not swap the two.",
+        "Under normal conditions births and deaths matter most. During colonisation of a new habitat, immigration can matter more than natality.",
+        "Exponential growth gives a J-shaped curve. Logistic growth gives a sigmoid curve.",
+        "r is the intrinsic rate of natural increase, not carrying capacity. Carrying capacity is K.",
+        "The logistic model is more realistic because resources are finite.",
+        "Pacific salmon and bamboo breed only once. Oysters and pelagic fishes produce many small offspring. Birds and mammals produce fewer, larger offspring."
+      ],
+      "flashcards": [
+        { "front": "Which two processes increase population density?", "back": "Natality and immigration." },
+        { "front": "Which two processes decrease population density?", "back": "Mortality and emigration." },
+        { "front": "Write the population density equation.", "back": "Nt+1 = Nt + [(B + I) − (D + E)]" },
+        { "front": "What is r in population growth?", "back": "Intrinsic rate of natural increase, equal to b − d." },
+        { "front": "What curve does exponential growth produce?", "back": "A J-shaped curve." },
+        { "front": "Write the integral form of exponential growth.", "back": "Nt = N0 e^(rt)" },
+        { "front": "What is carrying capacity?", "back": "The maximum population size a habitat can support, denoted K." },
+        { "front": "Write the logistic growth equation.", "back": "dN/dt = rN ((K − N) / K)" },
+        { "front": "Which growth model is more realistic, and why?", "back": "Logistic growth, because resources are finite." },
+        { "front": "Name organisms that breed only once in a lifetime.", "back": "Pacific salmon and bamboo." },
+        { "front": "Which organisms produce many small offspring?", "back": "Oysters and pelagic fishes." },
+        { "front": "What r value is given for the Norway rat?", "back": "0.015" }
+      ],
+      "pageImages": [
+        "/notes/population-growth/01.webp",
+        "/notes/population-growth/02.webp",
+        "/notes/population-growth/03.webp",
+        "/notes/population-growth/04.webp",
+        "/notes/population-growth/05.webp",
+        "/notes/population-growth/06.webp",
+        "/notes/population-growth/07.webp"
+      ]
+    },
+    {
+      "id": "population-interactions",
+      "title": "Population Interactions",
+      "unit": "Class 12 · Organisms and Populations",
+      "pages": 6,
+      "summary": "Study notes on mutualism, commensalism, amensalism, predation, competition and parasitism, with the handwritten proto-cooperation page included in the original viewer.",
+      "sections": [
+        {
+          "heading": "Why organisms interact",
+          "body": "In nature, animals, plants and microbes cannot live in isolation. They interact and form a biological community. Plants need soil microbes to convert organic matter into inorganic minerals, and they need animals for pollination and seed dispersal. Intraspecific interactions occur between individuals of the same species. Interspecific interactions occur between populations of two different species."
+        },
+        {
+          "heading": "Interaction signs",
+          "body": "Mutualism is (+, +). Competition is (−, −). Predation is (+, −). Parasitism is (+, −). Commensalism is (+, 0). Amensalism is (−, 0). Proto-cooperation is a non-obligatory (+, +) interaction. A plus means beneficial, a minus means detrimental, and zero means neither harmed nor benefited."
+        },
+        {
+          "heading": "Mutualism",
+          "body": "Both interacting species benefit. Lichens are an intimate mutualistic relationship between a fungus and a photosynthetic alga or cyanobacterium: the fungus absorbs water and minerals, and the alga prepares food. Mycorrhiza is an association between a fungus and the roots of higher plants: the fungus absorbs nutrients from the soil, and the plant supplies carbohydrates. Plants need animals to pollinate flowers and disperse seeds, and they offer pollen, nectar, juicy fruits and nutritious seeds in return. Fig trees and wasps are tightly linked: the female wasp uses the fig fruit for oviposition and the developing seeds nourish its larvae, while the wasp pollinates the fig. The Mediterranean orchid Ophrys uses sexual deceit: one petal resembles the female bee, the male bee pseudocopulates and carries pollen, and the orchid co-evolves if the female bee's colour pattern changes."
+        },
+        {
+          "heading": "Proto-cooperation, commensalism and amensalism",
+          "body": "Proto-cooperation is non-obligatory mutualism. Both species benefit, but each can survive independently. Examples are the hermit crab and sea anemone, the crocodile and plover bird, and the tick bird and rhinoceros. Commensalism benefits one species and leaves the other unaffected: an orchid growing as an epiphyte on a mango branch, barnacles on a whale, cattle egret and grazing cattle, and the clownfish among sea-anemone tentacles. Amensalism harms one species while the other is unaffected: Penicillium secretes penicillin that inhibits bacteria, and Parthenium inhibits nearby plants."
+        },
+        {
+          "heading": "Predation",
+          "body": "Predators transfer energy across trophic levels and keep prey populations under control. The prickly pear cactus spread rapidly in Australia in the early 1920s and was controlled only after a cactus-feeding moth was introduced. Predators also maintain species diversity. When the starfish Pisaster was removed from an enclosed intertidal area, more than 10 species of invertebrates became extinct within a year because of interspecific competition. Predators are prudent: overexploiting prey would remove their own food. Prey defences include camouflage, and the distasteful Monarch butterfly, which acquires the chemical during its caterpillar stage by feeding on a poisonous weed. Plants defend themselves with thorns, as in Acacia and cactus, and with chemicals such as nicotine, caffeine, quinine, strychnine, opium, and the cardiac glycosides of Calotropis."
+        },
+        {
+          "heading": "Competition",
+          "body": "Darwin treated interspecific competition as a potent force in organic evolution. Competition lowers the fitness, measured as the intrinsic rate of increase, of one species in the presence of another. Unrelated species can compete: flamingoes and resident fishes in South American lakes compete for zooplankton. Resources need not be limiting if interference reduces feeding efficiency. Competition is often shown by competitive release. In the Galapagos, the Abingdon tortoise became extinct after goats were introduced. On the rocky coast of Scotland, Connell found that the superior barnacle Balanus dominates the intertidal zone and excludes Chthamalus. Gause's competitive exclusion principle says two closely related species competing for the same limiting resources cannot co-exist indefinitely. Resource partitioning allows co-existence: MacArthur showed that five warbler species on the same tree avoided competition by foraging differently."
+        },
+        {
+          "heading": "Parasitism",
+          "body": "Many parasites are host-specific and co-evolve with the host. Adaptations include loss of unnecessary sense organs, adhesive organs or suckers, loss of the digestive system, and high reproductive capacity. Life cycles are often complex and need intermediate hosts or vectors. The human liver fluke depends on a snail and a fish. The malarial parasite needs a mosquito to spread to another host. Ectoparasites feed on the external surface: lice on humans, ticks on dogs, copepods on marine fishes, and Cuscuta on hedge plants. Endoparasites live inside the host, in the liver, kidney, lungs or red blood cells. Their life cycles are complex because of extreme specialisation. Brood parasitism is shown by the cuckoo, or koel, which lays eggs in the crow's nest; the eggs have evolved to resemble the host's eggs."
+        }
+      ],
+      "formulas": [
+        { "name": "Mutualism", "latex": "(+, +)", "note": "Both species benefit. Lichens, mycorrhiza, fig and wasp." },
+        { "name": "Competition", "latex": "(-, -)", "note": "Both species are harmed. Gause's exclusion and Connell's barnacles." },
+        { "name": "Predation and parasitism", "latex": "(+, -)", "note": "One species benefits and the other is harmed." },
+        { "name": "Commensalism", "latex": "(+, 0)", "note": "One benefits, the other is unaffected. Orchid on mango, cattle egret." },
+        { "name": "Amensalism", "latex": "(-, 0)", "note": "One is harmed, the other is unaffected. Penicillium and bacteria." },
+        { "name": "Proto-cooperation", "latex": "(+, +)\\ \\text{non-obligatory}", "note": "Both benefit, but the relationship is not obligatory." }
+      ],
+      "traps": [
+        "The fig-wasp relation is mutualism, not commensalism. The wasp gets a place to lay eggs and food for its larvae, and the fig gets pollinated.",
+        "Lichens and mycorrhiza are mutualism. An orchid on a mango branch is commensalism.",
+        "Cuscuta is a parasite, even though it is a plant.",
+        "The human liver fluke needs two intermediate hosts: a snail and a fish.",
+        "Competitive exclusion applies when resources are limiting. If resources are abundant, competitive exclusion may not occur.",
+        "Removing Pisaster reduced invertebrate diversity because competing prey were no longer kept in check.",
+        "The Monarch butterfly becomes distasteful during the caterpillar stage.",
+        "Biological control of prickly pear in Australia used a moth, not a chemical spray."
+      ],
+      "flashcards": [
+        { "front": "What are the signs of mutualism, competition and commensalism?", "back": "Mutualism (+, +), competition (−, −), commensalism (+, 0)." },
+        { "front": "What is a lichen?", "back": "A mutualistic association of a fungus with an alga or cyanobacterium." },
+        { "front": "What is mycorrhiza?", "back": "A mutualistic association between a fungus and the roots of higher plants." },
+        { "front": "Give two examples of commensalism.", "back": "Orchid on a mango branch, and cattle egret with grazing cattle." },
+        { "front": "Give an example of amensalism.", "back": "Penicillium secreting penicillin that inhibits bacteria." },
+        { "front": "How was prickly pear cactus controlled in Australia?", "back": "By introducing a cactus-feeding moth from its natural habitat." },
+        { "front": "What happened when Pisaster was removed from an intertidal area?", "back": "More than 10 species of invertebrates became extinct within a year." },
+        { "front": "State Gause's competitive exclusion principle.", "back": "Two closely related species competing for the same limiting resource cannot co-exist indefinitely." },
+        { "front": "What did MacArthur show with warblers?", "back": "Five closely related species co-existed on the same tree by foraging differently." },
+        { "front": "Name the two intermediate hosts of the human liver fluke.", "back": "A snail and a fish." },
+        { "front": "What is brood parasitism in birds?", "back": "The koel lays eggs in the crow's nest, and the eggs resemble the host's eggs." },
+        { "front": "What is proto-cooperation?", "back": "A non-obligatory interaction in which both species benefit, such as the hermit crab and sea anemone." }
+      ],
+      "pageImages": [
+        "/notes/population-interactions/01.webp",
+        "/notes/population-interactions/02.webp",
+        "/notes/population-interactions/03.webp",
+        "/notes/population-interactions/04.webp",
+        "/notes/population-interactions/05.webp",
+        "/notes/population-interactions/06.webp"
+      ]
+    }
+  ]
+}

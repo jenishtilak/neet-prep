@@ -43,6 +43,7 @@ h3,
 }
 
 .math-block {
+  max-width: 100%;
   overflow-x: auto;
   padding: 0.35rem 0;
 }
