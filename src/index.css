@@ -38,6 +38,158 @@ h3,
   font-family: var(--font-serif);
 }
 
+.neet-welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  text-align: center;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(209, 152, 63, 0.16), transparent 42%),
+    radial-gradient(circle at 84% 86%, rgba(74, 152, 115, 0.12), transparent 48%),
+    radial-gradient(circle at 50% 45%, rgba(56, 91, 148, 0.18), transparent 60%),
+    linear-gradient(160deg, #0f1624 0%, #182235 45%, #22314c 100%);
+  color: #fff;
+}
+.neet-welcome-shell {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.neet-welcome-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 38px;
+  background: linear-gradient(145deg, rgba(209, 152, 63, 0.22), rgba(255, 255, 255, 0.05));
+  border: 1.5px solid rgba(209, 152, 63, 0.38);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 0 24px rgba(209, 152, 63, 0.16);
+}
+.neet-welcome-title {
+  margin: 0 0 4px;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+.neet-welcome-sub {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.65);
+}
+.neet-welcome-card {
+  width: 100%;
+  padding: 24px 22px 20px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(16px);
+}
+.neet-welcome-card-title {
+  margin: 0 0 12px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.neet-welcome-input-wrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+.neet-welcome-input-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.neet-welcome-input {
+  width: 100%;
+  padding: 14px 46px 14px 42px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 18, 30, 0.55);
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 3px;
+  text-align: center;
+  outline: none;
+}
+.neet-welcome-input::placeholder {
+  letter-spacing: 0.5px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.35);
+}
+.neet-welcome-input:focus {
+  border-color: #d1983f;
+  background: rgba(12, 18, 30, 0.75);
+  box-shadow: 0 0 0 3px rgba(209, 152, 63, 0.2);
+}
+.neet-welcome-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+.neet-welcome-error {
+  min-height: 18px;
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ff7b7b;
+}
+.neet-welcome-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eab965 0%, #d1983f 55%, #b88128 100%);
+  color: #0f1624;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(209, 152, 63, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.neet-welcome-btn:disabled {
+  opacity: 0.7;
+}
+.neet-welcome-admin {
+  margin-top: 14px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.neet-welcome-footer {
+  margin-top: 18px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
 .katex {
   font-size: 1.05em;
 }

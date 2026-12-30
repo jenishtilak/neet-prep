@@ -51,8 +51,7 @@ service cloud.firestore {
         && request.resource.data.enabled is bool
         && request.resource.data.progressId is string
         && request.resource.data.passHash is string
-        && request.resource.data.phoneHash is string
-        && request.resource.data.phone is string
+        && request.resource.data.passHash.size() == 64
         && request.resource.data.name is string;
     }
 
@@ -66,12 +65,11 @@ service cloud.firestore {
           && request.resource.data.proofPassHash == get(/databases/$(database)/documents/neetAccess/admin).data.passHash
         )
         || (
-          request.resource.data.keys().hasOnly(['role', 'dataId', 'proofPassHash', 'proofPhoneHash'])
+          request.resource.data.keys().hasOnly(['role', 'dataId', 'proofPassHash'])
           && request.resource.data.role == 'student'
           && get(/databases/$(database)/documents/neetAccess/allowed).data.enabled == true
           && request.resource.data.dataId == get(/databases/$(database)/documents/neetAccess/allowed).data.progressId
           && request.resource.data.proofPassHash == get(/databases/$(database)/documents/neetAccess/allowed).data.passHash
-          && request.resource.data.proofPhoneHash == get(/databases/$(database)/documents/neetAccess/allowed).data.phoneHash
         )
         || (
           resource != null

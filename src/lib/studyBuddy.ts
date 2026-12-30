@@ -27,7 +27,6 @@ export type StudyBuddySession = {
 export type NeetAccessRecord = {
   enabled: boolean
   dataId: string
-  phone: string
   name: string
 }
 
@@ -77,10 +76,6 @@ async function passHash(code: string) {
   return hex(bits)
 }
 
-function digits(phone: string) {
-  return phone.replace(/\D/g, '')
-}
-
 export function readStudyBuddySession(): StudyBuddySession | null {
   try {
     const raw = sessionStorage.getItem(NEET_SESSION_KEY)
@@ -127,11 +122,8 @@ export async function createAdminPasscode(passcode: string) {
   await bindSession(uid, 'admin', 'admin', proofPassHash)
 }
 
-async function bindSession(uid: string, role: 'admin' | 'student', dataId: string, proofPassHash: string, proofPhoneHash = '') {
-  const proof = role === 'admin'
-    ? { role, dataId, proofPassHash }
-    : { role, dataId, proofPassHash, proofPhoneHash }
-  await setDoc(doc(firestore(), 'neetSessions', uid), proof)
+async function bindSession(uid: string, role: 'admin' | 'student', dataId: string, proofPassHash: string) {
+  await setDoc(doc(firestore(), 'neetSessions', uid), { role, dataId, proofPassHash })
   await setDoc(doc(firestore(), 'neetSessions', uid), { role, dataId })
 }
 
@@ -148,16 +140,15 @@ export async function signInAdmin(passcode: string): Promise<StudyBuddySession |
   return { dataId: 'admin', admin: true, name: 'Admin', allowed: false }
 }
 
-export async function signInStudent(phone: string, passcode: string): Promise<StudyBuddySession | null> {
-  const phoneDigits = digits(phone)
+export async function signInStudent(passcode: string): Promise<StudyBuddySession | null> {
   const code = passcode.replace(/\s+/g, '').toLowerCase()
-  if (phoneDigits.length !== 10 || !code) return null
-  if (!window.crypto?.subtle) throw new Error('Open this page over https to sign in.')
+  if (!code) return null
+  if (!window.crypto?.subtle) throw new Error('Please open https://joshistudies.in to sign in.')
   const status = await readNeetStatus()
   if (!status.studentEnabled || !status.progressId) return null
   const uid = await ensureAnonymous()
   try {
-    await bindSession(uid, 'student', status.progressId, await passHash(code), await passHash(phoneDigits))
+    await bindSession(uid, 'student', status.progressId, await passHash(code))
   } catch {
     return null
   }
@@ -172,20 +163,16 @@ export async function loadNeetAccess(): Promise<NeetAccessRecord | null> {
   return {
     enabled: data.enabled === true,
     dataId: typeof data.progressId === 'string' ? data.progressId : '',
-    phone: typeof data.phone === 'string' ? data.phone : '',
     name: typeof data.name === 'string' ? data.name : 'Student',
   }
 }
 
-export async function saveNeetAccess(input: { phone: string; passcode: string; enabled: boolean }) {
-  const phone = digits(input.phone)
+export async function saveNeetAccess(input: { passcode: string; enabled: boolean }) {
   const passcode = input.passcode.replace(/\s+/g, '').toLowerCase()
-  if (phone.length !== 10) throw new Error('Enter the 10-digit phone number.')
   await ensureAnonymous()
   const current = await loadNeetAccess()
   const dataId = current?.dataId || crypto.randomUUID()
   let passHashValue = ''
-  let phoneHashValue = await passHash(phone)
   if (passcode) passHashValue = await passHash(passcode)
   else {
     const existing = await getDoc(doc(firestore(), 'neetAccess', 'allowed'))
@@ -196,8 +183,6 @@ export async function saveNeetAccess(input: { phone: string; passcode: string; e
     enabled: input.enabled,
     progressId: dataId,
     passHash: passHashValue,
-    phoneHash: phoneHashValue,
-    phone,
     name: 'Student',
     updatedAt: Date.now(),
   })
