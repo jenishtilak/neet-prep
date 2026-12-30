@@ -6,10 +6,24 @@ let physicsPromise: Promise<PhysicsBank> | null = null
 let botanyCardsPromise: Promise<Flashcard[]> | null = null
 let ecologyPromise: Promise<PhysicsBank> | null = null
 
+type BotanyIndex = {
+  subject: string
+  source: string
+  chapters: { id: string; number: number; title: string; questionCount: number; file: string }[]
+}
+
 export function loadBotany() {
-  botanyPromise ??= fetch(assetUrl('/data/botany-questions.json')).then(async (res) => {
+  botanyPromise ??= fetch(assetUrl('/data/botany/index.json')).then(async (res) => {
     if (!res.ok) throw new Error('Could not load Botany questions')
-    const bank = (await res.json()) as BotanyBank
+    const index = (await res.json()) as BotanyIndex
+    const chapters = await Promise.all(
+      index.chapters.map(async (entry) => {
+        const chapterRes = await fetch(assetUrl(entry.file))
+        if (!chapterRes.ok) throw new Error('Could not load Botany questions')
+        return (await chapterRes.json()) as BotanyBank['chapters'][number]
+      }),
+    )
+    const bank: BotanyBank = { subject: index.subject, source: index.source, chapters }
     for (const chapter of bank.chapters) {
       for (const question of chapter.questions) {
         if (question.figure) question.figure = assetUrl(question.figure)

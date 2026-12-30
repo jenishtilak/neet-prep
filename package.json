@@ -4,10 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/migrate.mjs",
-    "build:pages": "tsc -b && GITHUB_PAGES=true VITE_STATIC_ONLY=true vite build",
-    "build:neet": "tsc -b && VITE_BASE_PATH=/neet/ VITE_STATIC_ONLY=true VITE_STUDY_BUDDY_AUTH=true vite build",
+    "dev": "node scripts/split-botany.mjs && vite",
+    "build": "node scripts/split-botany.mjs && tsc -b && vite build && node scripts/migrate.mjs",
+    "build:pages": "node scripts/split-botany.mjs && tsc -b && GITHUB_PAGES=true VITE_STATIC_ONLY=true vite build",
+    "build:neet": "node scripts/split-botany.mjs && tsc -b && VITE_BASE_PATH=/neet/ VITE_STATIC_ONLY=true VITE_STUDY_BUDDY_AUTH=true vite build && node scripts/split-large-js.mjs && node scripts/check-asset-size.mjs",
     "lint": "oxlint",
     "preview": "vite preview"
   },

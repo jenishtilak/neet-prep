@@ -15,7 +15,11 @@ import {
   toggleFlashKnown,
 } from './storage'
 import { staticOnly, studyBuddyAuth } from './assets'
-import { loadNeetProgress, NEET_SESSION_KEY, saveNeetProgress } from './studyBuddy'
+const NEET_SESSION_KEY = 'neet-prep-session'
+
+async function neetProgressApi() {
+  return import('./studyBuddy')
+}
 import type { Choice, MockResult, ProgressState, SprintState } from './types'
 
 type SyncStatus = 'loading' | 'saved' | 'saving' | 'offline'
@@ -80,7 +84,7 @@ export function ProgressProvider({
         setSyncStatus('offline')
         return
       }
-      loadNeetProgress(owner)
+      void neetProgressApi().then(({ loadNeetProgress, saveNeetProgress }) => loadNeetProgress(owner)
         .then((remote) => {
           if (cancelled) return
           if (remote) {
@@ -98,6 +102,11 @@ export function ProgressProvider({
           ready.current = true
           if (remote) setSyncStatus('saved')
         })
+        .catch(() => {
+          if (cancelled) return
+          ready.current = true
+          setSyncStatus('offline')
+        }))
         .catch(() => {
           if (cancelled) return
           ready.current = true
@@ -178,7 +187,8 @@ export function ProgressProvider({
       setSyncStatus('saving')
       if (timer.current) window.clearTimeout(timer.current)
       timer.current = window.setTimeout(() => {
-        void saveNeetProgress(owner, next)
+        void neetProgressApi()
+          .then(({ saveNeetProgress }) => saveNeetProgress(owner, next))
           .then(() => setSyncStatus('saved'))
           .catch(() => setSyncStatus('offline'))
       }, 400)
