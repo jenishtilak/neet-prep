@@ -14,7 +14,8 @@ import {
   toggleBookmark,
   toggleFlashKnown,
 } from './storage'
-import { staticOnly } from './assets'
+import { staticOnly, studyBuddyAuth } from './assets'
+import { loadNeetProgress, NEET_SESSION_KEY, saveNeetProgress } from './studyBuddy'
 import type { Choice, MockResult, ProgressState, SprintState } from './types'
 
 type SyncStatus = 'loading' | 'saved' | 'saving' | 'offline'
@@ -38,14 +39,23 @@ type ProgressApi = {
   setDailyGoal: (goal: number) => void
   storeSprint: (sprint: SprintState) => void
   reset: () => void
+  signOut?: () => void
 }
 
 const ProgressContext = createContext<ProgressApi | null>(null)
 
-export function ProgressProvider({ children }: { children: ReactNode }) {
+export function ProgressProvider({
+  children,
+  viewerName: initialViewerName = '',
+  onSignOut,
+}: {
+  children: ReactNode
+  viewerName?: string
+  onSignOut?: () => void
+}) {
   const [state, setState] = useState<ProgressState>(() => loadProgress())
   const [syncStatus, setSyncStatus] = useState<SyncStatus>('loading')
-  const [viewerName, setViewerName] = useState('')
+  const [viewerName, setViewerName] = useState(initialViewerName)
   const [simulated, setSimulated] = useState(false)
   const ready = useRef(false)
   const timer = useRef<number | null>(null)
@@ -57,6 +67,46 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false
+    if (studyBuddyAuth) {
+      const dataId = sessionStorage.getItem(NEET_SESSION_KEY)
+      let owner = ''
+      try {
+        owner = dataId ? (JSON.parse(dataId) as { dataId?: string }).dataId ?? '' : ''
+      } catch {
+        owner = ''
+      }
+      if (!owner) {
+        ready.current = true
+        setSyncStatus('offline')
+        return
+      }
+      loadNeetProgress(owner)
+        .then((remote) => {
+          if (cancelled) return
+          if (remote) {
+            saveProgress(remote)
+            setState(remote)
+          } else {
+            void saveNeetProgress(owner, loadProgress())
+              .then(() => {
+                if (!cancelled) setSyncStatus('saved')
+              })
+              .catch(() => {
+                if (!cancelled) setSyncStatus('offline')
+              })
+          }
+          ready.current = true
+          if (remote) setSyncStatus('saved')
+        })
+        .catch(() => {
+          if (cancelled) return
+          ready.current = true
+          setSyncStatus('offline')
+        })
+      return () => {
+        cancelled = true
+      }
+    }
     if (staticOnly) {
       ready.current = true
       setSyncStatus('offline')
@@ -116,7 +166,25 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const sync = (next: ProgressState) => {
-    if (!ready.current || staticOnly) return
+    if (!ready.current) return
+    if (studyBuddyAuth) {
+      let owner = ''
+      try {
+        owner = (JSON.parse(sessionStorage.getItem(NEET_SESSION_KEY) || '{}') as { dataId?: string }).dataId ?? ''
+      } catch {
+        owner = ''
+      }
+      if (!owner) return
+      setSyncStatus('saving')
+      if (timer.current) window.clearTimeout(timer.current)
+      timer.current = window.setTimeout(() => {
+        void saveNeetProgress(owner, next)
+          .then(() => setSyncStatus('saved'))
+          .catch(() => setSyncStatus('offline'))
+      }, 400)
+      return
+    }
+    if (staticOnly) return
     setSyncStatus('saving')
     if (timer.current) window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => {
@@ -156,10 +224,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       saveMock: (result) => commit((current) => addMockResult(current, result)),
       setDailyGoal: (goal) => commit((current) => setGoal(current, goal)),
       storeSprint: (sprint) => commit((current) => saveSprint(current, sprint)),
+      signOut: onSignOut,
       reset: () => {
         const next = resetProgress()
         latest.current = next
         setState(next)
+        if (studyBuddyAuth) {
+          sync(next)
+          return
+        }
         if (staticOnly) {
           setSyncStatus('offline')
           return
@@ -176,7 +249,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           .catch(() => setSyncStatus('offline'))
       },
     }
-  }, [state, syncStatus, viewerName, simulated])
+  }, [state, syncStatus, viewerName, simulated, onSignOut])
 
   return <ProgressContext.Provider value={api}>{children}</ProgressContext.Provider>
 }

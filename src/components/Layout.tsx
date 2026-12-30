@@ -29,7 +29,7 @@ const links = [
 export function Layout() {
   const navigate = useNavigate()
   const [query, setQuery] = useState('')
-  const { syncStatus, simulated } = useProgress()
+  const { syncStatus, simulated, viewerName, signOut } = useProgress()
 
   function onSearch(event: FormEvent) {
     event.preventDefault()
@@ -52,6 +52,8 @@ export function Layout() {
                 {syncStatus === 'saved'
                   ? simulated
                     ? 'Saved for the local preview viewer'
+                    : viewerName
+                    ? `Saved for ${viewerName}`
                     : 'Saved to your account'
                   : syncStatus === 'saving'
                     ? 'Saving…'
@@ -96,6 +98,11 @@ export function Layout() {
               </NavLink>
             )
           })}
+          {signOut && (
+            <button type="button" onClick={signOut} className="rounded-full px-2.5 py-1 text-xs text-ink hover:bg-card sm:px-3 sm:text-sm">
+              Sign out
+            </button>
+          )}
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-6 pb-16">

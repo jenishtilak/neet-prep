@@ -3,6 +3,16 @@ import type { Choice, DayActivity, Mistake, MockResult, ProgressState, SprintSta
 
 const KEY = 'neet-prep-progress-v1'
 
+let progressOwner = ''
+
+export function setProgressOwner(owner: string) {
+  progressOwner = owner
+}
+
+function progressKey() {
+  return progressOwner ? `${KEY}:${progressOwner}` : KEY
+}
+
 export const emptyProgress = (): ProgressState => ({
   bookmarks: [],
   attempts: {},
@@ -37,7 +47,7 @@ export function normalizeProgress(parsed: Partial<ProgressState> | null | undefi
 
 export function loadProgress(): ProgressState {
   try {
-    const raw = localStorage.getItem(KEY)
+    const raw = localStorage.getItem(progressKey())
     if (!raw) return emptyProgress()
     return normalizeProgress(JSON.parse(raw) as Partial<ProgressState>)
   } catch {
@@ -46,7 +56,7 @@ export function loadProgress(): ProgressState {
 }
 
 export function saveProgress(state: ProgressState) {
-  localStorage.setItem(KEY, JSON.stringify(state))
+  localStorage.setItem(progressKey(), JSON.stringify(state))
 }
 
 function bumpDay(state: ProgressState, patch: Partial<DayActivity>): ProgressState {
