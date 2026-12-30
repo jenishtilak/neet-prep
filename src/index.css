@@ -19,6 +19,34 @@ html,
 body,
 #root {
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid #1b5e45;
+  outline-offset: 2px;
+}
+
+.neet-slide {
+  animation: neetSlide 180ms ease;
+}
+
+@keyframes neetSlide {
+  from {
+    opacity: 0.35;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 body {
@@ -46,7 +74,7 @@ h3,
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 20px;
+  padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
   text-align: center;
   overflow: auto;
   background:
@@ -125,7 +153,8 @@ h3,
   border: 1.5px solid rgba(255, 255, 255, 0.16);
   background: rgba(12, 18, 30, 0.55);
   color: #fff;
-  font-size: 18px;
+  font-size: 16px;
+  min-height: 48px;
   letter-spacing: 3px;
   text-align: center;
   outline: none;
@@ -174,6 +203,12 @@ h3,
 }
 .neet-welcome-btn:disabled {
   opacity: 0.7;
+}
+.neet-welcome-btn,
+.neet-welcome-toggle,
+.neet-welcome-admin {
+  min-height: 44px;
+  min-width: 44px;
 }
 .neet-welcome-admin {
   margin-top: 14px;

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { LETTERS, loadBotany } from '../lib/data'
+import { buzz, useArrowKeys, useSwipe } from '../lib/touch'
 import { dateKey } from '../lib/dates'
 import { useProgress } from '../lib/progress'
 import type { BotanyQuestion, Choice } from '../lib/types'
@@ -13,6 +14,8 @@ export function SprintPage() {
   const [bankQuestions, setBankQuestions] = useState<(BotanyQuestion & { chapterId: string })[]>([])
   const [index, setIndex] = useState(0)
   const started = useRef(Date.now())
+  const sprintStarted = useRef(Date.now())
+  const [elapsed, setElapsed] = useState(0)
   const today = dateKey()
   const sprint = state.sprint?.date === today ? state.sprint : null
 
@@ -51,7 +54,27 @@ export function SprintPage() {
     })
     setIndex(0)
     started.current = Date.now()
+    sprintStarted.current = Date.now()
+    setElapsed(0)
   }
+
+  useEffect(() => {
+    if (!sprint || sprint.completed) return
+    const tick = window.setInterval(() => setElapsed(Math.floor((Date.now() - sprintStarted.current) / 1000)), 1000)
+    return () => window.clearInterval(tick)
+  }, [sprint])
+
+  const sprintLength = sprint?.questionIds.length ?? 0
+  const swipe = useSwipe(
+    () => setIndex((current) => Math.min(current + 1, Math.max(sprintLength - 1, 0))),
+    () => setIndex((current) => Math.max(current - 1, 0)),
+    Boolean(sprint && !sprint.completed),
+  )
+  useArrowKeys(
+    () => setIndex((current) => Math.max(current - 1, 0)),
+    () => setIndex((current) => Math.min(current + 1, Math.max(sprintLength - 1, 0))),
+    Boolean(sprint && !sprint.completed),
+  )
 
   if (!bankQuestions.length) return <p className="text-muted">Preparing today’s sprint…</p>
 
@@ -82,6 +105,7 @@ export function SprintPage() {
       source: 'sprint',
     })
     storeSprint({ ...sprint, answers })
+    buzz(letter === question.answer ? 12 : [16, 30, 16])
   }
 
   function finish() {
@@ -122,6 +146,8 @@ export function SprintPage() {
 
   if (!question) return null
   const chosen = sprint.answers[question.id]
+  const minutes = String(Math.floor(elapsed / 60)).padStart(2, '0')
+  const seconds = String(elapsed % 60).padStart(2, '0')
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
@@ -132,14 +158,22 @@ export function SprintPage() {
             Question {index + 1} of {paper.length}
           </h1>
         </div>
-        <button onClick={finish} className="rounded-full bg-saffron px-4 py-2 text-paper">
-          Finish
-        </button>
+        <div className="text-right">
+          <p className="font-semibold tabular-nums" aria-live="polite">
+            {minutes}:{seconds}
+          </p>
+          <button onClick={finish} className="mt-1 min-h-11 rounded-full bg-saffron px-4 py-2 text-paper">
+            Finish
+          </button>
+        </div>
       </div>
-      <article className="rounded-[1.6rem] border border-line bg-card p-5">
+      <div className="h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
+        <div className="h-full bg-leaf" style={{ width: `${((index + 1) / paper.length) * 100}%` }} />
+      </div>
+      <article className="neet-slide rounded-[1.6rem] border border-line bg-card p-5" {...swipe}>
         <p className="text-lg">{question.stem}</p>
         {question.figure && (
-          <img src={question.figure} alt="" className="mt-4 max-h-80 w-full rounded-2xl border border-line object-contain" />
+          <img src={question.figure} alt="" loading="lazy" className="mt-4 max-h-80 w-full rounded-2xl border border-line object-contain" />
         )}
         <div className="mt-4 grid gap-2">
           {question.options.map((option, optionIndex) => {
@@ -149,7 +183,13 @@ export function SprintPage() {
               <button
                 key={letter}
                 onClick={() => choose(letter)}
-                className={`rounded-2xl border px-4 py-3 text-left ${on ? 'border-leaf bg-leaf/10' : 'border-line bg-paper'}`}
+                className={`min-h-14 rounded-2xl border px-4 py-3 text-left text-base ${
+                  chosen && letter === question.answer
+                    ? 'border-leaf bg-leaf/10'
+                    : chosen && on
+                      ? 'border-clay bg-clay/10'
+                      : 'border-line bg-paper'
+                }`}
               >
                 <span className="mr-2 font-semibold">{letter}.</span>
                 {option}
@@ -165,7 +205,7 @@ export function SprintPage() {
             setIndex(index - 1)
             started.current = Date.now()
           }}
-          className="rounded-full border border-line px-4 py-2 disabled:opacity-40"
+          className="min-h-11 rounded-full border border-line px-5 py-2 disabled:opacity-40"
         >
           Previous
         </button>
@@ -175,12 +215,12 @@ export function SprintPage() {
               setIndex(index + 1)
               started.current = Date.now()
             }}
-            className="rounded-full bg-leaf px-4 py-2 text-paper"
+            className="min-h-11 rounded-full bg-leaf px-5 py-2 text-paper"
           >
             Next
           </button>
         ) : (
-          <button onClick={finish} className="rounded-full bg-saffron px-4 py-2 text-paper">
+          <button onClick={finish} className="min-h-11 rounded-full bg-saffron px-5 py-2 text-paper">
             See score
           </button>
         )}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Bookmark, BookmarkCheck } from 'lucide-react'
 import { LETTERS, loadBotany } from '../lib/data'
+import { buzz, useArrowKeys, useSwipe } from '../lib/touch'
 import { useProgress } from '../lib/progress'
 import type { BotanyChapter, Choice } from '../lib/types'
 
@@ -57,6 +58,25 @@ export function PracticePage() {
     window.scrollTo(0, 0)
   }, [chapterId, index])
 
+  const swipe = useSwipe(
+    () => {
+      if (index < visible.length - 1) go(index + 1)
+    },
+    () => {
+      if (index > 0) go(index - 1)
+    },
+    Boolean(question),
+  )
+  useArrowKeys(
+    () => {
+      if (index > 0) go(index - 1)
+    },
+    () => {
+      if (index < visible.length - 1) go(index + 1)
+    },
+    Boolean(question),
+  )
+
   if (!chapter) return <p className="text-muted">Loading chapter…</p>
   if (!question) {
     return (
@@ -84,6 +104,7 @@ export function PracticePage() {
       timeMs: Date.now() - shownAt.current,
       source: 'practice',
     })
+    buzz(letter === question.answer ? 12 : [16, 30, 16])
   }
 
   function go(next: number) {
@@ -126,7 +147,10 @@ export function PracticePage() {
           ))}
         </div>
 
-        <article className="rounded-[1.6rem] border border-line bg-card p-5 md:p-7">
+        <div className="h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
+          <div className="h-full bg-leaf transition-[width]" style={{ width: `${((index + 1) / visible.length) * 100}%` }} />
+        </div>
+        <article className="neet-slide rounded-[1.6rem] border border-line bg-card p-5 md:p-7" {...swipe}>
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
             <span>
               Question {question.number} · {index + 1} of {visible.length}
@@ -139,6 +163,7 @@ export function PracticePage() {
             <img
               src={question.figure}
               alt={`Diagram for question ${question.number}`}
+              loading="lazy"
               className="mt-4 max-h-[420px] w-full rounded-2xl border border-line bg-white object-contain"
             />
           )}
@@ -154,7 +179,7 @@ export function PracticePage() {
                 <button
                   key={letter}
                   onClick={() => select(letter)}
-                  className={`rounded-2xl border px-4 py-3 text-left ${tone}`}
+                  className={`min-h-14 rounded-2xl border px-4 py-3 text-left text-base ${tone}`}
                 >
                   <span className="mr-2 font-semibold">{letter}.</span>
                   {option}
@@ -185,14 +210,14 @@ export function PracticePage() {
           <button
             disabled={index === 0}
             onClick={() => go(index - 1)}
-            className="rounded-full border border-line px-4 py-2 disabled:opacity-40"
+            className="min-h-11 rounded-full border border-line px-5 py-2 disabled:opacity-40"
           >
             Previous
           </button>
           <button
             disabled={index >= visible.length - 1}
             onClick={() => go(index + 1)}
-            className="rounded-full bg-leaf px-4 py-2 text-paper disabled:opacity-40"
+            className="min-h-11 rounded-full bg-leaf px-5 py-2 text-paper disabled:opacity-40"
           >
             Next
           </button>
@@ -212,7 +237,7 @@ export function PracticePage() {
               <button
                 key={item.id}
                 onClick={() => go(itemIndex)}
-                className={`h-8 rounded-lg text-xs ${tone}`}
+                className={`min-h-11 rounded-lg text-xs ${tone}`}
               >
                 {item.number}
               </button>

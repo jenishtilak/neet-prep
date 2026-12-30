@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { LETTERS, loadBotany } from '../lib/data'
+import { buzz, useArrowKeys, useSwipe } from '../lib/touch'
 import { useProgress } from '../lib/progress'
 import type { BotanyQuestion, Choice } from '../lib/types'
 
@@ -34,6 +35,32 @@ export function ReviewPage() {
 
   const question = questions[index]
   const remaining = useMemo(() => questions.length, [questions.length])
+  const swipe = useSwipe(
+    () => {
+      if (!chosen) return
+      setIndex((current) => current + 1)
+      setChosen(null)
+      started.current = Date.now()
+    },
+    () => {
+      setIndex((current) => Math.max(current - 1, 0))
+      setChosen(null)
+    },
+    Boolean(question),
+  )
+  useArrowKeys(
+    () => {
+      setIndex((current) => Math.max(current - 1, 0))
+      setChosen(null)
+    },
+    () => {
+      if (!chosen) return
+      setIndex((current) => current + 1)
+      setChosen(null)
+      started.current = Date.now()
+    },
+    Boolean(question),
+  )
 
   if (!questions.length) {
     return (
@@ -66,6 +93,7 @@ export function ReviewPage() {
       timeMs: Date.now() - started.current,
       source: 'review',
     })
+    buzz(letter === question.answer ? 12 : [16, 30, 16])
   }
 
   return (
@@ -73,10 +101,13 @@ export function ReviewPage() {
       <p className="text-sm text-muted">
         {mode === 'due' ? 'Due for review' : 'Retry mistakes'} · {index + 1} of {remaining}
       </p>
-      <article className="rounded-[1.6rem] border border-line bg-card p-5">
+      <div className="h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
+        <div className="h-full bg-leaf" style={{ width: `${((index + 1) / remaining) * 100}%` }} />
+      </div>
+      <article className="neet-slide rounded-[1.6rem] border border-line bg-card p-5" {...swipe}>
         <p className="text-lg">{question.stem}</p>
         {question.figure && (
-          <img src={question.figure} alt="" className="mt-4 max-h-80 w-full rounded-2xl border border-line object-contain" />
+          <img src={question.figure} alt="" loading="lazy" className="mt-4 max-h-80 w-full rounded-2xl border border-line object-contain" />
         )}
         <div className="mt-4 grid gap-2">
           {question.options.map((option, optionIndex) => {
@@ -86,7 +117,7 @@ export function ReviewPage() {
             if (revealed && letter === question.answer) tone = 'border-leaf bg-leaf/10'
             else if (revealed && letter === chosen) tone = 'border-clay bg-clay/10'
             return (
-              <button key={letter} onClick={() => select(letter)} className={`rounded-2xl border px-4 py-3 text-left ${tone}`}>
+              <button key={letter} onClick={() => select(letter)} className={`min-h-14 rounded-2xl border px-4 py-3 text-left text-base ${tone}`}>
                 <span className="mr-2 font-semibold">{letter}.</span>
                 {option}
               </button>
@@ -109,7 +140,7 @@ export function ReviewPage() {
           setChosen(null)
           started.current = Date.now()
         }}
-        className="rounded-full bg-leaf px-4 py-2 text-paper disabled:opacity-40"
+        className="min-h-11 rounded-full bg-leaf px-5 py-2 text-paper disabled:opacity-40"
       >
         {index + 1 === questions.length ? 'Finish' : 'Next'}
       </button>

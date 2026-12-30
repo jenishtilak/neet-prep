@@ -271,10 +271,12 @@ function PasscodeField({
         value={value}
         placeholder={placeholder}
         maxLength={20}
+        inputMode="numeric"
         autoComplete="off"
+        aria-label="Passcode"
         onChange={(event) => onChange(event.target.value)}
       />
-      <button type="button" className="neet-welcome-toggle" onClick={onToggle} title="Show/hide">
+      <button type="button" className="neet-welcome-toggle" onClick={onToggle} title="Show/hide" aria-label={visible ? 'Hide passcode' : 'Show passcode'}>
         {visible ? '🙈' : '👁'}
       </button>
     </div>
