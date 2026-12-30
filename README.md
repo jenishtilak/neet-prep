@@ -28,4 +28,4 @@ npm run preview
 npm run build:neet
 ```
 
-This build uses the `/neet/` base path and a passcode sign-in against NEET's own Firebase project. It does not use Study Buddy's Firebase project, passcodes, or data. Publish `firestore.neet.rules` in the NEET Firebase project only.
+This build uses the `/neet/` base path and a phone-plus-passcode sign-in against the separate `neet-prep-joshi` Firebase project. Enable Anonymous Auth, then publish `firestore.rules` in that project only.

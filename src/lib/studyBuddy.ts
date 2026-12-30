@@ -1,11 +1,21 @@
 import { initializeApp, type FirebaseApp } from 'firebase/app'
-import { deleteDoc, doc, getDoc, getFirestore, setDoc, type Firestore } from 'firebase/firestore'
+import { getAuth, signInAnonymously, type Auth } from 'firebase/auth'
+import { doc, getDoc, getFirestore, setDoc, type Firestore } from 'firebase/firestore'
 import type { ProgressState } from './types'
 import { normalizeProgress } from './storage'
 
+const firebaseConfig = {
+  apiKey: 'AIzaSyAs9vK36RjyenaqJzbL0w9fqnGMBLOF_r4',
+  authDomain: 'neet-prep-joshi.firebaseapp.com',
+  projectId: 'neet-prep-joshi',
+  storageBucket: 'neet-prep-joshi.firebasestorage.app',
+  messagingSenderId: '394141908500',
+  appId: '1:394141908500:web:4363c766cd2edecd68f101',
+}
+
 const PASS_SALT = 'neet-prep-pass-v1'
 const PASS_ITER = 600000
-const SESSION_KEY = 'neet-prep-session'
+export const NEET_SESSION_KEY = 'neet-prep-session'
 
 export type StudyBuddySession = {
   dataId: string
@@ -14,26 +24,42 @@ export type StudyBuddySession = {
   allowed: boolean
 }
 
-function neetFirebaseConfig() {
-  const apiKey = import.meta.env.VITE_NEET_FIREBASE_API_KEY
-  const authDomain = import.meta.env.VITE_NEET_FIREBASE_AUTH_DOMAIN
-  const projectId = import.meta.env.VITE_NEET_FIREBASE_PROJECT_ID
-  const storageBucket = import.meta.env.VITE_NEET_FIREBASE_STORAGE_BUCKET
-  const messagingSenderId = import.meta.env.VITE_NEET_FIREBASE_MESSAGING_SENDER_ID
-  const appId = import.meta.env.VITE_NEET_FIREBASE_APP_ID
-  if (!apiKey || !authDomain || !projectId || !appId) return null
-  return { apiKey, authDomain, projectId, storageBucket, messagingSenderId, appId }
+export type NeetAccessRecord = {
+  enabled: boolean
+  dataId: string
+  phone: string
+  name: string
 }
 
 let app: FirebaseApp | null = null
 let db: Firestore | null = null
+let auth: Auth | null = null
+
+function firebaseApp() {
+  app ??= initializeApp(firebaseConfig)
+  return app
+}
 
 function firestore() {
-  const config = neetFirebaseConfig()
-  if (!config) throw new Error('NEET Firebase is not configured yet.')
-  app ??= initializeApp(config)
-  db ??= getFirestore(app)
+  db ??= getFirestore(firebaseApp())
   return db
+}
+
+async function ensureAnonymous() {
+  auth ??= getAuth(firebaseApp())
+  if (!auth.currentUser) {
+    try {
+      await signInAnonymously(auth)
+    } catch (error) {
+      const code = typeof error === 'object' && error && 'code' in error ? String((error as { code: string }).code) : ''
+      if (code === 'auth/configuration-not-found' || code === 'auth/operation-not-allowed') {
+        throw new Error('Enable Anonymous sign-in in the NEET Firebase project, then reload.')
+      }
+      throw error
+    }
+  }
+  if (!auth.currentUser) throw new Error('Could not start a NEET sign-in session.')
+  return auth.currentUser.uid
 }
 
 function hex(bytes: ArrayBuffer) {
@@ -51,9 +77,13 @@ async function passHash(code: string) {
   return hex(bits)
 }
 
+function digits(phone: string) {
+  return phone.replace(/\D/g, '')
+}
+
 export function readStudyBuddySession(): StudyBuddySession | null {
   try {
-    const raw = sessionStorage.getItem(SESSION_KEY)
+    const raw = sessionStorage.getItem(NEET_SESSION_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as StudyBuddySession
     if (!parsed?.dataId) return null
@@ -64,92 +94,128 @@ export function readStudyBuddySession(): StudyBuddySession | null {
 }
 
 export function saveStudyBuddySession(session: StudyBuddySession) {
-  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session))
+  sessionStorage.setItem(NEET_SESSION_KEY, JSON.stringify(session))
 }
 
 export function clearStudyBuddySession() {
-  sessionStorage.removeItem(SESSION_KEY)
+  sessionStorage.removeItem(NEET_SESSION_KEY)
 }
 
-export async function signInWithStudyBuddyPasscode(raw: string): Promise<StudyBuddySession | null> {
-  const code = raw.replace(/\s+/g, '').toLowerCase()
+export async function readNeetStatus() {
+  await ensureAnonymous()
+  const snap = await getDoc(doc(firestore(), 'neetAccess', 'status'))
+  if (!snap.exists()) return { adminReady: false, studentEnabled: false, progressId: '' }
+  const data = snap.data()
+  return {
+    adminReady: data.adminReady === true,
+    studentEnabled: data.studentEnabled === true,
+    progressId: typeof data.progressId === 'string' ? data.progressId : '',
+  }
+}
+
+export async function createAdminPasscode(passcode: string) {
+  const code = passcode.replace(/\s+/g, '').toLowerCase()
+  if (code.length < 6) throw new Error('Use an admin passcode of at least 6 characters.')
+  const uid = await ensureAnonymous()
+  const proofPassHash = await passHash(code)
+  await setDoc(doc(firestore(), 'neetAccess', 'admin'), { passHash: proofPassHash, createdAt: Date.now() })
+  await setDoc(doc(firestore(), 'neetAccess', 'status'), {
+    adminReady: true,
+    studentEnabled: false,
+    progressId: '',
+  })
+  await bindSession(uid, 'admin', 'admin', proofPassHash)
+}
+
+async function bindSession(uid: string, role: 'admin' | 'student', dataId: string, proofPassHash: string, proofPhoneHash = '') {
+  const proof = role === 'admin'
+    ? { role, dataId, proofPassHash }
+    : { role, dataId, proofPassHash, proofPhoneHash }
+  await setDoc(doc(firestore(), 'neetSessions', uid), proof)
+  await setDoc(doc(firestore(), 'neetSessions', uid), { role, dataId })
+}
+
+export async function signInAdmin(passcode: string): Promise<StudyBuddySession | null> {
+  const code = passcode.replace(/\s+/g, '').toLowerCase()
   if (!code) return null
   if (!window.crypto?.subtle) throw new Error('Open this page over https to sign in.')
-  const database = firestore()
-  const hash = await passHash(code)
-
-  const adminSnap = await getDoc(doc(database, 'neetAccess', 'admin'))
-  if (adminSnap.exists() && adminSnap.data().passHash === hash) {
-    return { dataId: 'admin', admin: true, name: 'Admin', allowed: false }
+  const uid = await ensureAnonymous()
+  try {
+    await bindSession(uid, 'admin', 'admin', await passHash(code))
+  } catch {
+    return null
   }
-
-  const snap = await getDoc(doc(database, 'neetAccess', hash))
-  if (!snap.exists()) return null
-  const data = snap.data() as { dataId?: string; name?: string; enabled?: boolean }
-  if (data.enabled === true && data.dataId) {
-    return { dataId: data.dataId, admin: false, name: data.name || 'Student', allowed: true }
-  }
-  return null
+  return { dataId: 'admin', admin: true, name: 'Admin', allowed: false }
 }
 
-export type NeetAccessRecord = {
-  enabled: boolean
-  dataId: string
-  passHash: string
-  phone: string
-  name: string
+export async function signInStudent(phone: string, passcode: string): Promise<StudyBuddySession | null> {
+  const phoneDigits = digits(phone)
+  const code = passcode.replace(/\s+/g, '').toLowerCase()
+  if (phoneDigits.length !== 10 || !code) return null
+  if (!window.crypto?.subtle) throw new Error('Open this page over https to sign in.')
+  const status = await readNeetStatus()
+  if (!status.studentEnabled || !status.progressId) return null
+  const uid = await ensureAnonymous()
+  try {
+    await bindSession(uid, 'student', status.progressId, await passHash(code), await passHash(phoneDigits))
+  } catch {
+    return null
+  }
+  return { dataId: status.progressId, admin: false, name: 'Student', allowed: true }
 }
 
 export async function loadNeetAccess(): Promise<NeetAccessRecord | null> {
+  await ensureAnonymous()
   const snap = await getDoc(doc(firestore(), 'neetAccess', 'allowed'))
   if (!snap.exists()) return null
-  const data = snap.data() as Partial<NeetAccessRecord> & { progressId?: string }
+  const data = snap.data()
   return {
     enabled: data.enabled === true,
-    dataId: data.dataId || data.progressId || '',
-    passHash: data.passHash || '',
-    phone: data.phone || '',
-    name: data.name || 'Student',
+    dataId: typeof data.progressId === 'string' ? data.progressId : '',
+    phone: typeof data.phone === 'string' ? data.phone : '',
+    name: typeof data.name === 'string' ? data.name : 'Student',
   }
 }
 
-export async function saveNeetAccess(input: {
-  phone: string
-  passcode: string
-  enabled: boolean
-  name?: string
-}) {
-  const phone = input.phone.replace(/\D/g, '')
+export async function saveNeetAccess(input: { phone: string; passcode: string; enabled: boolean }) {
+  const phone = digits(input.phone)
   const passcode = input.passcode.replace(/\s+/g, '').toLowerCase()
   if (phone.length !== 10) throw new Error('Enter the 10-digit phone number.')
+  await ensureAnonymous()
   const current = await loadNeetAccess()
   const dataId = current?.dataId || crypto.randomUUID()
-  const passHashValue = passcode ? await passHash(passcode) : current?.passHash || ''
+  let passHashValue = ''
+  let phoneHashValue = await passHash(phone)
+  if (passcode) passHashValue = await passHash(passcode)
+  else {
+    const existing = await getDoc(doc(firestore(), 'neetAccess', 'allowed'))
+    passHashValue = typeof existing.data()?.passHash === 'string' ? existing.data()?.passHash : ''
+  }
   if (!passHashValue) throw new Error('Set a passcode before enabling access.')
-  if (current?.passHash && current.passHash !== passHashValue) {
-    await deleteDoc(doc(firestore(), 'neetAccess', current.passHash))
-  }
-  const record = {
-    enabled: input.enabled,
-    dataId,
-    passHash: passHashValue,
-    phone,
-    name: input.name?.trim() || 'Student',
-    updatedAt: Date.now(),
-  }
-  await setDoc(doc(firestore(), 'neetAccess', passHashValue), record)
   await setDoc(doc(firestore(), 'neetAccess', 'allowed'), {
-    ...record,
+    enabled: input.enabled,
+    progressId: dataId,
+    passHash: passHashValue,
+    phoneHash: phoneHashValue,
+    phone,
+    name: 'Student',
+    updatedAt: Date.now(),
+  })
+  const status = await readNeetStatus()
+  await setDoc(doc(firestore(), 'neetAccess', 'status'), {
+    adminReady: true,
+    studentEnabled: input.enabled,
     progressId: dataId,
   })
+  void status
 }
 
 export async function sessionStillAllowed(session: StudyBuddySession) {
   if (!session.allowed) return false
   try {
-    const snap = await getDoc(doc(firestore(), 'neetAccess', 'allowed'))
-    if (!snap.exists() || snap.data().enabled !== true) return false
-    return snap.data().progressId === session.dataId
+    await ensureAnonymous()
+    await getDoc(doc(firestore(), 'neetProgress', session.dataId))
+    return true
   } catch {
     return false
   }
@@ -163,6 +229,7 @@ export class NeetProgressDenied extends Error {
 
 export async function loadNeetProgress(dataId: string): Promise<ProgressState | null> {
   try {
+    await ensureAnonymous()
     const snap = await getDoc(doc(firestore(), 'neetProgress', dataId))
     if (!snap.exists()) return null
     const payload = snap.data().payload
@@ -176,6 +243,7 @@ export async function loadNeetProgress(dataId: string): Promise<ProgressState | 
 
 export async function saveNeetProgress(dataId: string, state: ProgressState) {
   try {
+    await ensureAnonymous()
     await setDoc(doc(firestore(), 'neetProgress', dataId), {
       payload: JSON.stringify(state),
       updatedAt: Date.now(),

@@ -15,7 +15,7 @@ import {
   toggleFlashKnown,
 } from './storage'
 import { staticOnly, studyBuddyAuth } from './assets'
-import { loadNeetProgress, saveNeetProgress } from './studyBuddy'
+import { loadNeetProgress, NEET_SESSION_KEY, saveNeetProgress } from './studyBuddy'
 import type { Choice, MockResult, ProgressState, SprintState } from './types'
 
 type SyncStatus = 'loading' | 'saved' | 'saving' | 'offline'
@@ -68,7 +68,7 @@ export function ProgressProvider({
   useEffect(() => {
     let cancelled = false
     if (studyBuddyAuth) {
-      const dataId = sessionStorage.getItem('neet-study-buddy-session')
+      const dataId = sessionStorage.getItem(NEET_SESSION_KEY)
       let owner = ''
       try {
         owner = dataId ? (JSON.parse(dataId) as { dataId?: string }).dataId ?? '' : ''
@@ -170,7 +170,7 @@ export function ProgressProvider({
     if (studyBuddyAuth) {
       let owner = ''
       try {
-        owner = (JSON.parse(sessionStorage.getItem('neet-study-buddy-session') || '{}') as { dataId?: string }).dataId ?? ''
+        owner = (JSON.parse(sessionStorage.getItem(NEET_SESSION_KEY) || '{}') as { dataId?: string }).dataId ?? ''
       } catch {
         owner = ''
       }
