@@ -1,5 +1,5 @@
 import { initializeApp } from 'firebase/app'
-import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore'
+import { deleteDoc, doc, getDoc, getFirestore, setDoc } from 'firebase/firestore'
 import type { ProgressState } from './types'
 import { normalizeProgress } from './storage'
 
@@ -121,11 +121,63 @@ export async function signInWithStudyBuddyPasscode(raw: string): Promise<StudyBu
   return null
 }
 
+export type NeetAccessRecord = {
+  enabled: boolean
+  dataId: string
+  passHash: string
+  phone: string
+  name: string
+}
+
+export async function loadNeetAccess(): Promise<NeetAccessRecord | null> {
+  const snap = await getDoc(doc(db, 'neetAccess', 'allowed'))
+  if (!snap.exists()) return null
+  const data = snap.data() as Partial<NeetAccessRecord> & { progressId?: string }
+  return {
+    enabled: data.enabled === true,
+    dataId: data.dataId || data.progressId || '',
+    passHash: data.passHash || '',
+    phone: data.phone || '',
+    name: data.name || 'Student',
+  }
+}
+
+export async function saveNeetAccess(input: {
+  phone: string
+  passcode: string
+  enabled: boolean
+  name?: string
+}) {
+  const phone = input.phone.replace(/\D/g, '')
+  const passcode = input.passcode.replace(/\s+/g, '').toLowerCase()
+  if (phone.length !== 10) throw new Error('Enter the 10-digit phone number.')
+  const current = await loadNeetAccess()
+  const dataId = current?.dataId || crypto.randomUUID()
+  const passHashValue = passcode ? await passHash(passcode) : current?.passHash || ''
+  if (!passHashValue) throw new Error('Set a passcode before enabling access.')
+  if (current?.passHash && current.passHash !== passHashValue) {
+    await deleteDoc(doc(db, 'neetAccess', current.passHash))
+  }
+  const record = {
+    enabled: input.enabled,
+    dataId,
+    passHash: passHashValue,
+    phone,
+    name: input.name?.trim() || 'Student',
+    updatedAt: Date.now(),
+  }
+  await setDoc(doc(db, 'neetAccess', passHashValue), record)
+  await setDoc(doc(db, 'neetAccess', 'allowed'), {
+    ...record,
+    progressId: dataId,
+  })
+}
+
 export async function sessionStillAllowed(session: StudyBuddySession) {
   if (!session.allowed) return false
   try {
     const snap = await getDoc(doc(db, 'neetAccess', 'allowed'))
-    if (!snap.exists()) return false
+    if (!snap.exists() || snap.data().enabled !== true) return false
     return snap.data().progressId === session.dataId
   } catch {
     return false

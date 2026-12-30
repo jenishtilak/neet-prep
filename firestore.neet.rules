@@ -2,11 +2,22 @@ rules_version = '2';
 
 // Add these matches to the existing Study Buddy rules.
 // Do not replace the sessions or lessons rules.
+// Study Buddy has no Firebase Auth, so these rules can check the record shape
+// but cannot prove that the writer signed in with the admin passcode.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function validAccess() {
+      return request.resource.data.enabled is bool
+        && request.resource.data.dataId is string
+        && request.resource.data.passHash is string
+        && request.resource.data.phone is string
+        && request.resource.data.name is string;
+    }
+
     match /neetAccess/{id} {
       allow read: if true;
-      allow write: if false;
+      allow create, update: if validAccess();
+      allow delete: if true;
     }
 
     match /neetProgress/{studentId} {
