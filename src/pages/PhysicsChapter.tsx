@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react'
 import { loadEcology, loadPhysics } from '../lib/data'
 import { Formula, MathText } from '../lib/math'
+import { useArrowKeys, useSwipe } from '../lib/touch'
 import { useProgress } from '../lib/progress'
 import type { PhysicsChapter } from '../lib/types'
 
@@ -43,6 +44,18 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
         section.heading.toLowerCase().includes(needle) || section.body.toLowerCase().includes(needle),
     )
   }, [chapter, query])
+
+  const pageCount = chapter?.pages ?? 0
+  const swipe = useSwipe(
+    () => setPage((current) => Math.min(current + 1, Math.max(pageCount, 1))),
+    () => setPage((current) => Math.max(current - 1, 1)),
+    tab === 'pages' && pageCount > 0,
+  )
+  useArrowKeys(
+    () => setPage((current) => Math.max(current - 1, 1)),
+    () => setPage((current) => Math.min(current + 1, Math.max(pageCount, 1))),
+    tab === 'pages' && pageCount > 0,
+  )
 
   if (!chapter) return <p className="text-muted">Loading notes…</p>
 
@@ -126,14 +139,14 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
             <div className="flex gap-2">
               <button
                 onClick={() => setZoom((value) => Math.max(0.7, value - 0.15))}
-                className="rounded-full border border-line bg-card p-2"
+                className="grid min-h-11 min-w-11 place-items-center rounded-full border border-line bg-card"
                 aria-label="Zoom out"
               >
                 <ZoomOut className="h-4 w-4" />
               </button>
               <button
                 onClick={() => setZoom((value) => Math.min(2.4, value + 0.15))}
-                className="rounded-full border border-line bg-card p-2"
+                className="grid min-h-11 min-w-11 place-items-center rounded-full border border-line bg-card"
                 aria-label="Zoom in"
               >
                 <ZoomIn className="h-4 w-4" />
@@ -141,7 +154,7 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
               <button
                 disabled={page === 1}
                 onClick={() => setPage(page - 1)}
-                className="rounded-full border border-line bg-card p-2 disabled:opacity-40"
+                className="grid min-h-11 min-w-11 place-items-center rounded-full border border-line bg-card disabled:opacity-40"
                 aria-label="Previous page"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -149,18 +162,19 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
               <button
                 disabled={page === chapter.pages}
                 onClick={() => setPage(page + 1)}
-                className="rounded-full border border-line bg-card p-2 disabled:opacity-40"
+                className="grid min-h-11 min-w-11 place-items-center rounded-full border border-line bg-card disabled:opacity-40"
                 aria-label="Next page"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
-          <div className="overflow-auto rounded-3xl border border-line bg-[#efe6d4] p-3">
+          <div className="neet-slide overflow-auto rounded-3xl border border-line bg-[#efe6d4] p-3" style={{ touchAction: 'pinch-zoom' }} {...swipe}>
             <img
               src={image}
               alt={`${chapter.title} note page ${page}`}
-              className="mx-auto origin-top"
+              loading="lazy"
+              className="mx-auto h-auto w-full origin-top"
               style={{ width: `${zoom * 100}%`, maxWidth: 'none' }}
             />
           </div>
@@ -173,7 +187,7 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
                   page === index + 1 ? 'border-leaf' : 'border-line'
                 }`}
               >
-                <img src={src} alt="" className="h-20 w-14 object-cover object-top" />
+                <img src={src} alt="" loading="lazy" className="h-20 w-14 object-cover object-top" />
               </button>
             ))}
           </div>

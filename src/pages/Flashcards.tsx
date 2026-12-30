@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { loadBotanyFlashcards, loadEcology, loadPhysics } from '../lib/data'
 import { MathText } from '../lib/math'
+import { useSwipe } from '../lib/touch'
 import { useProgress } from '../lib/progress'
 import type { Flashcard } from '../lib/types'
 
@@ -91,6 +92,12 @@ export function FlashcardsPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const swipe = useSwipe(
+    () => go(Math.min(index + 1, Math.max(deck.length - 1, 0))),
+    () => go(Math.max(index - 1, 0)),
+    Boolean(card),
+  )
+
   if (!card) return <p className="text-muted">Loading flashcards…</p>
 
   return (
@@ -117,7 +124,8 @@ export function FlashcardsPage() {
       </div>
       <button
         onClick={flipCard}
-        className="min-h-64 w-full rounded-[2rem] border border-line bg-card p-8 text-left shadow-sm"
+        className="neet-slide min-h-64 w-full rounded-[2rem] border border-line bg-card p-6 text-left shadow-sm md:p-8"
+        {...swipe}
       >
         <p className="text-xs uppercase tracking-wide text-muted">
           {flipped ? 'Answer' : 'Prompt'} · {index + 1} / {deck.length}
@@ -131,25 +139,25 @@ export function FlashcardsPage() {
         <button
           disabled={index === 0}
           onClick={() => go(index - 1)}
-          className="rounded-full border border-line px-4 py-2 disabled:opacity-40"
+          className="min-h-11 rounded-full border border-line px-4 py-2 disabled:opacity-40"
         >
           Previous
         </button>
         <button
           onClick={() => card.id && knowFlash(card.id)}
-          className={`rounded-full px-4 py-2 ${known ? 'bg-leaf text-paper' : 'border border-line'}`}
+          className={`min-h-11 rounded-full px-4 py-2 ${known ? 'bg-leaf text-paper' : 'border border-line'}`}
         >
           {known ? 'Known' : 'Mark known'}
         </button>
         <button
           disabled={index >= deck.length - 1}
           onClick={() => go(index + 1)}
-          className="rounded-full bg-leaf px-4 py-2 text-paper disabled:opacity-40"
+          className="min-h-11 rounded-full bg-leaf px-4 py-2 text-paper disabled:opacity-40"
         >
           Next
         </button>
       </div>
-      <p className="hidden text-center text-sm text-muted md:block">← / → Navigate · Space Flip</p>
+      <p className="text-center text-sm text-muted">Swipe or use ← / → · tap to flip</p>
     </div>
   )
 }
