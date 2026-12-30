@@ -65,7 +65,7 @@ export function SprintPage() {
   }, [sprint])
 
   const sprintLength = sprint?.questionIds.length ?? 0
-  const swipe = useSwipe(
+  const swipeRef = useSwipe(
     () => setIndex((current) => Math.min(current + 1, Math.max(sprintLength - 1, 0))),
     () => setIndex((current) => Math.max(current - 1, 0)),
     Boolean(sprint && !sprint.completed),
@@ -86,7 +86,7 @@ export function SprintPage() {
         <p className="max-w-2xl text-muted">
           One tap builds a 20-question set. Due mistakes come first, then questions you have not tried yet.
         </p>
-        <button onClick={start} className="rounded-full bg-leaf px-5 py-2.5 text-paper">
+        <button onClick={start} className="neet-tap rounded-full bg-leaf px-5 py-2.5 text-paper">
           Start today’s sprint
         </button>
       </div>
@@ -170,7 +170,7 @@ export function SprintPage() {
       <div className="h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
         <div className="h-full bg-leaf" style={{ width: `${((index + 1) / paper.length) * 100}%` }} />
       </div>
-      <article className="neet-slide rounded-[1.6rem] border border-line bg-card p-5" {...swipe}>
+      <article ref={swipeRef} className="neet-slide neet-swipe rounded-[1.6rem] border border-line bg-card p-5">
         <p className="text-lg">{question.stem}</p>
         {question.figure && (
           <img src={question.figure} alt="" loading="lazy" className="mt-4 max-h-80 w-full rounded-2xl border border-line object-contain" />

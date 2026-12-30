@@ -58,11 +58,40 @@ export function Layout() {
         window.location.reload()
       }
     }
+    let swipeStart: { x: number; y: number } | null = null
+    function onSwipeStart(event: TouchEvent) {
+      if (event.touches.length !== 1) {
+        swipeStart = null
+        return
+      }
+      swipeStart = { x: event.touches[0].clientX, y: event.touches[0].clientY }
+    }
+    function onSwipeMove(event: TouchEvent) {
+      if (!swipeStart || event.touches.length !== 1) return
+      const target = event.target
+      if (target instanceof Element && target.closest('.overflow-x-auto, .neet-note-frame')) return
+      const dx = event.touches[0].clientX - swipeStart.x
+      const dy = event.touches[0].clientY - swipeStart.y
+      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.15 && event.cancelable) {
+        event.preventDefault()
+      }
+    }
+    function onSwipeEnd() {
+      swipeStart = null
+    }
     window.addEventListener('touchstart', onStart, { passive: true })
     window.addEventListener('touchend', onEnd)
+    window.addEventListener('touchstart', onSwipeStart, { passive: true })
+    window.addEventListener('touchmove', onSwipeMove, { passive: false })
+    window.addEventListener('touchend', onSwipeEnd)
+    window.addEventListener('touchcancel', onSwipeEnd)
     return () => {
       window.removeEventListener('touchstart', onStart)
       window.removeEventListener('touchend', onEnd)
+      window.removeEventListener('touchstart', onSwipeStart)
+      window.removeEventListener('touchmove', onSwipeMove)
+      window.removeEventListener('touchend', onSwipeEnd)
+      window.removeEventListener('touchcancel', onSwipeEnd)
     }
   }, [])
 
@@ -82,7 +111,7 @@ export function Layout() {
   return (
     <div className="min-h-svh pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
       <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/90 pt-[env(safe-area-inset-top)] backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 md:py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2 md:py-3">
           <NavLink to="/" className="flex min-h-11 items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-2xl bg-leaf text-lg font-serif text-paper">N</span>
             <span>
@@ -90,7 +119,7 @@ export function Layout() {
               <span className="text-xs text-muted">{refreshing ? 'Refreshing…' : status}</span>
             </span>
           </NavLink>
-          <form onSubmit={onSearch} className="ml-auto hidden min-w-0 flex-1 items-center gap-2 md:flex md:max-w-sm">
+          <form onSubmit={onSearch} className="order-3 flex w-full min-w-0 items-center gap-2 md:order-none md:ml-auto md:w-auto md:flex-1 md:max-w-sm">
             <label className="sr-only" htmlFor="global-search">
               Search
             </label>
@@ -161,6 +190,7 @@ export function Layout() {
           <button
             type="button"
             className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] text-muted"
+            aria-label="More sections"
             aria-expanded={moreOpen}
             onClick={() => setMoreOpen(true)}
           >

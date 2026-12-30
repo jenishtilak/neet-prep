@@ -92,7 +92,7 @@ export function FlashcardsPage() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const swipe = useSwipe(
+  const swipeRef = useSwipe<HTMLButtonElement>(
     () => go(Math.min(index + 1, Math.max(deck.length - 1, 0))),
     () => go(Math.max(index - 1, 0)),
     Boolean(card),
@@ -114,7 +114,7 @@ export function FlashcardsPage() {
           <button
             key={item}
             onClick={() => setSubject(item)}
-            className={`rounded-full px-4 py-2 text-sm ${
+            className={`neet-tap rounded-full px-4 py-2 text-sm ${
               subject === item ? 'bg-leaf text-paper' : 'border border-line bg-card'
             }`}
           >
@@ -123,9 +123,9 @@ export function FlashcardsPage() {
         ))}
       </div>
       <button
+        ref={swipeRef}
         onClick={flipCard}
-        className="neet-slide min-h-64 w-full rounded-[2rem] border border-line bg-card p-6 text-left shadow-sm md:p-8"
-        {...swipe}
+        className="neet-slide neet-swipe h-80 w-full overflow-auto rounded-[2rem] border border-line bg-card p-6 text-left shadow-sm md:h-96 md:p-8"
       >
         <p className="text-xs uppercase tracking-wide text-muted">
           {flipped ? 'Answer' : 'Prompt'} · {index + 1} / {deck.length}

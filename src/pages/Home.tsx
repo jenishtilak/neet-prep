@@ -44,19 +44,19 @@ export function HomePage() {
           and {ecologyPages} Ecology pages, with formulas, flashcards and timed mocks.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/botany" className="rounded-full bg-leaf px-5 py-2.5 text-paper">
+          <Link to="/botany" className="neet-tap inline-flex items-center rounded-full bg-leaf px-5 py-2.5 text-paper">
             Start Botany practice
           </Link>
-          <Link to="/physics" className="rounded-full border border-leaf px-5 py-2.5 text-leaf">
+          <Link to="/physics" className="neet-tap inline-flex items-center rounded-full border border-leaf px-5 py-2.5 text-leaf">
             Open Physics notes
           </Link>
-          <Link to="/ecology" className="rounded-full border border-line bg-paper px-5 py-2.5">
+          <Link to="/ecology" className="neet-tap inline-flex items-center rounded-full border border-line bg-paper px-5 py-2.5">
             Open Ecology notes
           </Link>
-          <Link to="/sprint" className="rounded-full bg-saffron px-5 py-2.5 text-paper">
+          <Link to="/sprint" className="neet-tap inline-flex items-center rounded-full bg-saffron px-5 py-2.5 text-paper">
             Today’s 20 questions
           </Link>
-          <Link to="/mock" className="rounded-full border border-line bg-paper px-5 py-2.5">
+          <Link to="/mock" className="neet-tap inline-flex items-center rounded-full border border-line bg-paper px-5 py-2.5">
             Take a mock test
           </Link>
         </div>
@@ -75,7 +75,7 @@ export function HomePage() {
       <section>
         <div className="mb-3 flex items-end justify-between">
           <h2 className="font-serif text-2xl">Botany chapters</h2>
-          <Link to="/botany" className="text-sm text-leaf">
+          <Link to="/botany" className="neet-tap inline-flex items-center text-sm text-leaf">
             View all
           </Link>
         </div>
@@ -107,7 +107,7 @@ export function HomePage() {
       <section>
         <div className="mb-3 flex items-end justify-between">
           <h2 className="font-serif text-2xl">Physics chapters</h2>
-          <Link to="/physics" className="text-sm text-leaf">
+          <Link to="/physics" className="neet-tap inline-flex items-center text-sm text-leaf">
             View all
           </Link>
         </div>
@@ -134,7 +134,7 @@ export function HomePage() {
       <section>
         <div className="mb-3 flex items-end justify-between">
           <h2 className="font-serif text-2xl">Ecology chapters</h2>
-          <Link to="/ecology" className="text-sm text-leaf">
+          <Link to="/ecology" className="neet-tap inline-flex items-center text-sm text-leaf">
             View all
           </Link>
         </div>
@@ -190,10 +190,10 @@ function TodayStrip() {
           Streak {streak.current} day{streak.current === 1 ? '' : 's'} · best {streak.longest} · {due} due for review
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link to="/sprint" className="rounded-full bg-leaf px-4 py-2 text-sm text-paper">
+          <Link to="/sprint" className="neet-tap inline-flex items-center rounded-full bg-leaf px-4 py-2 text-sm text-paper">
             Start sprint
           </Link>
-          <Link to="/mistakes" className="rounded-full border border-line px-4 py-2 text-sm">
+          <Link to="/mistakes" className="neet-tap inline-flex items-center rounded-full border border-line px-4 py-2 text-sm">
             Mistake notebook
           </Link>
         </div>
@@ -207,7 +207,7 @@ function TodayStrip() {
               <span>
                 {chapter.title} · {chapter.accuracy}%
               </span>
-              <Link to={`/practice/${chapter.id}`} className="text-leaf">
+              <Link to={`/practice/${chapter.id}`} className="neet-tap inline-flex items-center text-leaf">
                 Practice this chapter
               </Link>
             </div>
