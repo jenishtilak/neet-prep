@@ -1,30 +1,32 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react'
-import { loadPhysics } from '../lib/data'
+import { loadEcology, loadPhysics } from '../lib/data'
 import { Formula, MathText } from '../lib/math'
 import { useProgress } from '../lib/progress'
 import type { PhysicsChapter } from '../lib/types'
 
 type Tab = 'notes' | 'formulas' | 'pages'
 
-export function PhysicsChapterPage() {
+export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics' | 'ecology' }) {
   const { chapterId } = useParams()
   const { readPage } = useProgress()
   const [chapter, setChapter] = useState<PhysicsChapter | null>(null)
+  const ecology = subject === 'ecology'
   const [tab, setTab] = useState<Tab>('notes')
   const [page, setPage] = useState(1)
   const [zoom, setZoom] = useState(1)
   const [query, setQuery] = useState('')
 
   useEffect(() => {
-    loadPhysics().then((bank) => {
+    const load = ecology ? loadEcology : loadPhysics
+    load().then((bank) => {
       setChapter(bank.chapters.find((item) => item.id === chapterId) ?? null)
       setPage(1)
       setZoom(1)
       setTab('notes')
     })
-  }, [chapterId])
+  }, [chapterId, ecology])
 
   useEffect(() => {
     if (chapter && tab === 'pages') readPage(chapter.id, page)
@@ -49,8 +51,8 @@ export function PhysicsChapterPage() {
   return (
     <div className="space-y-5">
       <div>
-        <Link to="/physics" className="text-sm text-leaf">
-          Physics
+        <Link to={ecology ? '/ecology' : '/physics'} className="text-sm text-leaf">
+          {ecology ? 'Ecology' : 'Physics'}
         </Link>
         <h1 className="font-serif text-4xl">{chapter.title}</h1>
         <p className="mt-2 max-w-3xl text-muted">{chapter.summary}</p>
@@ -60,8 +62,8 @@ export function PhysicsChapterPage() {
         {(
           [
             ['notes', 'Study notes'],
-            ['formulas', 'Formula sheet'],
-            ['pages', 'Original handwritten pages'],
+            ['formulas', ecology ? 'Key facts' : 'Formula sheet'],
+            ['pages', ecology ? 'Original note pages' : 'Original handwritten pages'],
           ] as [Tab, string][]
         ).map(([id, label]) => (
           <button
@@ -104,9 +106,9 @@ export function PhysicsChapterPage() {
       )}
 
       {tab === 'formulas' && (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid min-w-0 gap-3 md:grid-cols-2">
           {chapter.formulas.map((formula) => (
-            <article key={formula.name} className="rounded-3xl border border-line bg-card p-5">
+            <article key={formula.name} className="min-w-0 rounded-3xl border border-line bg-card p-5">
               <h2 className="font-serif text-xl">{formula.name}</h2>
               <Formula latex={formula.latex} />
               <p className="text-sm text-muted">{formula.note}</p>
@@ -157,7 +159,7 @@ export function PhysicsChapterPage() {
           <div className="overflow-auto rounded-3xl border border-line bg-[#efe6d4] p-3">
             <img
               src={image}
-              alt={`${chapter.title} handwritten page ${page}`}
+              alt={`${chapter.title} note page ${page}`}
               className="mx-auto origin-top"
               style={{ width: `${zoom * 100}%`, maxWidth: 'none' }}
             />

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { loadBotanyFlashcards, loadPhysics } from '../lib/data'
+import { loadBotanyFlashcards, loadEcology, loadPhysics } from '../lib/data'
 import { MathText } from '../lib/math'
 import { useProgress } from '../lib/progress'
 import type { Flashcard } from '../lib/types'
@@ -7,23 +7,24 @@ import type { Flashcard } from '../lib/types'
 export function FlashcardsPage() {
   const { state, knowFlash, reviewFlash } = useProgress()
   const [cards, setCards] = useState<Flashcard[]>([])
-  const [subject, setSubject] = useState<'All' | 'Botany' | 'Physics'>('All')
+  const [subject, setSubject] = useState<'All' | 'Botany' | 'Physics' | 'Ecology'>('All')
   const [index, setIndex] = useState(0)
   const [flipped, setFlipped] = useState(false)
   const deckLengthRef = useRef(0)
   const flipRef = useRef<() => void>(() => {})
 
   useEffect(() => {
-    Promise.all([loadBotanyFlashcards(), loadPhysics()]).then(([botany, physics]) => {
-      const physicsCards = physics.chapters.flatMap((chapter) =>
-        chapter.flashcards.map((card, cardIndex) => ({
-          ...card,
-          id: `${chapter.id}-f${cardIndex + 1}`,
-          subject: 'Physics',
-          chapterId: chapter.id,
-        })),
-      )
-      setCards([...botany, ...physicsCards])
+    Promise.all([loadBotanyFlashcards(), loadPhysics(), loadEcology()]).then(([botany, physics, ecology]) => {
+      const noteCards = (bank: typeof physics, subjectName: string) =>
+        bank.chapters.flatMap((chapter) =>
+          chapter.flashcards.map((card, cardIndex) => ({
+            ...card,
+            id: `${chapter.id}-f${cardIndex + 1}`,
+            subject: subjectName,
+            chapterId: chapter.id,
+          })),
+        )
+      setCards([...botany, ...noteCards(physics, 'Physics'), ...noteCards(ecology, 'Ecology')])
     })
   }, [])
 
@@ -102,7 +103,7 @@ export function FlashcardsPage() {
         </p>
       </header>
       <div className="flex flex-wrap gap-2">
-        {(['All', 'Botany', 'Physics'] as const).map((item) => (
+        {(['All', 'Botany', 'Physics', 'Ecology'] as const).map((item) => (
           <button
             key={item}
             onClick={() => setSubject(item)}

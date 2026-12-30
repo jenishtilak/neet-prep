@@ -4,6 +4,7 @@ import type { BotanyBank, Flashcard, PhysicsBank } from './types'
 let botanyPromise: Promise<BotanyBank> | null = null
 let physicsPromise: Promise<PhysicsBank> | null = null
 let botanyCardsPromise: Promise<Flashcard[]> | null = null
+let ecologyPromise: Promise<PhysicsBank> | null = null
 
 export function loadBotany() {
   botanyPromise ??= fetch(assetUrl('/data/botany-questions.json')).then(async (res) => {
@@ -29,6 +30,18 @@ export function loadPhysics() {
     return bank
   })
   return physicsPromise
+}
+
+export function loadEcology() {
+  ecologyPromise ??= fetch(assetUrl('/data/ecology-notes.json')).then(async (res) => {
+    if (!res.ok) throw new Error('Could not load Ecology notes')
+    const bank = (await res.json()) as PhysicsBank
+    for (const chapter of bank.chapters) {
+      chapter.pageImages = chapter.pageImages.map((path) => assetUrl(path))
+    }
+    return bank
+  })
+  return ecologyPromise
 }
 
 export function loadBotanyFlashcards() {

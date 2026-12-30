@@ -100,6 +100,7 @@ export function ReviewPage() {
               : `Incorrect. Answer is ${question.answer}. The next review resets to 1 day.`}
           </p>
         )}
+        {chosen && question.explanation && <p className="mt-2 text-sm text-muted">{question.explanation}</p>}
       </article>
       <button
         disabled={!chosen}

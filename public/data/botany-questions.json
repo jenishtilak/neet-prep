@@ -26163,7 +26163,8 @@
           ],
           "answer": "B",
           "pageRef": "218",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "NCERT names Ramdeo Misra the father of ecology in India."
         },
         {
           "id": "organisms-populations-2",
@@ -26177,7 +26178,8 @@
           ],
           "answer": "D",
           "pageRef": "220",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Organisms interact with one another and with the physical habitat for survival and reproduction."
         },
         {
           "id": "organisms-populations-3",
@@ -26191,12 +26193,13 @@
           ],
           "answer": "D",
           "pageRef": "220",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The organism is the basic unit of the ecological hierarchy."
         },
         {
           "id": "organisms-populations-4",
           "number": 4,
-          "stem": "Identify the following which is not correctly matched - Biome Mean Mean annual annual temp.(.c) precipitatio n (em) 1 Tropical 20-25 130-430 forest 2 Artic and -12-2 10-125 alpine 3 Coniferous -5-5 100-200 forest 4 Temperate 8-22 5-225 forest",
+          "stem": "Identify the following which is not correctly matched. The table lists biome, mean annual temperature and mean annual precipitation.",
           "options": [
             "3",
             "1",
@@ -26207,7 +26210,8 @@
           "pageRef": "220",
           "difficulty": "Easy",
           "figure": "/figures/organisms-populations/q004.webp",
-          "figureNote": "Original question block from the source PDF"
+          "figureNote": "Original question block from the source PDF",
+          "explanation": "The printed coniferous row does not match the NCERT biome table, so row 3 is the unmatched entry."
         },
         {
           "id": "organisms-populations-5",
@@ -26221,7 +26225,8 @@
           ],
           "answer": "D",
           "pageRef": "220",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Biomes form because temperature, precipitation and incident solar radiation vary annually over the earth."
         },
         {
           "id": "organisms-populations-6",
@@ -26235,7 +26240,8 @@
           ],
           "answer": "C",
           "pageRef": "221",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Deserts, rain forests and tundra are examples of biomes."
         },
         {
           "id": "organisms-populations-7",
@@ -26249,7 +26255,8 @@
           ],
           "answer": "D",
           "pageRef": "221",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Temperature, light, soil and water are the key abiotic elements that make habitats different."
         },
         {
           "id": "organisms-populations-8",
@@ -26263,7 +26270,8 @@
           ],
           "answer": "A",
           "pageRef": "221",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Only statement ii is correct. Wide temperature tolerance is eurythermal, not stenothermal, and the other statements misstate the NCERT facts."
         },
         {
           "id": "organisms-populations-9",
@@ -26277,7 +26285,8 @@
           ],
           "answer": "A",
           "pageRef": "222",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "A stenothermal organism tolerates only a narrow range of temperature."
         },
         {
           "id": "organisms-populations-10",
@@ -26291,7 +26300,8 @@
           ],
           "answer": "A",
           "pageRef": "222",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Mango trees do not grow in temperate countries."
         },
         {
           "id": "organisms-populations-11",
@@ -26305,7 +26315,8 @@
           ],
           "answer": "B",
           "pageRef": "222",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Temperature keeps mango from growing in temperate regions."
         },
         {
           "id": "organisms-populations-12",
@@ -26319,7 +26330,8 @@
           ],
           "answer": "B",
           "pageRef": "222",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Snow leopards are not found in Kerala, and tuna are rarely caught beyond tropical latitudes."
         },
         {
           "id": "organisms-populations-13",
@@ -26333,12 +26345,13 @@
           ],
           "answer": "A",
           "pageRef": "",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "A eurythermal organism tolerates a wide range of temperature."
         },
         {
           "id": "organisms-populations-14",
           "number": 14,
-          "stem": "Match the following salinity. 1 Sea a 5 2 Hypersaline b 30-35 Lagoons 3 Inland water c >100 1 2 3",
+          "stem": "Match the salinity of each water body: 1 Sea, 2 Hypersaline lagoons, 3 Inland water, with a <5, b 30–35, c >100.",
           "options": [
             "a c b",
             "b c a",
@@ -26347,7 +26360,8 @@
           ],
           "answer": "B",
           "pageRef": "222",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Sea water is 30–35 ppt, hypersaline lagoons are above 100 ppt, and inland water is below 5 ppt."
         },
         {
           "id": "organisms-populations-15",
@@ -26361,7 +26375,8 @@
           ],
           "answer": "C",
           "pageRef": "222",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "A freshwater organism cannot survive if the salt concentration is higher than in its original habitat."
         },
         {
           "id": "organisms-populations-16",
@@ -26375,12 +26390,13 @@
           ],
           "answer": "C",
           "pageRef": "223",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Homeostasis is the maintenance of a constant internal environment."
         },
         {
           "id": "organisms-populations-17",
           "number": 17,
-          "stem": "(A) (B) (C)",
+          "stem": "The graph shows body condition against the external condition for curves A, B and C. Identify the curves.",
           "options": [
             "A-Regulators, B-Conformers, C-Partial Regulator",
             "A-Conformers, B-Regulators, C-Partial Regulator",
@@ -26389,7 +26405,9 @@
           ],
           "answer": "A",
           "pageRef": "223",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "figure": "/figures/organisms-populations/q017.webp",
+          "explanation": "Curve A stays constant and is a regulator, curve B follows the environment and is a conformer, and curve C is a partial regulator."
         },
         {
           "id": "organisms-populations-18",
@@ -26403,7 +26421,8 @@
           ],
           "answer": "D",
           "pageRef": "224",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Regulators maintain homeostasis by physiological and behavioural means."
         },
         {
           "id": "organisms-populations-19",
@@ -26417,7 +26436,8 @@
           ],
           "answer": "B",
           "pageRef": "224",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Human beings maintain a constant body temperature of 37°C."
         },
         {
           "id": "organisms-populations-20",
@@ -26431,7 +26451,8 @@
           ],
           "answer": "A",
           "pageRef": "224",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "A conformer’s body temperature changes with the ambient temperature."
         },
         {
           "id": "organisms-populations-21",
@@ -26445,7 +26466,8 @@
           ],
           "answer": "D",
           "pageRef": "224",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Thermoregulation is energetically expensive for shrews and humming birds."
         },
         {
           "id": "organisms-populations-22",
@@ -26459,7 +26481,8 @@
           ],
           "answer": "D",
           "pageRef": "224",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Small animals have a large surface area relative to their volume, so they lose or gain heat quickly."
         },
         {
           "id": "organisms-populations-23",
@@ -26473,7 +26496,8 @@
           ],
           "answer": "A",
           "pageRef": "225",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Migration is a temporary move away from a stressful habitat."
         },
         {
           "id": "organisms-populations-24",
@@ -26487,12 +26511,13 @@
           ],
           "answer": "A",
           "pageRef": "225",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Keoladeo National Park is in Rajasthan."
         },
         {
           "id": "organisms-populations-25",
           "number": 25,
-          "stem": "Match the following -225, M) A B 1 Regulators i Humming birds 2 Conformers ii Shrenes 3 Migrators iii Mammals 4 Suspendors iv Siberian birds v Bacteria, fungi and lower plants 1 2 3 4",
+          "stem": "Match the following. Column A: 1 Regulators, 2 Conformers, 3 Migrators, 4 Suspend. Column B: i Humming birds, ii Shrews, iii Mammals, iv Siberian birds, v Bacteria, fungi and lower plants.",
           "options": [
             "i, ii iii iv v",
             "iii i, ii v iv",
@@ -26501,7 +26526,8 @@
           ],
           "answer": "C",
           "pageRef": "223",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Mammals regulate, humming birds and shrews conform, Siberian birds migrate, and bacteria, fungi and lower plants suspend."
         },
         {
           "id": "organisms-populations-26",
@@ -26515,7 +26541,8 @@
           ],
           "answer": "A",
           "pageRef": "225",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Diapause is a stage of suspended development."
         },
         {
           "id": "organisms-populations-27",
@@ -26529,12 +26556,13 @@
           ],
           "answer": "A",
           "pageRef": "225",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Winter sleep is hibernation and summer sleep is aestivation."
         },
         {
           "id": "organisms-populations-28",
           "number": 28,
-          "stem": "Match the following A B 1 Bear i Aestivation 2 Zooplankton ii Migration 3 Snail iii Hibernation 4 Siberian clane iv Diapause 1 2 3 4",
+          "stem": "Match the following. Column A: 1 Bear, 2 Zooplankton, 3 Snail, 4 Siberian crane. Column B: i Aestivation, ii Migration, iii Hibernation, iv Diapause.",
           "options": [
             "ii iv iii i",
             "iii iv i ii",
@@ -26543,7 +26571,8 @@
           ],
           "answer": "B",
           "pageRef": "225",
-          "difficulty": "Medium"
+          "difficulty": "Medium",
+          "explanation": "Bear hibernates, zooplankton undergo diapause, snail aestivates, and the Siberian crane migrates."
         },
         {
           "id": "organisms-populations-29",
@@ -26557,7 +26586,8 @@
           ],
           "answer": "C",
           "pageRef": "225",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "An adaptation is any attribute that enables survival and reproduction in a habitat."
         },
         {
           "id": "organisms-populations-30",
@@ -26571,7 +26601,8 @@
           ],
           "answer": "B",
           "pageRef": "225",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The kangaroo rat of North American deserts meets its water need by internal fat oxidation."
         },
         {
           "id": "organisms-populations-31",
@@ -26585,7 +26616,8 @@
           ],
           "answer": "C",
           "pageRef": "225",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Desert plants use the CAM pathway."
         },
         {
           "id": "organisms-populations-32",
@@ -26599,7 +26631,8 @@
           ],
           "answer": "A",
           "pageRef": "",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Desert plants have thick leaves or no leaves, not broad leaves. They have sunken stomata, a thick cuticle and photosynthetic stems."
         },
         {
           "id": "organisms-populations-33",
@@ -26613,7 +26646,8 @@
           ],
           "answer": "D",
           "pageRef": "226",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Allen’s rule says mammals in colder climates have shorter ears and limbs."
         },
         {
           "id": "organisms-populations-34",
@@ -26627,7 +26661,8 @@
           ],
           "answer": "B",
           "pageRef": "226",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Desert lizards bask and move into shade, so they regulate temperature by behavioural means."
         },
         {
           "id": "organisms-populations-35",
@@ -26641,7 +26676,8 @@
           ],
           "answer": "A",
           "pageRef": "226",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Deep-sea animals show biochemical adaptations to high pressure."
         },
         {
           "id": "organisms-populations-36",
@@ -26655,7 +26691,8 @@
           ],
           "answer": "D",
           "pageRef": "226",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Altitude sickness is caused by low atmospheric pressure and low oxygen."
         },
         {
           "id": "organisms-populations-37",
@@ -26669,7 +26706,8 @@
           ],
           "answer": "A",
           "pageRef": "227",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "A population is a group of individuals of the same species."
         },
         {
           "id": "organisms-populations-38",
@@ -26683,7 +26721,8 @@
           ],
           "answer": "C",
           "pageRef": "227",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Population ecology links ecology with population genetics and evolution."
         },
         {
           "id": "organisms-populations-39",
@@ -26697,7 +26736,8 @@
           ],
           "answer": "D",
           "pageRef": "227",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Birth rates, death rates and sex ratio are population attributes."
         },
         {
           "id": "organisms-populations-40",
@@ -26711,12 +26751,13 @@
           ],
           "answer": "C",
           "pageRef": "227",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "A plot of age distribution is an age pyramid."
         },
         {
           "id": "organisms-populations-41",
           "number": 41,
-          "stem": "What type of human population is represented by the following are pyramid?",
+          "stem": "What type of human population is represented by the following age pyramid?",
           "options": [
             "Stable population",
             "Declining population",
@@ -26726,7 +26767,8 @@
           "answer": "B",
           "pageRef": "227",
           "difficulty": "Easy",
-          "figure": "/figures/organisms-populations/q041.webp"
+          "figure": "/figures/organisms-populations/q041.webp",
+          "explanation": "The pyramid has a narrow base of pre-reproductive individuals, so the population is declining."
         },
         {
           "id": "organisms-populations-42",
@@ -26740,7 +26782,8 @@
           ],
           "answer": "D",
           "pageRef": "227",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Tiger census uses both pug marks and faecal pellets."
         },
         {
           "id": "organisms-populations-43",
@@ -26754,7 +26797,8 @@
           ],
           "answer": "B",
           "pageRef": "228",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "For a huge population such as Parthenium, biomass is a more meaningful measure than a head count."
         },
         {
           "id": "organisms-populations-44",
@@ -26768,7 +26812,8 @@
           ],
           "answer": "D",
           "pageRef": "228",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Age distribution depends on the timing of birth, the timing of death and the growth rate."
         },
         {
           "id": "organisms-populations-45",
@@ -26782,7 +26827,8 @@
           ],
           "answer": "A",
           "pageRef": "228",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Population growth is defined by births, deaths, immigration and emigration."
         },
         {
           "id": "organisms-populations-46",
@@ -26796,7 +26842,8 @@
           ],
           "answer": "D",
           "pageRef": "228",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Natality and immigration increase population density."
         },
         {
           "id": "organisms-populations-47",
@@ -26810,7 +26857,8 @@
           ],
           "answer": "C",
           "pageRef": "228",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Mortality is the number of deaths in the population during a period."
         },
         {
           "id": "organisms-populations-48",
@@ -26824,12 +26872,13 @@
           ],
           "answer": "D",
           "pageRef": "228",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Density at t+1 is Nt + (B + I) − (D + E)."
         },
         {
           "id": "organisms-populations-49",
           "number": 49,
-          "stem": "Fill up A and B Boxes in the given diagram with correct options: + - Population A Density (N) B",
+          "stem": "Fill up boxes A and B in the given diagram with the correct options.",
           "options": [
             "A = Natality + Immigration, B = Mortality + Emigration",
             "A = Natality + Mortality, B = Immigration + Emigration",
@@ -26840,7 +26889,8 @@
           "pageRef": "229",
           "difficulty": "Easy",
           "figure": "/figures/organisms-populations/q049.webp",
-          "figureNote": "Original question block from the source PDF"
+          "figureNote": "Original question block from the source PDF",
+          "explanation": "Box A adds natality and immigration; box B removes mortality and emigration."
         },
         {
           "id": "organisms-populations-50",
@@ -26854,7 +26904,8 @@
           ],
           "answer": "B",
           "pageRef": "229",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Net change = (260 + 30) − (250 + 40) = 0."
         },
         {
           "id": "organisms-populations-51",
@@ -26868,7 +26919,8 @@
           ],
           "answer": "D",
           "pageRef": "229",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Exponential growth is dN/dt = rN."
         },
         {
           "id": "organisms-populations-52",
@@ -26882,12 +26934,13 @@
           ],
           "answer": "B",
           "pageRef": "229",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Immigration increases a population. Food shortage, disease and famine limit it."
         },
         {
           "id": "organisms-populations-53",
           "number": 53,
-          "stem": "Birth rate = B, Death rate = D, Emigration = E and Immigration = I Column I Column II a Population is i B + I = D + E increasing b Population is ii B + I < D + E decreasing c Population is iii B + I > D + E stable a b c",
+          "stem": "Birth rate = B, death rate = D, emigration = E and immigration = I. Match: a population increasing, b population decreasing, c population stable, with i B+I = D+E, ii B+I < D+E, iii B+I > D+E.",
           "options": [
             "iii ii i",
             "ii iii i",
@@ -26896,7 +26949,8 @@
           ],
           "answer": "A",
           "pageRef": "229",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Increasing means B+I > D+E, decreasing means B+I < D+E, and stable means B+I = D+E."
         },
         {
           "id": "organisms-populations-54",
@@ -26910,12 +26964,13 @@
           ],
           "answer": "B",
           "pageRef": "230",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Darwinian fitness is a high intrinsic rate of increase, r."
         },
         {
           "id": "organisms-populations-55",
           "number": 55,
-          "stem": "What are Labelled phase A, B and C in given sigmoid growth curve?",
+          "stem": "What are the labelled phases A, B and C in the given sigmoid growth curve?",
           "options": [
             "A-Lag, B-Log, C-Stationary",
             "A-Stationary, B-Log, C-Lag",
@@ -26925,7 +26980,8 @@
           "answer": "B",
           "pageRef": "230",
           "difficulty": "Easy",
-          "figure": "/figures/organisms-populations/q055.webp"
+          "figure": "/figures/organisms-populations/q055.webp",
+          "explanation": "On the sigmoid curve, A is the stationary phase, B is the log phase and C is the lag phase."
         },
         {
           "id": "organisms-populations-56",
@@ -26939,7 +26995,8 @@
           ],
           "answer": "C",
           "pageRef": "230",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Carrying capacity is denoted by K."
         },
         {
           "id": "organisms-populations-57",
@@ -26953,7 +27010,8 @@
           ],
           "answer": "C",
           "pageRef": "230",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "r is calculated from birth rates and death rates."
         },
         {
           "id": "organisms-populations-58",
@@ -26967,7 +27025,8 @@
           ],
           "answer": "D",
           "pageRef": "231",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Logistic growth is dN/dt = rN ((K − N) / K)."
         },
         {
           "id": "organisms-populations-59",
@@ -26981,7 +27040,8 @@
           ],
           "answer": "A",
           "pageRef": "231",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Natality is the number of births added to the initial density in a given period."
         },
         {
           "id": "organisms-populations-60",
@@ -26995,7 +27055,8 @@
           ],
           "answer": "C",
           "pageRef": "231",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The logistic curve is sigmoid."
         },
         {
           "id": "organisms-populations-61",
@@ -27009,7 +27070,8 @@
           ],
           "answer": "C",
           "pageRef": "231",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Sigmoid growth is Verhulst-Pearl logistic growth."
         },
         {
           "id": "organisms-populations-62",
@@ -27023,7 +27085,8 @@
           ],
           "answer": "C",
           "pageRef": "231",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "In Nt = N0 e^(rt), r is the intrinsic rate of natural increase, not decrease."
         },
         {
           "id": "organisms-populations-63",
@@ -27037,7 +27100,8 @@
           ],
           "answer": "C",
           "pageRef": "230",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The logistic model is more realistic because resources are finite."
         },
         {
           "id": "organisms-populations-64",
@@ -27051,7 +27115,8 @@
           ],
           "answer": "A",
           "pageRef": "230",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Limited resources give a lag phase, then acceleration and deceleration, then an asymptote."
         },
         {
           "id": "organisms-populations-65",
@@ -27065,7 +27130,8 @@
           ],
           "answer": "D",
           "pageRef": "230",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The r value needs both birth rate and death rate."
         },
         {
           "id": "organisms-populations-66",
@@ -27079,7 +27145,8 @@
           ],
           "answer": "A",
           "pageRef": "231",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Human population growth is J-shaped while carrying capacity keeps rising or has not yet been reached."
         },
         {
           "id": "organisms-populations-67",
@@ -27093,7 +27160,8 @@
           ],
           "answer": "D",
           "pageRef": "232",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Pacific salmon and bamboo breed only once in a lifetime."
         },
         {
           "id": "organisms-populations-68",
@@ -27107,12 +27175,13 @@
           ],
           "answer": "B",
           "pageRef": "232",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Oysters and pelagic fishes produce a large number of small offspring."
         },
         {
           "id": "organisms-populations-69",
           "number": 69,
-          "stem": "Match the following -238, H) 1 Both the species a Amensalism benefited 2 Both the species b Mutualism get harmed 3 One species get c Pairasitism benefits 4 One is harmed d Predation other species unaffected e Competition",
+          "stem": "Match the interaction. 1 Both species benefited, 2 Both species harmed, 3 One species benefits, 4 One is harmed and the other is unaffected. Options: a Amensalism, b Mutualism, c Parasitism, d Predation, e Competition.",
           "options": [
             "1-c, 2-b, 3-a, 4-d",
             "1-b, 2-e, 3-c, d, 4-a",
@@ -27121,7 +27190,8 @@
           ],
           "answer": "B",
           "pageRef": "232",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Both benefit in mutualism, both are harmed in competition, one benefits in parasitism or predation, and one is harmed in amensalism while the other is unaffected."
         },
         {
           "id": "organisms-populations-70",
@@ -27135,7 +27205,8 @@
           ],
           "answer": "D",
           "pageRef": "233",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Prickly pear cactus spread through Australia in the early 1920s."
         },
         {
           "id": "organisms-populations-71",
@@ -27149,7 +27220,8 @@
           ],
           "answer": "A",
           "pageRef": "233",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "A cactus-feeding moth brought the prickly pear under control."
         },
         {
           "id": "organisms-populations-72",
@@ -27163,7 +27235,8 @@
           ],
           "answer": "B",
           "pageRef": "233",
-          "difficulty": "Medium"
+          "difficulty": "Medium",
+          "explanation": "Only statement B is correct. Chemical control is not based on a predator, while Penicillium and Streptomyces show amensalism."
         },
         {
           "id": "organisms-populations-73",
@@ -27177,7 +27250,8 @@
           ],
           "answer": "D",
           "pageRef": "233",
-          "difficulty": "Medium"
+          "difficulty": "Medium",
+          "explanation": "Both statements are correct: predators maintain diversity and reduce competition among prey."
         },
         {
           "id": "organisms-populations-74",
@@ -27191,7 +27265,8 @@
           ],
           "answer": "C",
           "pageRef": "233",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The starfish Pisaster is a predator."
         },
         {
           "id": "organisms-populations-75",
@@ -27205,7 +27280,8 @@
           ],
           "answer": "A",
           "pageRef": "233",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Removing the starfish allowed interspecific competition to eliminate more than 10 invertebrate species."
         },
         {
           "id": "organisms-populations-76",
@@ -27219,7 +27295,8 @@
           ],
           "answer": "D",
           "pageRef": "233",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Prey defend themselves by camouflage, distastefulness and poison."
         },
         {
           "id": "organisms-populations-77",
@@ -27233,7 +27310,8 @@
           ],
           "answer": "A",
           "pageRef": "234",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The Monarch butterfly is highly distasteful to birds."
         },
         {
           "id": "organisms-populations-78",
@@ -27247,7 +27325,8 @@
           ],
           "answer": "A",
           "pageRef": "234",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The Monarch butterfly acquires the distasteful chemical during its caterpillar stage."
         },
         {
           "id": "organisms-populations-79",
@@ -27261,7 +27340,8 @@
           ],
           "answer": "A",
           "pageRef": "234",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Camouflage means being cryptically coloured."
         },
         {
           "id": "organisms-populations-80",
@@ -27275,7 +27355,8 @@
           ],
           "answer": "C",
           "pageRef": "234",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Darwin spoke of both the struggle for existence and survival of the fittest."
         },
         {
           "id": "organisms-populations-81",
@@ -27289,7 +27370,8 @@
           ],
           "answer": "A",
           "pageRef": "234",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Darwin was convinced that interspecific competition is a potent force in organic evolution."
         },
         {
           "id": "organisms-populations-82",
@@ -27303,7 +27385,8 @@
           ],
           "answer": "C",
           "pageRef": "234",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Both statements are true: competition is common among close relatives, and unrelated species can also compete."
         },
         {
           "id": "organisms-populations-83",
@@ -27317,7 +27400,8 @@
           ],
           "answer": "B",
           "pageRef": "234",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Interference competition reduces feeding efficiency even when resources are abundant."
         },
         {
           "id": "organisms-populations-84",
@@ -27331,7 +27415,8 @@
           ],
           "answer": "D",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Exotic species become invasive mainly because the invaded land lacks their natural predators."
         },
         {
           "id": "organisms-populations-85",
@@ -27345,7 +27430,8 @@
           ],
           "answer": "A",
           "pageRef": "234",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Removing Pisaster led to the extinction of many invertebrate species."
         },
         {
           "id": "organisms-populations-86",
@@ -27359,7 +27445,8 @@
           ],
           "answer": "D",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "A dramatic expansion after a superior competitor is removed is competitive release."
         },
         {
           "id": "organisms-populations-87",
@@ -27373,7 +27460,8 @@
           ],
           "answer": "D",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Predators increase, rather than decrease, species diversity."
         },
         {
           "id": "organisms-populations-88",
@@ -27387,7 +27475,8 @@
           ],
           "answer": "C",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Balanus excluded Chthamalus by competition."
         },
         {
           "id": "organisms-populations-89",
@@ -27401,7 +27490,8 @@
           ],
           "answer": "A",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Gause stated the principle of competitive exclusion."
         },
         {
           "id": "organisms-populations-90",
@@ -27415,7 +27505,8 @@
           ],
           "answer": "C",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Competitive exclusion says two closely related species cannot occupy the same niche indefinitely for the same limiting resource."
         },
         {
           "id": "organisms-populations-91",
@@ -27429,7 +27520,8 @@
           ],
           "answer": "A",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "In resource partitioning, species divide a niche and avoid competition."
         },
         {
           "id": "organisms-populations-92",
@@ -27443,7 +27535,8 @@
           ],
           "answer": "D",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Parasites lose sense organs and the digestive system, gain suckers, and have high reproductive capacity."
         },
         {
           "id": "organisms-populations-93",
@@ -27457,7 +27550,8 @@
           ],
           "answer": "C",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The human liver fluke needs a snail and a fish as intermediate hosts."
         },
         {
           "id": "organisms-populations-94",
@@ -27471,7 +27565,8 @@
           ],
           "answer": "A",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "NCERT does not treat the mosquito as a parasite, even though the female needs a blood meal."
         },
         {
           "id": "organisms-populations-95",
@@ -27485,7 +27580,8 @@
           ],
           "answer": "B",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Ectoparasites feed on the external surface of the host."
         },
         {
           "id": "organisms-populations-96",
@@ -27499,12 +27595,13 @@
           ],
           "answer": "D",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Lice on humans and ticks on dogs are ectoparasites."
         },
         {
           "id": "organisms-populations-97",
           "number": 97,
-          "stem": "Match the following: a Marine i Brood fish parasitism b Cuscutta ii Copepods c Cattle iii Grazing egret cattle d Koel iv Parasite a b c d",
+          "stem": "Match the following. a Marine fish, b Cuscuta, c Cattle egret, d Koel, with i Brood parasitism, ii Copepods, iii Grazing cattle, iv Parasite.",
           "options": [
             "ii iv iii i",
             "iii iv i ii",
@@ -27513,7 +27610,8 @@
           ],
           "answer": "A",
           "pageRef": "235",
-          "difficulty": "Medium"
+          "difficulty": "Medium",
+          "explanation": "Marine fish match copepods, Cuscuta is a parasite, cattle egret matches grazing cattle, and koel shows brood parasitism."
         },
         {
           "id": "organisms-populations-98",
@@ -27527,7 +27625,8 @@
           ],
           "answer": "A",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Endoparasites live inside the host body."
         },
         {
           "id": "organisms-populations-99",
@@ -27541,7 +27640,8 @@
           ],
           "answer": "C",
           "pageRef": "235",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Endoparasite life cycles are complex because of extreme specialisation."
         },
         {
           "id": "organisms-populations-100",
@@ -27555,7 +27655,8 @@
           ],
           "answer": "B",
           "pageRef": "236",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Lichens are a mutualistic association, not commensalism."
         },
         {
           "id": "organisms-populations-101",
@@ -27569,7 +27670,8 @@
           ],
           "answer": "C",
           "pageRef": "236",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "An orchid on a mango branch is an epiphyte."
         },
         {
           "id": "organisms-populations-102",
@@ -27583,7 +27685,8 @@
           ],
           "answer": "D",
           "pageRef": "237",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Lichens are a mutualism between a fungus and an alga or a cyanobacterium."
         },
         {
           "id": "organisms-populations-103",
@@ -27597,7 +27700,8 @@
           ],
           "answer": "A",
           "pageRef": "237",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Mycorrhiza is an association between fungi and the roots of higher plants."
         },
         {
           "id": "organisms-populations-104",
@@ -27611,7 +27715,8 @@
           ],
           "answer": "C",
           "pageRef": "237",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "MacArthur showed that five warbler species co-existed by behavioural differences."
         },
         {
           "id": "organisms-populations-105",
@@ -27623,9 +27728,10 @@
             "A is correct B is wrong",
             "A is wrong and B is correct"
           ],
-          "answer": "D",
+          "answer": "B",
           "pageRef": "237",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Both statements are wrong. The fig is not used only for oviposition, and the wasp-fig relation is mutualism, not commensalism."
         },
         {
           "id": "organisms-populations-106",
@@ -27639,7 +27745,8 @@
           ],
           "answer": "C",
           "pageRef": "238",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The Mediterranean orchid uses sexual deceit to get pollinated by a bee."
         },
         {
           "id": "organisms-populations-107",
@@ -27653,7 +27760,8 @@
           ],
           "answer": "B",
           "pageRef": "238",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "Pseudocopulation occurs between Ophrys and bees."
         },
         {
           "id": "organisms-populations-108",
@@ -27667,7 +27775,8 @@
           ],
           "answer": "C",
           "pageRef": "238",
-          "difficulty": "Easy"
+          "difficulty": "Easy",
+          "explanation": "The orchid co-evolves with the female bee so the petal still resembles her."
         }
       ]
     },

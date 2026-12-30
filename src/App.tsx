@@ -5,6 +5,7 @@ import { BotanyPage } from './pages/Botany'
 import { PracticePage } from './pages/Practice'
 import { PhysicsPage } from './pages/Physics'
 import { PhysicsChapterPage } from './pages/PhysicsChapter'
+import { EcologyPage } from './pages/Ecology'
 import { MockPage } from './pages/Mock'
 import { FlashcardsPage } from './pages/Flashcards'
 import { BookmarksPage } from './pages/Bookmarks'
@@ -23,6 +24,8 @@ export default function App() {
         <Route path="/practice/:chapterId" element={<PracticePage />} />
         <Route path="/physics" element={<PhysicsPage />} />
         <Route path="/physics/:chapterId" element={<PhysicsChapterPage />} />
+        <Route path="/ecology" element={<EcologyPage />} />
+        <Route path="/ecology/:chapterId" element={<PhysicsChapterPage subject="ecology" />} />
         <Route path="/mock" element={<MockPage />} />
         <Route path="/flashcards" element={<FlashcardsPage />} />
         <Route path="/bookmarks" element={<BookmarksPage />} />

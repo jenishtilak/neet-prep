@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { staticOnly } from '../lib/assets'
-import { loadBotany, loadPhysics } from '../lib/data'
+import { loadBotany, loadEcology, loadPhysics } from '../lib/data'
 import { dateKey } from '../lib/dates'
 import { useProgress } from '../lib/progress'
 import { chapterHeatmap, lastThirtyDays, streakStats, weakestChapters } from '../lib/stats'
@@ -11,20 +11,25 @@ export function ProgressPage() {
   const { state, reset } = useProgress()
   const [botany, setBotany] = useState<BotanyBank | null>(null)
   const [physics, setPhysics] = useState<PhysicsBank | null>(null)
+  const [ecology, setEcology] = useState<PhysicsBank | null>(null)
 
   useEffect(() => {
-    Promise.all([loadBotany(), loadPhysics()]).then(([b, p]) => {
+    Promise.all([loadBotany(), loadPhysics(), loadEcology()]).then(([b, p, e]) => {
       setBotany(b)
       setPhysics(p)
+      setEcology(e)
     })
   }, [])
 
-  if (!botany || !physics) return <p className="text-muted">Loading progress…</p>
+  if (!botany || !physics || !ecology) return <p className="text-muted">Loading progress…</p>
 
   const attempts = Object.values(state.attempts)
   const correct = attempts.filter((item) => item.correct).length
   const accuracy = attempts.length ? Math.round((correct / attempts.length) * 100) : 0
   const pagesRead = Object.values(state.notesRead).reduce((sum, pages) => sum + pages.length, 0)
+  const notePages =
+    physics.chapters.reduce((sum, chapter) => sum + chapter.pages, 0) +
+    ecology.chapters.reduce((sum, chapter) => sum + chapter.pages, 0)
 
   return (
     <div className="space-y-6">
@@ -49,7 +54,7 @@ export function ProgressPage() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Attempted" value={String(attempts.length)} />
         <Stat label="Accuracy" value={`${accuracy}%`} />
-        <Stat label="Note pages opened" value={`${pagesRead} / 100`} />
+        <Stat label="Note pages opened" value={`${pagesRead} / ${notePages}`} />
         <Stat label="Flashcards known" value={String(state.flashKnown.length)} />
       </div>
       <StudyTracker />
@@ -87,6 +92,24 @@ export function ProgressPage() {
             return (
               <div key={chapter.id} className="flex justify-between text-sm">
                 <span>{chapter.title}</span>
+                <span className="text-muted">
+                  {read}/{chapter.pages} pages
+                </span>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+      <section className="rounded-3xl border border-line bg-card p-5">
+        <h2 className="font-serif text-2xl">Ecology notes</h2>
+        <div className="mt-4 space-y-3">
+          {ecology.chapters.map((chapter) => {
+            const read = state.notesRead[chapter.id]?.length ?? 0
+            return (
+              <div key={chapter.id} className="flex justify-between text-sm">
+                <Link to={`/ecology/${chapter.id}`} className="text-leaf">
+                  {chapter.title}
+                </Link>
                 <span className="text-muted">
                   {read}/{chapter.pages} pages
                 </span>
