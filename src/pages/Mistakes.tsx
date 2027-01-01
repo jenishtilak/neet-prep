@@ -35,7 +35,7 @@ export function MistakesPage() {
         </p>
       </header>
       <div className="flex flex-wrap gap-2">
-        <Link to="/review?mode=due" className="neet-tap inline-flex items-center rounded-full bg-leaf px-4 py-2 text-paper">
+        <Link to="/review?mode=due" className="neet-tap inline-flex items-center rounded-full bg-leaf px-4 py-2 text-white">
           Due for review · {due.length}
         </Link>
         <Link to="/review?mode=all" className="neet-tap inline-flex items-center rounded-full border border-line bg-card px-4 py-2">

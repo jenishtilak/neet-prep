@@ -94,7 +94,7 @@ export function PhysicsChapterPage({ subject = 'physics' }: { subject?: 'physics
           <button
             key={id}
             onClick={() => setTab(id)}
-            className={`neet-tap rounded-full px-4 py-2 text-sm ${tab === id ? 'bg-leaf text-paper' : 'border border-line bg-card'}`}
+            className={`neet-tap rounded-full px-4 py-2 text-sm ${tab === id ? 'bg-leaf text-white' : 'border border-line bg-card'}`}
           >
             {label}
           </button>

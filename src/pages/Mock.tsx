@@ -186,7 +186,7 @@ export function MockPage() {
         <button
           disabled={!pool.length}
           onClick={start}
-          className="neet-tap rounded-full bg-leaf px-5 py-2.5 text-paper disabled:opacity-40"
+          className="neet-tap rounded-full bg-leaf px-5 py-2.5 text-white disabled:opacity-40"
         >
           Start mock · {Math.min(count, pool.length)} questions
         </button>
@@ -205,7 +205,7 @@ export function MockPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h1 className="font-serif text-3xl">Mock test</h1>
-            <p className="rounded-full bg-ink px-4 py-2 font-semibold text-paper">
+            <p className="rounded-full bg-ink px-4 py-2 font-semibold text-white">
               {mm}:{ss}
             </p>
           </div>
@@ -262,11 +262,11 @@ export function MockPage() {
               Clear
             </button>
             {index < paper.length - 1 ? (
-              <button onClick={() => setIndex(index + 1)} className="neet-tap rounded-full bg-leaf px-4 py-2 text-paper">
+              <button onClick={() => setIndex(index + 1)} className="neet-tap rounded-full bg-leaf px-4 py-2 text-white">
                 Next
               </button>
             ) : (
-              <button onClick={finish} className="neet-tap rounded-full bg-saffron px-4 py-2 text-paper">
+              <button onClick={finish} className="neet-tap rounded-full bg-saffron px-4 py-2 text-white">
                 Submit
               </button>
             )}
@@ -280,14 +280,14 @@ export function MockPage() {
                 key={item.id}
                 onClick={() => setIndex(itemIndex)}
                 className={`min-h-11 rounded-lg text-xs ${
-                  answers[item.id] ? 'bg-leaf text-paper' : 'bg-paper'
+                  answers[item.id] ? 'bg-leaf text-white' : 'bg-paper'
                 } ${itemIndex === index ? 'ring-2 ring-saffron' : ''}`}
               >
                 {itemIndex + 1}
               </button>
             ))}
           </div>
-          <button onClick={finish} className="neet-tap mt-4 w-full rounded-full bg-saffron px-4 py-2 text-paper">
+          <button onClick={finish} className="neet-tap mt-4 w-full rounded-full bg-saffron px-4 py-2 text-white">
             Submit test
           </button>
         </aside>
@@ -323,7 +323,7 @@ export function MockPage() {
           )
         })}
       </div>
-      <button onClick={() => setPhase('setup')} className="neet-tap rounded-full bg-leaf px-5 py-2.5 text-paper">
+      <button onClick={() => setPhase('setup')} className="neet-tap rounded-full bg-leaf px-5 py-2.5 text-white">
         New mock
       </button>
     </div>

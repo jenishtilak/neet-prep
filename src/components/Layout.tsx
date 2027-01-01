@@ -1,41 +1,36 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import {
-  BookOpen,
-  Bookmark,
-  ClipboardList,
-  Layers,
-  LineChart,
-  NotebookPen,
-  Search,
-  Sparkles,
-  Timer,
-} from 'lucide-react'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { BookOpen, House, LineChart, NotebookPen, Search, Timer } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useProgress } from '../lib/progress'
 
-const links = [
-  { to: '/', label: 'Home', icon: Sparkles },
-  { to: '/botany', label: 'Botany', icon: BookOpen },
-  { to: '/physics', label: 'Physics', icon: Layers },
-  { to: '/ecology', label: 'Ecology', icon: BookOpen },
-  { to: '/sprint', label: 'Sprint', icon: Timer },
-  { to: '/mistakes', label: 'Mistakes', icon: NotebookPen },
-  { to: '/mock', label: 'Mock', icon: ClipboardList },
-  { to: '/flashcards', label: 'Cards', icon: Layers },
-  { to: '/bookmarks', label: 'Saved', icon: Bookmark },
-  { to: '/progress', label: 'Progress', icon: LineChart },
+const desktopLinks = [
+  { to: '/', label: 'Home' },
+  { to: '/botany', label: 'Practice' },
+  { to: '/sprint', label: 'Sprint' },
+  { to: '/physics', label: 'Notes' },
+  { to: '/ecology', label: 'Ecology' },
+  { to: '/mistakes', label: 'Mistakes' },
+  { to: '/mock', label: 'Mock' },
+  { to: '/flashcards', label: 'Flashcards' },
+  { to: '/bookmarks', label: 'Bookmarks' },
+  { to: '/progress', label: 'Progress' },
 ]
 
-const mobileLinks = links.filter((link) => ['/', '/botany', '/sprint', '/mistakes', '/progress'].includes(link.to))
+const mobileLinks = [
+  { to: '/', label: 'Home', icon: House, match: (path: string) => path === '/' },
+  { to: '/botany', label: 'Practice', icon: NotebookPen, match: (path: string) => path.startsWith('/botany') || path.startsWith('/practice') },
+  { to: '/sprint', label: 'Sprint', icon: Timer, match: (path: string) => path.startsWith('/sprint') },
+  { to: '/physics', label: 'Notes', icon: BookOpen, match: (path: string) => path.startsWith('/physics') || path.startsWith('/ecology') },
+  { to: '/progress', label: 'Progress', icon: LineChart, match: (path: string) => path.startsWith('/progress') },
+]
 
 export function Layout() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [query, setQuery] = useState('')
   const [refreshing, setRefreshing] = useState(false)
-  const [moreOpen, setMoreOpen] = useState(false)
-  const sheetStart = useRef<number | null>(null)
   const pullStart = useRef<number | null>(null)
-  const { syncStatus, simulated, viewerName, signOut } = useProgress()
+  const { signOut } = useProgress()
 
   function onSearch(event: FormEvent) {
     event.preventDefault()
@@ -95,35 +90,19 @@ export function Layout() {
     }
   }, [])
 
-  const status =
-    syncStatus === 'saved'
-      ? simulated
-        ? 'Saved for the local preview viewer'
-        : viewerName
-          ? `Saved for ${viewerName}`
-          : 'Saved to your account'
-      : syncStatus === 'saving'
-        ? 'Saving…'
-        : syncStatus === 'offline'
-          ? 'Saved on this device'
-          : 'Loading progress…'
-
   return (
-    <div className="min-h-svh pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
-      <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/90 pt-[env(safe-area-inset-top)] backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-2 md:py-3">
-          <NavLink to="/" className="flex min-h-11 items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-leaf text-lg font-serif text-paper">N</span>
-            <span>
-              <span className="block font-serif text-xl leading-none">NEET Prep</span>
-              <span className="text-xs text-muted">{refreshing ? 'Refreshing…' : status}</span>
-            </span>
+    <div className="min-h-svh pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <header className="sticky top-0 z-30 border-b border-line bg-card/95 pt-[env(safe-area-inset-top)] backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
+          <NavLink to="/" className="flex min-h-12 items-center gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-leaf text-lg font-bold text-white">N</span>
+            <span className="text-lg font-bold text-ink">NEET Prep</span>
           </NavLink>
           <form onSubmit={onSearch} className="order-3 flex w-full min-w-0 items-center gap-2 md:order-none md:ml-auto md:w-auto md:flex-1 md:max-w-sm">
             <label className="sr-only" htmlFor="global-search">
               Search
             </label>
-            <div className="flex min-h-11 w-full items-center gap-2 rounded-full border border-line bg-card px-3">
+            <div className="flex min-h-12 w-full items-center gap-2 rounded-xl border border-line bg-paper px-3">
               <Search className="h-4 w-4 text-muted" />
               <input
                 id="global-search"
@@ -135,105 +114,56 @@ export function Layout() {
             </div>
           </form>
           {signOut && (
-            <button type="button" onClick={signOut} className="ml-auto min-h-11 rounded-full px-3 text-sm text-ink md:ml-0">
+            <button type="button" onClick={signOut} className="neet-tap ml-auto rounded-xl px-3 text-sm text-ink md:ml-0">
               Sign out
             </button>
           )}
         </div>
-        <nav className="mx-auto hidden max-w-6xl flex-wrap gap-1 px-3 pb-2 md:flex" aria-label="Main">
-          {links.map((link) => {
-            const Icon = link.icon
-            return (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                end={link.to === '/'}
-                className={({ isActive }) =>
-                  `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm ${
-                    isActive ? 'bg-leaf text-paper' : 'text-ink hover:bg-card'
-                  }`
-                }
-              >
-                <Icon className="h-4 w-4" />
-                {link.label}
-              </NavLink>
-            )
-          })}
+        {refreshing && <p className="px-4 pb-2 text-xs text-muted">Refreshing…</p>}
+        <nav className="mx-auto hidden max-w-6xl flex-wrap gap-1 px-3 pb-3 md:flex" aria-label="Main">
+          {desktopLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === '/'}
+              className={({ isActive }) =>
+                `flex min-h-12 shrink-0 items-center rounded-xl px-3 text-sm font-semibold ${
+                  isActive ? 'bg-leaf text-white' : 'text-ink hover:bg-paper'
+                }`
+              }
+            >
+              {link.label}
+            </NavLink>
+          ))}
         </nav>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-5">
         <Outlet />
       </main>
       <nav
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label="Main sections"
       >
-        <div className="grid grid-cols-6">
+        <div className="grid h-[72px] grid-cols-5">
           {mobileLinks.map((link) => {
             const Icon = link.icon
+            const active = link.match(location.pathname)
             return (
               <NavLink
                 key={link.to}
                 to={link.to}
                 end={link.to === '/'}
-                className={({ isActive }) =>
-                  `flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] ${
-                    isActive ? 'text-leaf' : 'text-muted'
-                  }`
-                }
+                className="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold"
               >
-                <Icon className="h-5 w-5" />
-                {link.label}
+                <span className={`grid h-8 w-12 place-items-center rounded-full ${active ? 'bg-[#ecfdf5] text-leaf' : 'text-muted'}`}>
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className={active ? 'text-leaf' : 'text-muted'}>{link.label}</span>
               </NavLink>
             )
           })}
-          <button
-            type="button"
-            className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] text-muted"
-            aria-label="More sections"
-            aria-expanded={moreOpen}
-            onClick={() => setMoreOpen(true)}
-          >
-            <Layers className="h-5 w-5" />
-            More
-          </button>
         </div>
       </nav>
-      {moreOpen && (
-        <div className="fixed inset-0 z-40 bg-ink/40 md:hidden" onClick={() => setMoreOpen(false)}>
-          <div
-            role="dialog"
-            aria-label="More sections"
-            className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-card px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3"
-            onClick={(event) => event.stopPropagation()}
-            onTouchStart={(event) => {
-              sheetStart.current = event.touches[0]?.clientY ?? null
-            }}
-            onTouchEnd={(event) => {
-              if (sheetStart.current == null) return
-              const dy = (event.changedTouches[0]?.clientY ?? 0) - sheetStart.current
-              sheetStart.current = null
-              if (dy > 48) setMoreOpen(false)
-            }}
-          >
-            <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-line" />
-            <div className="grid grid-cols-2 gap-2">
-              {links
-                .filter((link) => !mobileLinks.includes(link))
-                .map((link) => (
-                  <NavLink
-                    key={link.to}
-                    to={link.to}
-                    onClick={() => setMoreOpen(false)}
-                    className="flex min-h-12 items-center rounded-2xl border border-line px-3 text-sm"
-                  >
-                    {link.label === 'Cards' ? 'Flashcards' : link.label === 'Saved' ? 'Bookmarks' : link.label}
-                  </NavLink>
-                ))}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   )
 }

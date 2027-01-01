@@ -111,13 +111,11 @@ export function ReviewPage() {
           {question.options.map((option, optionIndex) => {
             const letter = LETTERS[optionIndex]
             const revealed = chosen != null
-            let tone = 'border-line bg-paper'
-            if (revealed && letter === question.answer) tone = 'border-leaf bg-leaf/10'
-            else if (revealed && letter === chosen) tone = 'border-clay bg-clay/10'
+            const stateClass = revealed && letter === question.answer ? 'is-correct' : revealed && letter === chosen ? 'is-wrong' : ''
             return (
-              <button key={letter} onClick={() => select(letter)} className={`min-h-14 rounded-2xl border px-4 py-3 text-left text-base ${tone}`}>
-                <span className="mr-2 font-semibold">{letter}.</span>
-                {option}
+              <button key={letter} onClick={() => select(letter)} className={`neet-option ${stateClass}`}>
+                <span className="neet-option-letter">{letter}</span>
+                <span className="neet-option-text">{option}</span>
               </button>
             )
           })}
@@ -138,7 +136,7 @@ export function ReviewPage() {
           setChosen(null)
           started.current = Date.now()
         }}
-        className="min-h-11 rounded-full bg-leaf px-5 py-2 text-paper disabled:opacity-40"
+        className="min-h-11 rounded-full bg-leaf px-5 py-2 text-white disabled:opacity-40"
       >
         {index + 1 === questions.length ? 'Finish' : 'Next'}
       </button>

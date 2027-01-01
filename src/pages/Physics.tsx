@@ -17,8 +17,11 @@ export function PhysicsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-sm uppercase tracking-[0.16em] text-saffron">Physics</p>
+        <p className="text-sm uppercase tracking-[0.16em] text-saffron">Notes</p>
         <h1 className="font-serif text-4xl">Handwritten notes, formulas and diagrams</h1>
+        <Link to="/ecology" className="neet-btn neet-btn-secondary mt-3">
+          Open Ecology notes
+        </Link>
         <p className="mt-2 max-w-2xl text-muted">
           All 9 Physics packs and 100 original pages are here. Read the structured notes, then open the
           handwritten viewer for every diagram and derivation.

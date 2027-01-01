@@ -43,7 +43,7 @@ export function BookmarksPage() {
             <div className="mt-3 flex gap-2">
               <Link
                 to={`/practice/${question.chapterId}?q=${question.id}`}
-                className="neet-tap inline-flex items-center rounded-full bg-leaf px-3 py-1.5 text-sm text-paper"
+                className="neet-tap inline-flex items-center rounded-full bg-leaf px-3 py-1.5 text-sm text-white"
               >
                 Open
               </Link>
