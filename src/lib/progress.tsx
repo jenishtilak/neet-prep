@@ -13,6 +13,7 @@ import {
   setGoal,
   toggleBookmark,
   toggleFlashKnown,
+  touchSession,
 } from './storage'
 import { staticOnly, studyBuddyAuth } from './assets'
 import { loadNeetProgress, NEET_SESSION_KEY, saveNeetProgress } from './studyBuddy'
@@ -97,6 +98,13 @@ export function ProgressProvider({
           }
           ready.current = true
           if (remote) setSyncStatus('saved')
+          setState((current) => {
+            const next = touchSession(current)
+            latest.current = next
+            saveProgress(next)
+            sync(next)
+            return next
+          })
         })
         .catch(() => {
           if (cancelled) return
@@ -110,6 +118,12 @@ export function ProgressProvider({
     if (staticOnly) {
       ready.current = true
       setSyncStatus('offline')
+      setState((current) => {
+        const next = touchSession(current)
+        latest.current = next
+        saveProgress(next)
+        return next
+      })
       return
     }
     fetch('/api/progress')
@@ -140,11 +154,24 @@ export function ProgressProvider({
         }
         ready.current = true
         setSyncStatus('saved')
+        setState((current) => {
+          const next = touchSession(current)
+          latest.current = next
+          saveProgress(next)
+          sync(next)
+          return next
+        })
       })
       .catch(() => {
         if (cancelled) return
         ready.current = true
         setSyncStatus('offline')
+        setState((current) => {
+          const next = touchSession(current)
+          latest.current = next
+          saveProgress(next)
+          return next
+        })
       })
     return () => {
       cancelled = true

@@ -10,10 +10,15 @@ import {
   sessionStillAllowed,
   signInAdmin,
   signInStudent,
+  loadNeetProgressRecord,
+  NeetProgressDenied,
   type StudyBuddySession,
 } from '../lib/studyBuddy'
 import { setProgressOwner } from '../lib/storage'
 import { ProgressProvider } from '../lib/progress'
+import { loadBotany, loadEcology, loadPhysics } from '../lib/data'
+import { StudentAnalytics } from './StudentAnalytics'
+import type { BotanyBank, PhysicsBank, ProgressState } from '../lib/types'
 
 export function StudyBuddyGate({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<StudyBuddySession | null>(() => {
@@ -288,18 +293,50 @@ function NeetAdminBar({ onSignOut }: { onSignOut: () => void }) {
   const [enabled, setEnabled] = useState(true)
   const [status, setStatus] = useState('Loading the NEET access record…')
   const [saving, setSaving] = useState(false)
+  const [analytics, setAnalytics] = useState<'loading' | 'none' | 'blocked' | 'ready'>('loading')
+  const [studentName, setStudentName] = useState('Student')
+  const [progress, setProgress] = useState<ProgressState | null>(null)
+  const [updatedAt, setUpdatedAt] = useState<number | null>(null)
+  const [banks, setBanks] = useState<{ botany: BotanyBank; physics: PhysicsBank; ecology: PhysicsBank } | null>(null)
+  const [analyticsError, setAnalyticsError] = useState('')
 
   useEffect(() => {
     loadNeetAccess()
-      .then((record) => {
+      .then(async (record) => {
         if (!record) {
           setStatus('No NEET student is set yet.')
+          setAnalytics('none')
           return
         }
         setEnabled(record.enabled)
+        setStudentName(record.name || 'Student')
         setStatus(record.enabled ? 'NEET access is enabled.' : 'NEET access is disabled.')
+        try {
+          const [loaded, botany, physics, ecology] = await Promise.all([
+            loadNeetProgressRecord(record.dataId),
+            loadBotany(),
+            loadPhysics(),
+            loadEcology(),
+          ])
+          setBanks({ botany, physics, ecology })
+          setProgress(loaded?.state ?? null)
+          setUpdatedAt(loaded?.updatedAt ?? null)
+          setAnalytics('ready')
+        } catch (err) {
+          setAnalytics('blocked')
+          setAnalyticsError(
+            err instanceof NeetProgressDenied
+              ? 'Student progress cannot be read until the updated Firestore rules are published.'
+              : err instanceof Error
+                ? err.message
+                : 'Could not load student progress.',
+          )
+        }
       })
-      .catch(() => setStatus('Could not read NEET access. Publish the Firestore rules and enable Anonymous Auth first.'))
+      .catch(() => {
+        setStatus('Could not read NEET access. Publish the Firestore rules and enable Anonymous Auth first.')
+        setAnalytics('blocked')
+      })
   }, [])
 
   async function onSave(event: FormEvent) {
@@ -317,11 +354,45 @@ function NeetAdminBar({ onSignOut }: { onSignOut: () => void }) {
   }
 
   return (
-    <main className="mx-auto flex min-h-svh max-w-md flex-col justify-center px-4">
-      <form onSubmit={onSave} className="rounded-[2rem] border border-line bg-card p-6 shadow-sm">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-saffron">Admin</p>
-        <h1 className="mt-2 font-serif text-4xl">NEET access</h1>
-        <p className="mt-2 text-sm text-muted">{status}</p>
+    <main className="mx-auto min-h-svh max-w-6xl px-4 py-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.5rem+env(safe-area-inset-top))]">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted">{status}</p>
+        <button type="button" onClick={onSignOut} className="neet-tap rounded-full border border-line px-4 py-2">
+          Sign out
+        </button>
+      </div>
+      {analytics === 'loading' && <p className="text-muted">Loading student analytics…</p>}
+      {analytics === 'none' && (
+        <section className="rounded-[2rem] border border-line bg-card p-6">
+          <h1 className="font-serif text-4xl">Student analytics</h1>
+          <p className="mt-3 text-muted">No student set up yet.</p>
+        </section>
+      )}
+      {analytics === 'blocked' && (
+        <section className="rounded-[2rem] border border-line bg-card p-6">
+          <h1 className="font-serif text-4xl">Student analytics</h1>
+          <p className="mt-3 text-clay">{analyticsError || 'Could not load student progress.'}</p>
+        </section>
+      )}
+      {analytics === 'ready' && banks && progress && (
+        <StudentAnalytics
+          state={progress}
+          botany={banks.botany}
+          physics={banks.physics}
+          ecology={banks.ecology}
+          studentName={studentName}
+          updatedAt={updatedAt}
+        />
+      )}
+      {analytics === 'ready' && banks && !progress && (
+        <section className="rounded-[2rem] border border-line bg-card p-6">
+          <h1 className="font-serif text-4xl">Student analytics</h1>
+          <p className="mt-3 text-muted">This student has not saved any progress yet.</p>
+        </section>
+      )}
+      <form onSubmit={onSave} className="mt-6 rounded-[2rem] border border-line bg-card p-6 shadow-sm">
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-saffron">Access</p>
+        <h2 className="mt-2 font-serif text-3xl">NEET access</h2>
         <label className="mt-4 block text-sm font-semibold" htmlFor="neet-student-passcode">
           New passcode
         </label>
@@ -341,9 +412,6 @@ function NeetAdminBar({ onSignOut }: { onSignOut: () => void }) {
         </label>
         <button type="submit" disabled={saving} className="mt-4 w-full rounded-full bg-leaf px-4 py-3 text-paper disabled:opacity-60">
           {saving ? 'Saving…' : 'Save access'}
-        </button>
-        <button type="button" onClick={onSignOut} className="neet-tap mt-3 w-full rounded-full border border-line px-4 py-2">
-          Sign out
         </button>
       </form>
     </main>

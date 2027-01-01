@@ -213,13 +213,24 @@ export class NeetProgressDenied extends Error {
 }
 
 export async function loadNeetProgress(dataId: string): Promise<ProgressState | null> {
+  const record = await loadNeetProgressRecord(dataId)
+  return record?.state ?? null
+}
+
+export async function loadNeetProgressRecord(
+  dataId: string,
+): Promise<{ state: ProgressState; updatedAt: number | null } | null> {
   try {
     await ensureAnonymous()
     const snap = await getDoc(doc(firestore(), 'neetProgress', dataId))
     if (!snap.exists()) return null
     const payload = snap.data().payload
     if (typeof payload !== 'string') return null
-    return normalizeProgress(JSON.parse(payload) as Partial<ProgressState>)
+    const updatedAt = snap.data().updatedAt
+    return {
+      state: normalizeProgress(JSON.parse(payload) as Partial<ProgressState>),
+      updatedAt: typeof updatedAt === 'number' ? updatedAt : null,
+    }
   } catch (error) {
     if (isDenied(error)) throw new NeetProgressDenied()
     throw error

@@ -81,7 +81,13 @@ service cloud.firestore {
     }
 
     match /neetProgress/{studentId} {
-      allow read, write: if isStudent(studentId);
+      allow read: if isStudent(studentId)
+        || (
+          isAdmin()
+          && exists(/databases/$(database)/documents/neetAccess/allowed)
+          && studentId == get(/databases/$(database)/documents/neetAccess/allowed).data.progressId
+        );
+      allow write: if isStudent(studentId);
     }
   }
 }

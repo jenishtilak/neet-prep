@@ -1,5 +1,5 @@
 import { addDays, dateKey } from './dates'
-import type { Choice, DayActivity, Mistake, MockResult, ProgressState, SprintState } from './types'
+import type { Choice, DayActivity, Mistake, MockResult, ProgressState, SprintState, StudySession } from './types'
 
 const KEY = 'neet-prep-progress-v1'
 
@@ -42,7 +42,21 @@ export function normalizeProgress(parsed: Partial<ProgressState> | null | undefi
     daily: parsed.daily ?? {},
     goal: parsed.goal && parsed.goal > 0 ? parsed.goal : 20,
     sprint: parsed.sprint ?? null,
+    lastActiveAt: typeof parsed.lastActiveAt === 'number' ? parsed.lastActiveAt : undefined,
+    sessions: Array.isArray(parsed.sessions) ? parsed.sessions.filter(isSession).slice(0, 10) : undefined,
   }
+}
+
+function isSession(value: unknown): value is StudySession {
+  if (!value || typeof value !== 'object') return false
+  const session = value as StudySession
+  return (
+    typeof session.id === 'string' &&
+    typeof session.startedAt === 'number' &&
+    typeof session.lastAt === 'number' &&
+    typeof session.questions === 'number' &&
+    typeof session.minutes === 'number'
+  )
 }
 
 export function loadProgress(): ProgressState {
@@ -71,8 +85,44 @@ function bumpDay(state: ProgressState, patch: Partial<DayActivity>): ProgressSta
         minutes: current.minutes + (patch.minutes ?? 0),
         notes: current.notes + (patch.notes ?? 0),
         flashcards: current.flashcards + (patch.flashcards ?? 0),
+        ...(typeof current.correct === 'number' || typeof patch.correct === 'number'
+          ? { correct: (current.correct ?? 0) + (patch.correct ?? 0) }
+          : {}),
       },
     },
+    lastActiveAt: Date.now(),
+  }
+}
+
+const SESSION_GAP_MS = 30 * 60 * 1000
+
+export function touchSession(
+  state: ProgressState,
+  patch: { questions?: number; minutes?: number } = {},
+  now = Date.now(),
+): ProgressState {
+  const sessions = [...(state.sessions ?? [])]
+  const current = sessions[0]
+  const resume = current && now - current.lastAt <= SESSION_GAP_MS
+  const nextSession: StudySession = resume
+    ? {
+        ...current,
+        lastAt: now,
+        questions: current.questions + (patch.questions ?? 0),
+        minutes: current.minutes + (patch.minutes ?? 0),
+      }
+    : {
+        id: `session-${now}`,
+        startedAt: now,
+        lastAt: now,
+        questions: patch.questions ?? 0,
+        minutes: patch.minutes ?? 0,
+      }
+  const rest = resume ? sessions.slice(1) : sessions
+  return {
+    ...state,
+    lastActiveAt: now,
+    sessions: [nextSession, ...rest].slice(0, 10),
   }
 }
 
@@ -115,14 +165,15 @@ export function recordAttempt(
   correct: boolean,
   meta?: { chapterId?: string; timeMs?: number; source?: AttemptSource },
 ): ProgressState {
-  const chapterId = meta?.chapterId ?? state.attempts[id]?.chapterId ?? id.replace(/-\d+$/, '')
-  const nextMistake = scheduleMistake(state.mistakes[id], id, chapterId, correct)
-  const mistakes = { ...state.mistakes }
+  const prepared = backfillTodayAccuracy(state)
+  const chapterId = meta?.chapterId ?? prepared.attempts[id]?.chapterId ?? id.replace(/-\d+$/, '')
+  const nextMistake = scheduleMistake(prepared.mistakes[id], id, chapterId, correct)
+  const mistakes = { ...prepared.mistakes }
   if (nextMistake) mistakes[id] = nextMistake
   const withAttempt: ProgressState = {
-    ...state,
+    ...prepared,
     attempts: {
-      ...state.attempts,
+      ...prepared.attempts,
       [id]: {
         chosen,
         correct,
@@ -134,7 +185,20 @@ export function recordAttempt(
     },
     mistakes,
   }
-  return bumpDay(withAttempt, { questions: 1 })
+  return touchSession(bumpDay(withAttempt, { questions: 1, correct: correct ? 1 : 0 }), { questions: 1 })
+}
+
+function backfillTodayAccuracy(state: ProgressState): ProgressState {
+  const key = dateKey()
+  const day = state.daily[key]
+  if (!day || typeof day.correct === 'number') return state
+  const correct = Object.values(state.attempts).filter(
+    (attempt) => attempt.correct && dateKey(new Date(attempt.at)) === key,
+  ).length
+  return {
+    ...state,
+    daily: { ...state.daily, [key]: { ...day, correct } },
+  }
 }
 
 type AttemptSource = NonNullable<ProgressState['attempts'][string]['source']>
@@ -147,7 +211,7 @@ export function markNotePage(state: ProgressState, chapterId: string, page: numb
     ...state,
     notesRead: { ...state.notesRead, [chapterId]: [...current].sort((a, b) => a - b) },
   }
-  return already ? next : bumpDay(next, { notes: 1 })
+  return already ? touchSession(next) : touchSession(bumpDay(next, { notes: 1 }))
 }
 
 export function toggleFlashKnown(state: ProgressState, id: string): ProgressState {
@@ -159,11 +223,11 @@ export function toggleFlashKnown(state: ProgressState, id: string): ProgressStat
 }
 
 export function noteFlashcard(state: ProgressState): ProgressState {
-  return bumpDay(state, { flashcards: 1 })
+  return touchSession(bumpDay(state, { flashcards: 1 }))
 }
 
 export function addStudyMinute(state: ProgressState): ProgressState {
-  return bumpDay(state, { minutes: 1 })
+  return touchSession(bumpDay(state, { minutes: 1 }), { minutes: 1 })
 }
 
 export function setGoal(state: ProgressState, goal: number): ProgressState {
