@@ -76,7 +76,7 @@ export function StudentAnalytics({
                 key={count}
                 type="button"
                 onClick={() => setRange(count)}
-                className={`neet-tap rounded-full px-4 py-2 text-sm ${range === count ? 'bg-leaf text-paper' : 'border border-line'}`}
+                className={`neet-tap rounded-full px-4 py-2 text-sm ${range === count ? 'bg-leaf text-white' : 'border border-line'}`}
               >
                 {count} days
               </button>

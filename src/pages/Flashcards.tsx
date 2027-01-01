@@ -115,7 +115,7 @@ export function FlashcardsPage() {
             key={item}
             onClick={() => setSubject(item)}
             className={`neet-tap rounded-full px-4 py-2 text-sm ${
-              subject === item ? 'bg-leaf text-paper' : 'border border-line bg-card'
+              subject === item ? 'bg-leaf text-white' : 'border border-line bg-card'
             }`}
           >
             {item}
@@ -145,14 +145,14 @@ export function FlashcardsPage() {
         </button>
         <button
           onClick={() => card.id && knowFlash(card.id)}
-          className={`min-h-11 rounded-full px-4 py-2 ${known ? 'bg-leaf text-paper' : 'border border-line'}`}
+          className={`min-h-11 rounded-full px-4 py-2 ${known ? 'bg-leaf text-white' : 'border border-line'}`}
         >
           {known ? 'Known' : 'Mark known'}
         </button>
         <button
           disabled={index >= deck.length - 1}
           onClick={() => go(index + 1)}
-          className="min-h-11 rounded-full bg-leaf px-4 py-2 text-paper disabled:opacity-40"
+          className="min-h-11 rounded-full bg-leaf px-4 py-2 text-white disabled:opacity-40"
         >
           Next
         </button>

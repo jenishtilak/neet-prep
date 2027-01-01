@@ -139,7 +139,7 @@ export function PracticePage() {
               key={item}
               onClick={() => setFilter(item)}
               className={`neet-tap rounded-full px-3 py-1.5 text-sm capitalize ${
-                filter === item ? 'bg-leaf text-paper' : 'border border-line bg-card'
+                filter === item ? 'bg-leaf text-white' : 'border border-line bg-card'
               }`}
             >
               {item}
@@ -172,33 +172,30 @@ export function PracticePage() {
               const letter = LETTERS[optionIndex]
               const isAnswer = letter === question.answer
               const isChosen = chosen === letter
-              let tone = 'border-line bg-paper hover:border-leaf'
-              if (revealed && isAnswer) tone = 'border-leaf bg-leaf/10'
-              else if (revealed && isChosen && !isAnswer) tone = 'border-clay bg-clay/10'
+              let tone = ''
+              if (revealed && isAnswer) tone = 'is-correct'
+              else if (revealed && isChosen && !isAnswer) tone = 'is-wrong'
+              else if (isChosen) tone = 'is-selected'
               return (
-                <button
-                  key={letter}
-                  onClick={() => select(letter)}
-                  className={`min-h-14 rounded-2xl border px-4 py-3 text-left text-base ${tone}`}
-                >
-                  <span className="mr-2 font-semibold">{letter}.</span>
-                  {option}
+                <button key={letter} onClick={() => select(letter)} className={`neet-option ${tone}`}>
+                  <span className="neet-option-letter">{letter}</span>
+                  <span className="neet-option-text">{option}</span>
                 </button>
               )
             })}
           </div>
           {revealed && (
-            <div className="mt-4 rounded-2xl bg-paper p-4 text-sm">
+            <div className={`neet-explain mt-4 ${chosen === question.answer ? 'is-correct' : 'is-wrong'}`}>
               <p className="font-semibold">
-                {chosen === question.answer ? 'Correct.' : `Incorrect. Answer is ${question.answer}.`}
+                {chosen === question.answer ? 'Correct! +4 Marks' : 'Incorrect · −1 Mark · Added to Mistakes'}
               </p>
-              <p className="mt-1 text-muted">
-                {question.options[LETTERS.indexOf(question.answer)]}
+              <p className="mt-1">
+                {question.explanation || question.options[LETTERS.indexOf(question.answer)]}
                 {question.pageRef ? ` · NCERT page ${question.pageRef}` : ''}
               </p>
-              {question.explanation && <p className="mt-2">{question.explanation}</p>}
             </div>
           )}
+          <p className="mt-3 text-center text-xs text-muted">Swipe left or right for previous / next question</p>
           {!revealed && previous && (
             <p className="mt-3 text-sm text-muted">
               Last attempt: {previous.chosen} · {previous.correct ? 'correct' : 'incorrect'}
@@ -217,9 +214,9 @@ export function PracticePage() {
           <button
             disabled={index >= visible.length - 1}
             onClick={() => go(index + 1)}
-            className="min-h-11 rounded-full bg-leaf px-5 py-2 text-paper disabled:opacity-40"
+            className="neet-btn neet-btn-primary disabled:opacity-40"
           >
-            Next
+            Next Question →
           </button>
         </div>
       </div>
@@ -230,8 +227,8 @@ export function PracticePage() {
           {visible.map((item, itemIndex) => {
             const record = state.attempts[item.id]
             let tone = 'bg-paper text-ink'
-            if (record?.correct) tone = 'bg-leaf text-paper'
-            else if (record && !record.correct) tone = 'bg-clay text-paper'
+            if (record?.correct) tone = 'bg-leaf text-white'
+            else if (record && !record.correct) tone = 'bg-clay text-white'
             if (itemIndex === index) tone += ' ring-2 ring-saffron'
             return (
               <button

@@ -184,11 +184,13 @@ export function StudyBuddyGate({ children }: { children: ReactNode }) {
     return (
       <main className="neet-welcome">
         <form onSubmit={onSubmit} className="neet-welcome-shell">
-          <div className="neet-welcome-icon" aria-hidden="true">📚</div>
-          <h1 className="neet-welcome-title">NEET Prep</h1>
-          <p className="neet-welcome-sub">Your personal exam prep &amp; revision companion</p>
+          <div className="neet-welcome-icon" aria-hidden="true">{adminMode ? '✓' : '🍃'}</div>
+          <h1 className="neet-welcome-title">{adminMode ? 'Admin Console' : 'NEET Prep'}</h1>
+          <p className="neet-welcome-sub">
+            {adminMode ? 'View student analytics & manage passcode' : 'Botany, Ecology & Physics · Personal Study'}
+          </p>
           <div className="neet-welcome-card">
-            <p className="neet-welcome-card-title">{adminMode ? '🔒 Enter admin passcode' : '🔒 Enter Passcode'}</p>
+            <p className="neet-welcome-card-title">{adminMode ? 'Admin Passcode' : 'Student Passcode'}</p>
             {adminMode ? (
               <PasscodeField
                 id="neet-admin-passcode"
@@ -214,23 +216,24 @@ export function StudyBuddyGate({ children }: { children: ReactNode }) {
                 onToggle={() => setShowPasscode((value) => !value)}
               />
             )}
+            <p className="neet-welcome-hint">{adminMode ? 'Private tutor / parent access only' : 'Numeric keypad · Enter your passcode'}</p>
             <p className="neet-welcome-error">{error}</p>
             <button type="submit" disabled={checking} className="neet-welcome-btn">
-              {checking ? 'Checking…' : adminMode ? 'Open admin →' : 'Unlock NEET Prep →'}
-            </button>
-            <button
-              type="button"
-              className="neet-welcome-admin"
-              onClick={() => {
-                setAdminMode((value) => !value)
-                setError('')
-                setShowPasscode(false)
-              }}
-            >
-              {adminMode ? 'Student sign in' : 'Admin sign in'}
+              {checking ? 'Checking…' : adminMode ? 'Sign in to Admin' : 'Unlock Study Space'}
             </button>
           </div>
-          <p className="neet-welcome-footer">🔒 Authorised access</p>
+          <button
+            type="button"
+            className="neet-welcome-admin"
+            onClick={() => {
+              setAdminMode((value) => !value)
+              setError('')
+              setShowPasscode(false)
+            }}
+          >
+            {adminMode ? '← Back to Student Login' : 'Admin sign in →'}
+          </button>
+          <p className="neet-welcome-footer">Progress, streaks & mistake reviews sync automatically</p>
         </form>
       </main>
     )
@@ -410,7 +413,7 @@ function NeetAdminBar({ onSignOut }: { onSignOut: () => void }) {
           <input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} />
           Access enabled
         </label>
-        <button type="submit" disabled={saving} className="mt-4 w-full rounded-full bg-leaf px-4 py-3 text-paper disabled:opacity-60">
+        <button type="submit" disabled={saving} className="mt-4 w-full rounded-full bg-leaf px-4 py-3 text-white disabled:opacity-60">
           {saving ? 'Saving…' : 'Save access'}
         </button>
       </form>

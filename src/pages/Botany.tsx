@@ -14,50 +14,66 @@ export function BotanyPage() {
 
   if (!bank) return <p className="text-muted">Loading Botany chapters…</p>
 
+  const heat = bank.chapters.map((chapter) => {
+    const attempted = chapter.questions.filter((question) => state.attempts[question.id]).length
+    const correct = chapter.questions.filter((question) => state.attempts[question.id]?.correct).length
+    const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0
+    return { chapter, attempted, correct, accuracy }
+  })
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <header>
-        <p className="text-sm uppercase tracking-[0.16em] text-saffron">Botany</p>
-        <h1 className="font-serif text-4xl">NCERT line-by-line question bank</h1>
-        <p className="mt-2 max-w-2xl text-muted">
-          Every question from both Botany packs is here: Class 11 chapters from The Living World through Plant
-          Growth and Development, and Class 12 chapters from Sexual Reproduction through Biodiversity. Each
-          question keeps its answer key, NCERT page reference and diagram crop where the paper uses a figure.
-        </p>
+        <h1 className="text-[22px] font-bold leading-7 text-ink">Chapters & Heatmap</h1>
+        <p className="mt-1 text-sm text-muted">{bank.chapters.reduce((sum, chapter) => sum + chapter.questions.length, 0)} Botany MCQs</p>
       </header>
-      <div className="grid gap-4 md:grid-cols-2">
-        {bank.chapters.map((chapter) => {
-          const attempted = chapter.questions.filter((question) => state.attempts[question.id]).length
-          const correct = chapter.questions.filter((question) => state.attempts[question.id]?.correct).length
-          const figures = chapter.questions.filter((question) => question.figure).length
-          return (
-            <article key={chapter.id} className="rounded-3xl border border-line bg-card p-5">
-              <p className="text-xs uppercase tracking-wide text-muted">
-                {botanyClassLabel(chapter.id, chapter.number)}
-              </p>
-              <h2 className="mt-1 font-serif text-2xl">{chapter.title}</h2>
-              <p className="mt-2 text-sm text-muted">
-                {chapter.questions.length} questions · {figures} diagram questions · {attempted} attempted ·{' '}
-                {correct} correct
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <Link
-                  to={`/practice/${chapter.id}`}
-                  className="neet-tap inline-flex items-center rounded-full bg-leaf px-4 py-2 text-sm text-paper"
-                >
-                  Practise chapter
-                </Link>
-                <Link
-                  to={`/mock?chapter=${chapter.id}`}
-                  className="neet-tap inline-flex items-center rounded-full border border-line px-4 py-2 text-sm"
-                >
-                  Chapter mock
-                </Link>
+      <section className="rounded-2xl border border-line bg-card p-4 shadow-sm">
+        <p className="text-sm font-semibold text-ink">Weak-Chapter Heatmap ({bank.chapters.length})</p>
+        <p className="text-xs text-muted">Red = Weak · Teal = Mastered</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {heat.map((row) => (
+            <Link
+              key={row.chapter.id}
+              to={`/practice/${row.chapter.id}`}
+              title={`${row.chapter.title}: ${row.attempted ? `${row.accuracy}%` : 'not started'}`}
+              className={`neet-heat ${heatTone(row.attempted, row.accuracy)}`}
+            />
+          ))}
+        </div>
+      </section>
+      <div className="space-y-2">
+        {heat.map((row) => (
+          <article key={row.chapter.id} className="rounded-2xl border border-line bg-card p-4 shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h2 className="text-[15px] font-semibold text-ink">{row.chapter.title}</h2>
+                <p className="text-sm text-muted">
+                  {botanyClassLabel(row.chapter.id, row.chapter.number)} · {row.chapter.questions.length} Qs · {row.attempted} done
+                </p>
               </div>
-            </article>
-          )
-        })}
+              <span className={`neet-chip ${row.attempted && row.accuracy < 60 ? 'bg-[#fef2f2] text-[#b91c1c]' : 'bg-[#ecfdf5] text-leaf'}`}>
+                {row.attempted ? `${row.accuracy}%` : 'New'}
+              </span>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Link to={`/practice/${row.chapter.id}`} className="neet-btn neet-btn-primary">
+                Practise chapter
+              </Link>
+              <Link to={`/mock?chapter=${row.chapter.id}`} className="neet-btn neet-btn-ghost">
+                Chapter mock
+              </Link>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   )
+}
+
+function heatTone(attempted: number, accuracy: number) {
+  if (!attempted) return 'neet-heat-none'
+  if (accuracy < 50) return 'neet-heat-weak'
+  if (accuracy < 70) return 'neet-heat-medium'
+  if (accuracy < 85) return 'neet-heat-strong'
+  return 'neet-heat-mastered'
 }

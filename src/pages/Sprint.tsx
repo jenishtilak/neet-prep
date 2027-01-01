@@ -86,7 +86,7 @@ export function SprintPage() {
         <p className="max-w-2xl text-muted">
           One tap builds a 20-question set. Due mistakes come first, then questions you have not tried yet.
         </p>
-        <button onClick={start} className="neet-tap rounded-full bg-leaf px-5 py-2.5 text-paper">
+        <button onClick={start} className="neet-tap rounded-full bg-leaf px-5 py-2.5 text-white">
           Start today’s sprint
         </button>
       </div>
@@ -162,7 +162,7 @@ export function SprintPage() {
           <p className="font-semibold tabular-nums" aria-live="polite">
             {minutes}:{seconds}
           </p>
-          <button onClick={finish} className="mt-1 min-h-11 rounded-full bg-saffron px-4 py-2 text-paper">
+          <button onClick={finish} className="mt-1 min-h-11 rounded-full bg-saffron px-4 py-2 text-white">
             Finish
           </button>
         </div>
@@ -179,20 +179,11 @@ export function SprintPage() {
           {question.options.map((option, optionIndex) => {
             const letter = LETTERS[optionIndex]
             const on = chosen === letter
+            const tone = chosen && letter === question.answer ? 'is-correct' : chosen && on ? 'is-wrong' : on ? 'is-selected' : ''
             return (
-              <button
-                key={letter}
-                onClick={() => choose(letter)}
-                className={`min-h-14 rounded-2xl border px-4 py-3 text-left text-base ${
-                  chosen && letter === question.answer
-                    ? 'border-leaf bg-leaf/10'
-                    : chosen && on
-                      ? 'border-clay bg-clay/10'
-                      : 'border-line bg-paper'
-                }`}
-              >
-                <span className="mr-2 font-semibold">{letter}.</span>
-                {option}
+              <button key={letter} onClick={() => choose(letter)} className={`neet-option ${tone}`}>
+                <span className="neet-option-letter">{letter}</span>
+                <span className="neet-option-text">{option}</span>
               </button>
             )
           })}
@@ -215,12 +206,12 @@ export function SprintPage() {
               setIndex(index + 1)
               started.current = Date.now()
             }}
-            className="min-h-11 rounded-full bg-leaf px-5 py-2 text-paper"
+            className="min-h-11 rounded-full bg-leaf px-5 py-2 text-white"
           >
             Next
           </button>
         ) : (
-          <button onClick={finish} className="min-h-11 rounded-full bg-saffron px-5 py-2 text-paper">
+          <button onClick={finish} className="min-h-11 rounded-full bg-saffron px-5 py-2 text-white">
             See score
           </button>
         )}
