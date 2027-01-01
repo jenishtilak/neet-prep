@@ -84,6 +84,16 @@ export type DayActivity = {
   minutes: number
   notes: number
   flashcards: number
+  /** Correct answers recorded for this day. Absent on days saved before analytics. */
+  correct?: number
+}
+
+export type StudySession = {
+  id: string
+  startedAt: number
+  lastAt: number
+  questions: number
+  minutes: number
 }
 
 export type SprintState = {
@@ -119,4 +129,6 @@ export type ProgressState = {
   daily: Record<string, DayActivity>
   goal: number
   sprint: SprintState | null
+  lastActiveAt?: number
+  sessions?: StudySession[]
 }
